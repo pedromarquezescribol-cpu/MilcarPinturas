@@ -1,4 +1,4 @@
-/** Contratos base que usa el navbar. Se ampliarán al reconstruir el sitio. */
+/** Contratos compartidos de navegación, SEO y secciones de la landing. */
 export interface NavLink {
 	href: string;
 	label: string;
@@ -36,12 +36,53 @@ export interface BottleColors {
 	accent: string;
 }
 
-/** Producto placeholder de "Explora Pinterex". */
+/** Imagen o icono de producto para "Explora Pinterex". */
+export interface ProductIcon {
+	/** Ruta de la imagen final (ej. "/images/productos/textil.webp") o null mientras se use el placeholder. */
+	src: string | null;
+	alt: string;
+}
+
+/** Datos provisionales para renderizar la botella SVG mientras llegan las imágenes finales. */
+export interface BottlePlaceholderData {
+	labelTitle: string;
+	labelSubtitle: string;
+	colors: BottleColors;
+}
+
+/** Producto de "Explora Pinterex" cargado desde JSON. */
 export interface ExploreProduct {
 	id: string;
 	name: string;
 	description: string;
-	labelTitle: string;
-	labelSubtitle: string;
-	colors: BottleColors;
+	href?: string;
+	icon: ProductIcon;
+	placeholder: BottlePlaceholderData;
+}
+
+/** Estructura completa del catálogo introductorio en `src/data/explore.json`. */
+export interface ExploreContent {
+	introTitle: string;
+	intro: string;
+	title: string;
+	ctaLabel: string;
+	defaultHref: string;
+	products: ExploreProduct[];
+}
+
+export type SocialPlatform = 'youtube' | 'instagram' | 'facebook' | 'tiktok';
+
+/** Enlace a una red social mostrada en la sección final. */
+export interface SocialLink {
+	platform: SocialPlatform;
+	label: string;
+	href: string;
+}
+
+/** Contenido de la sección institucional de Milcar arriba del footer. */
+export interface MilcarSectionContent {
+	description: string;
+	menuTitle: string;
+	socialTitle: string;
+	backToTopLabel: string;
 }

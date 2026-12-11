@@ -111,31 +111,31 @@ const { videos, story } = Astro.props;
 			</article>
 
 			<!-- Mascota: en móvil baja debajo de la tarjeta -->
-			<div class="relative z-20 -mb-8 flex justify-center lg:-mb-20 lg:-ml-8 lg:justify-end">
+			<div class="relative z-20 -mb-14 flex justify-center sm:-mb-20 lg:-mb-32 lg:-ml-8 lg:justify-end">
 				<Mascot class="w-56 drop-shadow-[0_16px_18px_rgba(0,0,0,0.15)] sm:w-64 lg:w-[300px]" />
 			</div>
 		</div>
 	</div>
 
-	<!-- Bloque naranja: onda, cierre y panel de historia -->
-	<div class="relative mt-6 sm:mt-8">
+	<!-- Bloque naranja: onda superior bicolor, cierre y panel de historia -->
+	<div class="relative mt-4">
 		<svg
-			class="block h-14 w-full sm:h-20 lg:h-24"
-			viewBox="0 0 1440 200"
+			class="block h-24 w-full sm:h-36 lg:h-48"
+			viewBox="0 0 1440 240"
 			preserveAspectRatio="none"
 			aria-hidden="true"
 		>
-			<!-- Franja amarilla: sube en el muñeco y baja al borde derecho -->
+			<!-- Franja amarilla: baja en un valle suave, sube detrás de la mascota y cae en medialuna a la derecha -->
 			<path
 				class="fill-brand-yellow"
-				d="M0 60C220 24 380 120 640 104 880 90 960 20 1060 18 1170 16 1260 100 1360 110 1400 114 1420 110 1440 104V200H0Z"></path>
-			<!-- Onda naranja oscura: misma silueta, más abierta a la derecha -->
+				d="M0 62C150 64 270 122 430 122C650 122 840 16 1050 16C1220 16 1340 66 1440 118V240H0Z"></path>
+			<!-- Onda naranja oscura: mantiene la franja amarilla a la izquierda y cae más pronunciada a la derecha -->
 			<path
 				class="fill-brand-deep"
-				d="M0 66C220 34 380 132 640 118 880 108 960 50 1060 50 1170 54 1260 140 1360 152 1400 158 1420 152 1440 146V200H0Z"></path>
+				d="M0 108C160 112 280 152 440 152C630 152 770 74 950 74C1160 74 1300 156 1440 228V240H0Z"></path>
 		</svg>
 
-		<div class="bg-brand-deep px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+		<div class="-mt-px bg-brand-deep px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
 			<div class="mx-auto max-w-6xl">
 				<p
 					class="desde-outline text-center text-[clamp(2.5rem,9vw,6.5rem)] font-black uppercase leading-none tracking-tight text-brand-soft"

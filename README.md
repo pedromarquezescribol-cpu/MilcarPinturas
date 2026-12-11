@@ -5,8 +5,9 @@ Landing estática de **Pinterex**, una marca de **Milcar**, hecha con
 
 > **Estado actual (diciembre 2026):** el sitio anterior se eliminó y se está
 > reconstruyendo por partes. Hoy existen el **navbar**, el **footer**, el
-> `Layout`, la home con **carrusel de portada** y la sección **“Aprende con
-> Pinterex”**. `/productos` sigue vacía a propósito.
+> `Layout` y la home completa (**carrusel de portada**, **“Aprende con
+> Pinterex”**, **“¿Qué es?” / “Explora Pinterex”** y la **sección institucional
+> de Milcar** con menú y redes). `/productos` sigue vacía a propósito.
 
 ## Requisitos
 
@@ -37,29 +38,36 @@ src/
 ├── components/sections/
 │   ├── HeroCarousel.astro   portada a pantalla completa, auto cada 5 s
 │   ├── LearnSection.astro   “Aprende con Pinterex”, videos y cierre naranja
-│   └── AboutSection.astro   “¿Qué es?” y “Explora Pinterex”
+│   ├── AboutSection.astro   “¿Qué es?” y “Explora Pinterex”
+│   └── MilcarSection.astro  cierre institucional de Milcar, menú y redes
 ├── components/ui/
 │   ├── Mascot.astro         mascota de Pinterex en SVG responsive
 │   ├── SectionTitle.astro   título naranja reutilizable de sección
-│   ├── ExploreCard.astro    tarjeta de producto con hover
+│   ├── ExploreCard.astro    producto tipo icono con contorno y hover
+│   ├── BottleVisual.astro   resuelve imagen real del JSON o placeholder SVG
 │   ├── BottlePlaceholder.astro  botella SVG provisional
-│   └── PinterexSplash.astro     splash con el logo, provisional
-├── config/site.ts           marca, rutas, navLinks, SEO, contacto y tiempos
+│   ├── PinterexSplash.astro     splash con el logo, provisional
+│   ├── MilcarLogo.astro     logo vectorial de Milcar sin fondo opaco
+│   └── SocialIcon.astro     iconos circulares de redes sociales
+├── config/site.ts           marca, rutas, navLinks, socialLinks, SEO y tiempos
 ├── data/
 │   ├── hero.ts              slides de la portada
 │   ├── learn.ts             videos del carrusel de “Aprende”
 │   ├── history.ts           texto de “El color nos une”
-│   └── explore.ts           intro de “¿Qué es?” y productos
+│   ├── milcar.ts            textos de la sección final de Milcar
+│   ├── explore.json         intro, textos y lista de productos de “Explora”
+│   └── explore.ts           reexporta `explore.json` con contratos TS
 ├── layouts/Layout.astro     head, navbar, main y footer
 ├── lib/navigation.ts        regla pura para marcar la ruta activa
 ├── pages/
-│   ├── index.astro          hero + “Aprende” + “¿Qué es?”
+│   ├── index.astro          hero + “Aprende” + “¿Qué es?” + “Milcar”
 │   └── productos.astro      página vacía para no romper el navbar
 ├── scripts/
 │   ├── hero-carousel.ts     avance automático y flechas de la portada
 │   └── learn-carousel.ts    cambio de video en la tarjeta
 ├── styles/global.css        tokens de color/fuente y transiciones
-└── types/content.ts         contratos compartidos
+├── types/content.ts         contratos compartidos
+└── env.d.ts                 referencias de tipos de Astro
 public/                      favicon y M.webp
 ```
 
@@ -75,7 +83,9 @@ public/                      favicon y M.webp
 | Slides de la portada | `src/data/hero.ts` |
 | Videos de “Aprende con Pinterex” | `src/data/learn.ts` |
 | Texto de “El color nos une” | `src/data/history.ts` |
-| Intro de “¿Qué es?” y productos | `src/data/explore.ts` |
+| Texto de la sección Milcar | `src/data/milcar.ts` |
+| Redes sociales y links globales | `src/config/site.ts` |
+| Intro de “¿Qué es?” y productos | `src/data/explore.json` |
 | Contenido de una página | `src/pages/*.astro` + nuevas secciones |
 | Regla de ruta activa | `src/lib/navigation.ts` |
 
@@ -111,7 +121,7 @@ sueltos. Si aparece un color nuevo, primero se agrega como token.
 - Fondo fijo `bg-brand-deep` (`#FE6B00`); hover y ruta activa en
   `bg-brand-green` (`#90D500`) con texto blanco.
 - Separación: 16 px móvil, 40 px `sm`, 48 px `lg`.
-- Altura del header: **54 px** en móvil y **70 px** desde `sm`.
+- Altura del header: **58 px** en móvil y **70 px** desde `sm`.
 - “Productos” apunta a `/productos`, que hoy es una página vacía a propósito.
 
 ## Portada
@@ -142,12 +152,16 @@ sueltos. Si aparece un color nuevo, primero se agrega como token.
 - El splash con el logo de Pinterex (`PinterexSplash.astro`) y las botellas
   (`BottlePlaceholder.astro`) son **placeholders**: se reemplazan cuando llegue
   el material definitivo, sin tocar la sección.
-- El texto introductorio vive en `exploreIntro` y los productos en
-  `exploreProducts`, ambos en `src/data/explore.ts`.
-- En desktop, al pasar el cursor sobre una tarjeta se atenúa la botella y
-  aparecen la descripción y el botón “Ver más” (mismo estilo que el resto).
-- En móvil no hay hover: la descripción y el botón se muestran siempre debajo
-  del nombre del producto.
+- El texto introductorio y la lista de productos viven en
+  `src/data/explore.json` (tipados y expuestos desde `src/data/explore.ts`).
+  Cuando lleguen las imágenes finales, basta con indicar `icon.src` en el JSON
+  y `BottleVisual.astro` las renderiza automáticamente.
+- En desktop, las botellas se muestran tipo icono con contorno naranja
+  (`var(--color-brand)`); al pasar el cursor la botella se atenúa a pastel
+  manteniendo el contorno y aparece el recuadro blanco con el nombre del producto
+  y el botón “Ver más”.
+- En móvil no hay hover: el nombre, la descripción y el botón se muestran
+  siempre debajo de cada botella.
 
 ## Footer
 

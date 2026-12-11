@@ -1,6 +1,6 @@
 ---
 import type { ExploreProduct } from '../../types/content';
-import BottlePlaceholder from './BottlePlaceholder.astro';
+import BottleVisual from './BottleVisual.astro';
 
 interface Props {
 	product: ExploreProduct;
@@ -11,43 +11,76 @@ interface Props {
 const { product, href, ctaLabel = 'Ver más' } = Astro.props;
 ---
 
-<article
-	class="group relative flex flex-col overflow-hidden rounded-[28px] border-2 border-brand bg-white p-4 shadow-[0_14px_30px_rgba(0,0,0,0.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_rgba(0,0,0,0.2)] focus-within:-translate-y-1 sm:p-5"
->
-	<div class="relative overflow-hidden rounded-2xl">
-		<div class="transition duration-300 sm:group-hover:opacity-40 sm:group-focus-within:opacity-40">
-			<BottlePlaceholder
-				colors={product.colors}
-				labelTitle={product.labelTitle}
-				labelSubtitle={product.labelSubtitle}
-			/>
+<article class="group relative flex flex-col items-center p-2">
+	<div class="relative flex w-full max-w-[230px] items-center justify-center">
+		<!-- Contenedor de la botella: silueta blanca con contorno naranja + botella real encima -->
+		<div
+			class="relative w-36 transition duration-300 sm:w-44 sm:group-hover:scale-105 sm:group-focus-within:scale-105"
+		>
+			<div
+				class="bottle-outline pointer-events-none select-none"
+				aria-hidden="true"
+			>
+				<div class="brightness-0 invert">
+					<BottleVisual product={product} decorative />
+				</div>
+			</div>
+
+			<div
+				class="absolute inset-0 transition duration-300 sm:group-hover:opacity-35 sm:group-focus-within:opacity-35"
+			>
+				<BottleVisual product={product} />
+			</div>
 		</div>
 
+		<!-- Hover desktop: recuadro blanco con nombre en mayúsculas y botón solapado -->
 		<div
-			class="absolute inset-0 hidden flex-col items-center justify-center gap-3 bg-white/85 p-4 text-center opacity-0 transition duration-300 group-hover:opacity-100 group-focus-within:opacity-100 sm:flex"
+			class="pointer-events-none absolute inset-x-1 top-1/2 hidden -translate-y-1/2 flex-col items-center opacity-0 transition duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:flex"
 		>
-			<p class="text-sm font-bold leading-6 text-ink">{product.description}</p>
+			<div
+				class="w-full max-w-[185px] rounded-xl bg-white px-3 pt-2.5 pb-4 text-center shadow-[0_6px_16px_rgba(0,0,0,0.18)] ring-1 ring-black/5"
+			>
+				<h3 class="text-xs font-black uppercase leading-tight text-ink sm:text-[13px]">
+					{product.name}
+				</h3>
+			</div>
 			<a
 				href={href}
-				class="rounded-full bg-brand-deep px-5 py-2 text-sm font-extrabold text-white shadow-lg ring-2 ring-white/80 transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white"
+				class="-mt-3 rounded-full bg-brand px-4 py-1 text-xs font-extrabold text-white shadow-md transition hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-green"
 			>
 				{ctaLabel}
 			</a>
 		</div>
 	</div>
 
-	<h3 class="mt-3 text-center text-sm font-black uppercase tracking-wide text-heading sm:text-base">
-		{product.name}
-	</h3>
-
-	<!-- En móvil no hay hover: la descripción y el botón se muestran siempre -->
-	<div class="mt-2 flex flex-col items-center gap-2 text-center sm:hidden">
-		<p class="text-sm font-bold leading-6 text-ink/80">{product.description}</p>
+	<!-- Móvil: sin hover, muestra nombre, descripción y botón debajo -->
+	<div class="mt-3 flex max-w-xs flex-col items-center gap-2 text-center sm:hidden">
+		<h3 class="text-sm font-black uppercase tracking-wide text-heading">
+			{product.name}
+		</h3>
+		{product.description && (
+			<p class="text-sm font-bold leading-6 text-ink/80">{product.description}</p>
+		)}
 		<a
 			href={href}
-			class="rounded-full bg-brand-deep px-5 py-2 text-sm font-extrabold text-white shadow-lg ring-2 ring-white/80 transition hover:brightness-95"
+			class="rounded-full bg-brand px-5 py-2 text-sm font-extrabold text-white shadow-md transition hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-green"
 		>
 			{ctaLabel}
 		</a>
 	</div>
 </article>
+
+<style>
+	/* Contorno sólido color de marca alrededor de la silueta (funciona con SVG y PNG transparente) */
+	.bottle-outline {
+		filter:
+			drop-shadow(1.5px 0 0 var(--color-brand))
+			drop-shadow(-1.5px 0 0 var(--color-brand))
+			drop-shadow(0 1.5px 0 var(--color-brand))
+			drop-shadow(0 -1.5px 0 var(--color-brand))
+			drop-shadow(1.25px 1.25px 0 var(--color-brand))
+			drop-shadow(-1.25px 1.25px 0 var(--color-brand))
+			drop-shadow(1.25px -1.25px 0 var(--color-brand))
+			drop-shadow(-1.25px -1.25px 0 var(--color-brand));
+	}
+</style>

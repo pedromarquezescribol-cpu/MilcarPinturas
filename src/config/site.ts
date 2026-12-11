@@ -1,4 +1,4 @@
-import type { NavLink, SeoMeta } from '../types/content';
+import type { NavLink, SeoMeta, SocialLink } from '../types/content';
 
 /** Rutas y textos globales. Cambia aquí, no en los componentes. */
 export const SITE = {
@@ -33,6 +33,14 @@ export const heroCarousel = {
 export const navLinks: NavLink[] = [
 	{ href: SITE.routes.home, label: 'Inicio' },
 	{ href: SITE.routes.products, label: 'Productos' },
+];
+
+/** TODO: reemplazar por los enlaces reales de redes sociales. */
+export const socialLinks: SocialLink[] = [
+	{ platform: 'youtube', label: 'YouTube', href: '#redes' },
+	{ platform: 'instagram', label: 'Instagram', href: '#redes' },
+	{ platform: 'facebook', label: 'Facebook', href: '#redes' },
+	{ platform: 'tiktok', label: 'TikTok', href: '#redes' },
 ];
 
 export const seo: Record<'default' | 'home' | 'products', SeoMeta> = {

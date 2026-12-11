@@ -6,17 +6,19 @@ interface Props {
 	colors: BottleColors;
 	labelTitle: string;
 	labelSubtitle: string;
+	decorative?: boolean;
 }
 
-const { colors, labelTitle, labelSubtitle } = Astro.props;
+const { colors, labelTitle, labelSubtitle, decorative = false } = Astro.props;
 ---
 
 <svg
 	class="h-auto w-full"
 	viewBox="0 0 200 280"
 	fill="none"
-	role="img"
-	aria-label={`Botella de ${labelTitle} ${labelSubtitle}`}
+	role={decorative ? undefined : 'img'}
+	aria-label={decorative ? undefined : `Botella de ${labelTitle} ${labelSubtitle}`}
+	aria-hidden={decorative ? 'true' : undefined}
 >
 	<!-- Tapa -->
 	<rect x="52" y="8" width="96" height="42" rx="10" fill={colors.cap}></rect>

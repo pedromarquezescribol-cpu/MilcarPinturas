@@ -1,0 +1,117 @@
+{
+	"introTitle": "¿Qué es?",
+	"intro": "Pinterex es la línea de pinturas y complementos de Milcar, fabricada en Bolivia para proyectos textiles, artesanías y manualidades. Incluye pintura para tela, pintura PVA y acabados metalizados en ambas versiones.",
+	"title": "Explora Pinterex",
+	"ctaLabel": "Ver más",
+	"defaultHref": "/productos",
+	"products": [
+		{
+			"id": "pintura-textil",
+			"name": "Pintura textil",
+			"description": "Colores vivos para prendas y telas. Fáciles de aplicar y fijar.",
+			"icon": {
+				"src": null,
+				"alt": "Bote de Pintura textil Pinterex"
+			},
+			"placeholder": {
+				"labelTitle": "PINTURA TEXTIL",
+				"labelSubtitle": "37 ml",
+				"colors": {
+					"body": "#E21F26",
+					"cap": "#F3F4F6",
+					"accent": "#1C7CC4"
+				}
+			}
+		},
+		{
+			"id": "pintura-textil-metalico",
+			"name": "Pintura textil metálico",
+			"description": "Terminación con brillo metálico para prendas y telas.",
+			"icon": {
+				"src": null,
+				"alt": "Bote de Pintura textil metálico Pinterex"
+			},
+			"placeholder": {
+				"labelTitle": "TEXTIL",
+				"labelSubtitle": "METÁLICO",
+				"colors": {
+					"body": "#E6A817",
+					"cap": "#4B3B1E",
+					"accent": "#8C5A00"
+				}
+			}
+		},
+		{
+			"id": "complementos-de-pintura",
+			"name": "Complementos de pintura",
+			"description": "Cola permanente y complementos para fijar y preparar tus proyectos.",
+			"icon": {
+				"src": null,
+				"alt": "Bote de Complementos de pintura Pinterex"
+			},
+			"placeholder": {
+				"labelTitle": "COLA",
+				"labelSubtitle": "PERMANENTE",
+				"colors": {
+					"body": "#F3F4F6",
+					"cap": "#E21F26",
+					"accent": "#E21F26"
+				}
+			}
+		},
+		{
+			"id": "pintura-artesania-pva",
+			"name": "Pintura para artesanía PVA",
+			"description": "Pintura PVA ideal para papel, cartón, madera y manualidades.",
+			"icon": {
+				"src": null,
+				"alt": "Bote de Pintura para artesanía PVA Pinterex"
+			},
+			"placeholder": {
+				"labelTitle": "ARTESANÍA",
+				"labelSubtitle": "PVA",
+				"colors": {
+					"body": "#0095D9",
+					"cap": "#E21F26",
+					"accent": "#005E9C"
+				}
+			}
+		},
+		{
+			"id": "pintura-artesania-pva-metalico",
+			"name": "Pintura para artesanía PVA metálico",
+			"description": "Acabado PVA metálico para dar brillo a tus artesanías.",
+			"icon": {
+				"src": null,
+				"alt": "Bote de Pintura para artesanía PVA metálico Pinterex"
+			},
+			"placeholder": {
+				"labelTitle": "PVA",
+				"labelSubtitle": "METÁLICO",
+				"colors": {
+					"body": "#EA8A71",
+					"cap": "#8B8E94",
+					"accent": "#0069A8"
+				}
+			}
+		},
+		{
+			"id": "pintura-artesania-pva-fosforescente",
+			"name": "Pintura para artesanía PVA fosforescente",
+			"description": "Colores PVA intensos y fosforescentes para destacar cada detalle.",
+			"icon": {
+				"src": null,
+				"alt": "Bote de Pintura para artesanía PVA fosforescente Pinterex"
+			},
+			"placeholder": {
+				"labelTitle": "PVA",
+				"labelSubtitle": "FOSFORESCENTE",
+				"colors": {
+					"body": "#B8E600",
+					"cap": "#FE6B00",
+					"accent": "#0082C8"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,31 @@
+---
+import type { ExploreProduct } from '../../types/content';
+import BottlePlaceholder from './BottlePlaceholder.astro';
+
+/** Renderiza la imagen final del producto si existe en el JSON o su placeholder SVG. */
+interface Props {
+	product: ExploreProduct;
+	decorative?: boolean;
+}
+
+const { product, decorative = false } = Astro.props;
+---
+
+{
+	product.icon.src ? (
+		<img
+			src={product.icon.src}
+			alt={decorative ? '' : product.icon.alt}
+			aria-hidden={decorative ? 'true' : undefined}
+			loading="lazy"
+			class="h-auto w-full object-contain"
+		/>
+	) : (
+		<BottlePlaceholder
+			colors={product.placeholder.colors}
+			labelTitle={product.placeholder.labelTitle}
+			labelSubtitle={product.placeholder.labelSubtitle}
+			decorative={decorative}
+		/>
+	)
+}

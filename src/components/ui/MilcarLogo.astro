@@ -1,0 +1,54 @@
+---
+/**
+ * Logotipo de Milcar en SVG vectorial transparente.
+ *
+ * Replica el diseño de `src/assets/logos/logomilcar.png` sin el fondo opaco
+ * `#FF9900` para integrarse sobre `bg-brand` (`#FE8300`) sin recuadro visible
+ * hasta recibir la versión transparente definitiva de marketing.
+ */
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+	class:list={['h-auto w-full', className]}
+	viewBox="0 0 330 112"
+	fill="none"
+	role="img"
+	aria-label="Milcar"
+>
+	<title>Milcar</title>
+
+	<!-- Círculo naranja oscuro detrás de la M -->
+	<circle cx="58" cy="56" r="46" class="fill-brand-deep"></circle>
+
+	<!-- Marca MILCAR -->
+	<text
+		x="26"
+		y="77"
+		fill="#FFFFFF"
+		font-family="var(--font-sans)"
+		font-size="60"
+		font-weight="900"
+		letter-spacing="1"
+	>
+		MILCAR
+	</text>
+
+	<!-- Símbolo de marca registrada -->
+	<circle cx="300" cy="30" r="10" stroke="#FFFFFF" stroke-width="2.2"></circle>
+	<text
+		x="300"
+		y="34"
+		text-anchor="middle"
+		fill="#FFFFFF"
+		font-family="var(--font-sans)"
+		font-size="12"
+		font-weight="900"
+	>
+		R
+	</text>
+</svg>

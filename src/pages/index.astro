@@ -2,11 +2,13 @@
 import AboutSection from '../components/sections/AboutSection.astro';
 import HeroCarousel from '../components/sections/HeroCarousel.astro';
 import LearnSection from '../components/sections/LearnSection.astro';
-import { heroCarousel, SITE, seo } from '../config/site';
-import { exploreIntro, exploreProducts } from '../data/explore';
+import MilcarSection from '../components/sections/MilcarSection.astro';
+import { heroCarousel, navLinks, SITE, seo, socialLinks } from '../config/site';
+import { exploreContent } from '../data/explore';
 import { heroSlides } from '../data/hero';
 import { historyStory } from '../data/history';
 import { learnVideos } from '../data/learn';
+import { milcarContent } from '../data/milcar';
 import Layout from '../layouts/Layout.astro';
 ---
 
@@ -19,5 +21,18 @@ import Layout from '../layouts/Layout.astro';
 
 	<LearnSection videos={learnVideos} story={historyStory} />
 
-	<AboutSection intro={exploreIntro} products={exploreProducts} />
+	<AboutSection
+		introTitle={exploreContent.introTitle}
+		intro={exploreContent.intro}
+		exploreTitle={exploreContent.title}
+		products={exploreContent.products}
+		ctaLabel={exploreContent.ctaLabel}
+		defaultHref={SITE.routes.products}
+	/>
+
+	<MilcarSection
+		content={milcarContent}
+		navLinks={navLinks}
+		socialLinks={socialLinks}
+	/>
 </Layout>

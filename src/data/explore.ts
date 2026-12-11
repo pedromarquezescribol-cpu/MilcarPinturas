@@ -1,38 +1,16 @@
-import type { ExploreProduct } from '../types/content';
-
-/** Texto introductorio de "¿Qué es?". */
-export const exploreIntro =
-	'Pinterex es la línea de pinturas y complementos de Milcar, fabricada en Bolivia para proyectos textiles, artesanías y manualidades. Incluye pintura para tela, pintura PVA y acabados metalizados en ambas versiones.';
+import type { ExploreContent, ExploreProduct } from '../types/content';
+import rawExplore from './explore.json';
 
 /**
- * Productos de "Explora Pinterex".
+ * Contenido de "¿Qué es?" y catálogo de "Explora Pinterex".
  *
- * Las botellas son placeholders SVG hasta recibir las imágenes definitivas.
- * Solo hay que reemplazar el componente de la botella o estos datos.
+ * Para agregar productos o reemplazar iconos/descripciones finales, editá
+ * directamente `src/data/explore.json`.
  */
-export const exploreProducts: ExploreProduct[] = [
-	{
-		id: 'tela',
-		name: 'Pintura para tela',
-		description: 'Colores vivos para prendas y telas. Fáciles de aplicar y fijar.',
-		labelTitle: 'PINTURA',
-		labelSubtitle: 'PARA TELA',
-		colors: { body: '#C62828', cap: '#E23B2E', accent: '#E23B2E' },
-	},
-	{
-		id: 'metalizado',
-		name: 'Acabado metalizado',
-		description: 'Terminación con brillo metálico para tus proyectos especiales.',
-		labelTitle: 'METALIZADO',
-		labelSubtitle: 'PINTEREX',
-		colors: { body: '#D89A1E', cap: '#6B4B12', accent: '#A06A00' },
-	},
-	{
-		id: 'cola',
-		name: 'Cola permanente',
-		description: 'Adhesivo resistente para manualidades, papel, cartón y madera.',
-		labelTitle: 'COLA',
-		labelSubtitle: 'PERMANENTE',
-		colors: { body: '#F2F2F2', cap: '#E23B2E', accent: '#1C7CC4' },
-	},
-];
+export const exploreContent: ExploreContent = rawExplore;
+
+/** Texto introductorio de "¿Qué es?". */
+export const exploreIntro: string = exploreContent.intro;
+
+/** Lista de productos de "Explora Pinterex". */
+export const exploreProducts: ExploreProduct[] = exploreContent.products;

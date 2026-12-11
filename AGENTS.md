@@ -6,8 +6,9 @@ animación. Todo el contenido visible y los comentarios de código van en españ
 
 > **Estado actual (diciembre 2026):** el sitio anterior fue eliminado y se está
 > reconstruyendo por partes. Hoy existen el **navbar**, el **footer**, el
-> `Layout`, la home con **carrusel de portada** y la sección **“Aprende con
-> Pinterex”**, y `/productos` sigue vacía a propósito.
+> `Layout` y la home completa (**carrusel de portada**, **“Aprende con
+> Pinterex”**, **“¿Qué es?” / “Explora Pinterex”** y la **sección institucional
+> de Milcar** con menú y redes), mientras que `/productos` sigue vacía a propósito.
 
 Leé `README.md` para el mapa general; este archivo contiene las **reglas de
 trabajo** y las decisiones que no conviene revertir sin permiso.
@@ -47,29 +48,36 @@ src/
 ├── components/sections/
 │   ├── HeroCarousel.astro   portada a pantalla completa, auto cada 5 s
 │   ├── LearnSection.astro   “Aprende con Pinterex”, videos y cierre naranja
-│   └── AboutSection.astro   “¿Qué es?” y “Explora Pinterex”
+│   ├── AboutSection.astro   “¿Qué es?” y “Explora Pinterex”
+│   └── MilcarSection.astro  cierre institucional de Milcar, menú y redes
 ├── components/ui/
 │   ├── Mascot.astro         mascota de Pinterex en SVG responsive
 │   ├── SectionTitle.astro   título naranja reutilizable de sección
-│   ├── ExploreCard.astro    tarjeta de producto con hover
+│   ├── ExploreCard.astro    producto tipo icono con contorno y hover
+│   ├── BottleVisual.astro   resuelve imagen real del JSON o placeholder SVG
 │   ├── BottlePlaceholder.astro  botella SVG provisional
-│   └── PinterexSplash.astro     splash con el logo, provisional
-├── config/site.ts           marca, rutas, navLinks, SEO, contacto y tiempos
+│   ├── PinterexSplash.astro     splash con el logo, provisional
+│   ├── MilcarLogo.astro     logo vectorial de Milcar sin fondo opaco
+│   └── SocialIcon.astro     iconos circulares de redes sociales
+├── config/site.ts           marca, rutas, navLinks, socialLinks, SEO y tiempos
 ├── data/
 │   ├── hero.ts              slides de la portada
 │   ├── learn.ts             videos del carrusel de “Aprende”
 │   ├── history.ts           texto de “El color nos une”
-│   └── explore.ts           intro de “¿Qué es?” y productos
+│   ├── milcar.ts            textos de la sección final de Milcar
+│   ├── explore.json         intro, textos y lista de productos de “Explora”
+│   └── explore.ts           reexporta `explore.json` con contratos TS
 ├── layouts/Layout.astro     head, navbar, main y footer
 ├── lib/navigation.ts        regla pura para marcar la ruta activa
 ├── pages/
-│   ├── index.astro          hero + “Aprende” + “¿Qué es?”
+│   ├── index.astro          hero + “Aprende” + “¿Qué es?” + “Milcar”
 │   └── productos.astro      página vacía para no romper el navbar
 ├── scripts/
 │   ├── hero-carousel.ts     avance automático y flechas de la portada
 │   └── learn-carousel.ts    cambio de video en la tarjeta
 ├── styles/global.css        tokens de color/fuente y transiciones
-└── types/content.ts         contratos compartidos
+├── types/content.ts         contratos compartidos
+└── env.d.ts                 referencias de tipos de Astro
 public/                      favicon y M.webp
 ```
 
@@ -109,15 +117,16 @@ Todo se centraliza en `@theme` dentro de `src/styles/global.css`:
    quitó por pedido). Botones en píldora con anillo blanco
    (`ring-2 ring-white/90`), activo/hover en `bg-brand-green` y texto
    blanco. Separación: 16 px móvil, 40 px `sm`, 48 px `lg`. El header mide
-   **54 px en móvil** y **70 px desde `sm`**. El `ring` no altera la altura.
+   **58 px en móvil** y **70 px desde `sm`**. El `ring` no altera la altura.
 2. **Footer:** fondo `bg-brand-deep`, texto legal centrado y bloque de contacto
    a la derecha en desktop. En móvil se apila y sigue centrado. El `body` es
    `flex min-h-screen flex-col` y `main` tiene `flex-1`, así el footer queda
    pegado abajo aunque el body esté vacío.
 3. **Contacto:** `SITE.contact.whatsapp` es un placeholder (`#contacto`) hasta
    recibir el número o enlace real. Cambiarlo solo en `src/config/site.ts`.
-4. **Páginas vacías:** `/` y `/productos` existen a propósito para que el navbar
-   no apunte a un 404 mientras se reconstruye el sitio.
+4. **Páginas pendientes:** `/productos` sigue vacía a propósito para que el
+   navbar y los botones “Ver más” no apunten a un 404 mientras se reconstruye
+   el sitio.
 5. **Favicon:** `public/M.webp` (M mayúscula) + `public/favicon.ico`. No enlazar
    `public/favicon.svg`, que quedó de la plantilla de Astro.
 6. **Título de pestaña:** `SITE.browserTitle = 'milcarpinturas'`. `/productos`
@@ -134,10 +143,13 @@ Todo se centraliza en `@theme` dentro de `src/styles/global.css`:
 10. **¿Qué es? / Explora Pinterex:** el título naranja se factorizó en
     `ui/SectionTitle.astro` y lo comparten las dos secciones. El splash
     (`PinterexSplash.astro`) y las botellas (`BottlePlaceholder.astro`) son
-    **placeholders** hasta recibir el material definitivo: se reemplazan esos
-    componentes o `src/data/explore.ts` sin tocar la sección. En desktop el
-    hover atenúa la botella y muestra descripción + “Ver más”; en móvil ese
-    texto y botón se muestran siempre debajo del nombre.
+    **placeholders** hasta recibir el material definitivo: los productos y su
+    `icon.src` se gestionan desde `src/data/explore.json` (tipado en
+    `src/data/explore.ts`), y `BottleVisual.astro` muestra la imagen real o el
+    SVG según corresponda. Los productos se muestran tipo icono con contorno
+    naranja (`var(--color-brand)`); en desktop el hover atenúa la botella a
+    pastel manteniendo el contorno y muestra el recuadro blanco con el nombre y
+    “Ver más”; en móvil el nombre, descripción y botón se muestran siempre debajo.
 
 ## 5. Checklist antes de reportar un cambio
 
@@ -147,8 +159,8 @@ Todo se centraliza en `@theme` dentro de `src/styles/global.css`:
 - [ ] Navbar: “Inicio” y “Productos” visibles; activo/hover verde.
 - [ ] Portada y “Aprende con Pinterex”: flechas funcionan y no hay scroll
       horizontal.
-- [ ] “Explora Pinterex”: hover muestra descripción + “Ver más” en desktop y
-      en móvil se ven siempre.
+- [ ] “Explora Pinterex”: hover atenúa la botella y muestra nombre + “Ver más” en
+      desktop; en móvil se ven siempre debajo.
 - [ ] Footer pegado abajo, incluso con body vacío.
 - [ ] Colores nuevos solo como tokens en `global.css`.
 - [ ] `AGENTS.md` y `README.md` actualizados si cambió la estructura.
