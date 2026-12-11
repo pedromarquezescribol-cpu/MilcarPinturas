@@ -4,129 +4,158 @@ Landing estática de **Pinterex** (marca protagonista), una marca de **Milcar**.
 Astro 7 + Tailwind 4 + TypeScript. Sin frameworks de UI y sin librerías de
 animación. Todo el contenido visible y los comentarios de código van en español.
 
+> **Estado actual (diciembre 2026):** el sitio anterior fue eliminado y se está
+> reconstruyendo por partes. Hoy existen el **navbar**, el **footer**, el
+> `Layout`, la home con **carrusel de portada** y la sección **“Aprende con
+> Pinterex”**, y `/productos` sigue vacía a propósito.
+
 Leé `README.md` para el mapa general; este archivo contiene las **reglas de
 trabajo** y las decisiones que no conviene revertir sin permiso.
 
 ## 1. Comandos y entorno
 
-- Requisitos: **Node >= 22.23.4** y **pnpm** (hay `pnpm-lock.yaml`).
+- Node recomendado en esta máquina: **24.22.3** con **nvm-windows**.
+- `package.json` declara `"node": ">=22.23.4"`; Astro 7.4.13 cumple con Node 24.
+- pnpm: **12.23.0** (hay `pnpm-lock.yaml`).
 - Instalación: `pnpm install`.
-- Servidor (modo preferido en este entorno):
+- Servidor en segundo plano:
 
   ```sh
-  pnpm astro dev --background   # http://localhost:4321
+  pnpm astro dev --background
   pnpm astro dev status
   pnpm astro dev logs
   pnpm astro dev stop
   ```
 
-- Si el usuario quiere manejarlo desde su propia terminal: primero
-  `pnpm astro dev stop` y recién después `pnpm dev`. No levantar un segundo
-  servidor mientras el background siga activo (conflicto en el puerto 4321).
-- Verificación obligatoria antes de dar por terminado cualquier cambio:
+- No levantar un segundo servidor mientras el background siga activo: conflicto
+  en el puerto 4321.
+- Verificación obligatoria antes de dar por terminado un cambio:
 
   ```sh
-  pnpm run check   # debe dar 0 errores, 0 warnings, 0 hints
+  pnpm run check   # 0 errores, 0 warnings, 0 hints
   pnpm run build   # genera dist/ estático
   ```
 
-- `pnpm preview` sirve `dist/`. No hace falta reiniciar el dev server: Astro
-  recarga los cambios solo. Si el navegador no refleja el cambio, es caché:
-  Ctrl+F5 o ventana de incógnito.
-
-## 2. Arquitectura
+## 2. Estructura actual
 
 ```text
 src/
-├── config/site.ts        SITE, rutas, navbar, footer, anclas, SEO, intervalo del hero
-├── types/content.ts      contratos de contenido (únicos, sin campos de más)
-├── data/                 imágenes (media), textos, productos, videos
-├── lib/                  reglas puras: catálogo, ruta activa, URLs de YouTube
-├── components/
-│   ├── ui/               Badge, ActionLink, Photo (variantes centralizadas)
-│   ├── layout/           Navbar, Footer
-│   └── sections/         una sección visual por archivo
-├── scripts/             hero-carousel.ts y video-carousel.ts (solo comportamiento)
-├── layouts/Layout.astro  head + navbar + slot + footer
-├── pages/                composition roots: solo eligen secciones y pasan props
-└── styles/global.css     @theme (tokens), view transitions, animación de <details>
-public/                   archivos servidos tal cual (favicon, M.webp)
+├── assets/logos/            logos de Milcar y Pinterex
+├── components/layout/
+│   ├── Navbar.astro         header naranja con logo Pinterex y botones
+│   └── Footer.astro         footer naranja con texto legal y contacto
+├── components/sections/
+│   ├── HeroCarousel.astro   portada a pantalla completa, auto cada 5 s
+│   ├── LearnSection.astro   “Aprende con Pinterex”, videos y cierre naranja
+│   └── AboutSection.astro   “¿Qué es?” y “Explora Pinterex”
+├── components/ui/
+│   ├── Mascot.astro         mascota de Pinterex en SVG responsive
+│   ├── SectionTitle.astro   título naranja reutilizable de sección
+│   ├── ExploreCard.astro    tarjeta de producto con hover
+│   ├── BottlePlaceholder.astro  botella SVG provisional
+│   └── PinterexSplash.astro     splash con el logo, provisional
+├── config/site.ts           marca, rutas, navLinks, SEO, contacto y tiempos
+├── data/
+│   ├── hero.ts              slides de la portada
+│   ├── learn.ts             videos del carrusel de “Aprende”
+│   ├── history.ts           texto de “El color nos une”
+│   └── explore.ts           intro de “¿Qué es?” y productos
+├── layouts/Layout.astro     head, navbar, main y footer
+├── lib/navigation.ts        regla pura para marcar la ruta activa
+├── pages/
+│   ├── index.astro          hero + “Aprende” + “¿Qué es?”
+│   └── productos.astro      página vacía para no romper el navbar
+├── scripts/
+│   ├── hero-carousel.ts     avance automático y flechas de la portada
+│   └── learn-carousel.ts    cambio de video en la tarjeta
+├── styles/global.css        tokens de color/fuente y transiciones
+└── types/content.ts         contratos compartidos
+public/                      favicon y M.webp
 ```
 
-- **Dependencia correcta:** página → sección (props) → tipos/UI. Las secciones
-  que muestran listas **no importan datos**: los reciben por props desde
-  `src/pages/*.astro`.
-- **Excepción intencional:** `HomeHero.astro` y `ProductHero.astro` son
-  singulares y leen directo `config/site.ts` y `data/images.ts`.
-- `src/scripts/*.ts` contiene la lógica; los `<script>` de los componentes solo
-  hacen el import. No mezclar markup con comportamiento.
-- Los contratos están en `src/types/content.ts`. Si un producto necesita un
-  campo nuevo, se agrega al tipo correspondiente y se documenta su uso.
+- **Dependencia correcta:** página → sección (props) → tipos/UI. Las páginas son
+  puntos de composición; no deben contener markup largo ni reglas de negocio.
+- Cuando se agreguen secciones, cada una va en `src/components/sections/` y
+  recibe sus datos por props desde `src/pages/*.astro`.
+- Textos largos o reutilizados van en `src/data/`; los textos cortos de una
+  sección pueden vivir en el componente.
+- Los logos se importan desde `src/assets/logos/`. No pegar sus rutas a mano.
 
-## 3. Reglas de contenido
+## 3. Paleta y tipografía
 
-- Un único diccionario de imágenes: `media` en `src/data/images.ts`. Cada clave
-  es **una foto**, no una sección. Si la misma foto aparece dos veces, se
-  reutiliza la clave; nunca se pega la URL en un componente.
-  - Foto local nueva: archivo en `public/` y ruta `/nombre.ext`, o import desde
-    `src/assets/` si se quiere URL con hash (como los logos del navbar).
-  - `heroSlides` reside en `images.ts` y referencia claves de `media`.
-- Textos cortos (títulos, CTAs, etiquetas) pueden vivir en el componente.
-- Textos largos o reutilizados van en `src/data/*.ts`.
-- Copia: frases cortas, una idea por sección, sin precios. Detalles largos
-  dentro de `<details data-smooth>`. 4 FAQs y 3 pasos, por decisión de producto.
-- Cada ficha de producto responde a **qué es, cuándo usarlo, cómo usarlo**.
-- Marca y enlaces globales siempre en `src/config/site.ts`, no hardcodeados.
+Todo se centraliza en `@theme` dentro de `src/styles/global.css`:
 
-## 4. Decisiones que no deben revertirse sin permiso
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-brand` | `#FE8300` | primario |
+| `--color-brand-deep` | `#FE6B00` | primario 2 / footer |
+| `--color-brand-soft` | `#FFF1DC` | fondo suave auxiliar |
+| `--color-brand-green` | `#90D500` | verde de botones activos/hover |
+| `--color-brand-yellow` | `#FFC61E` | franja amarilla de la onda |
+| `--color-heading` | `#FE6B00` | títulos |
+| `--color-ink` | `#000000` | texto principal |
+| `--color-whatsapp` | `#25D366` | icono de WhatsApp |
 
-1. **Carrusel del hero:** rota cada `heroCarousel.intervalMs` (3000 ms, configurado
-   en `site.ts` y pasado como `data-hero-interval`). **No** se pausa al pasar el
-   mouse ni con `prefers-reduced-motion`: es decisión de producto, no un bug.
-2. **Transiciones:** nativas y solo CSS (`@view-transition { navigation: auto; }`
-   en `global.css`, dentro de `prefers-reduced-motion: no-preference`). No agregar
-   `ClientRouter` ni dependencias de animación. Solo `site-header` tiene
-   `view-transition-name` para que las fotos no hagan morphing.
-3. **Desplegables:** `<details data-smooth>` con chevron `group-open:rotate-180`.
-   Tailwind 4 usa la propiedad CSS `rotate`, no `transform`: al verificar con CDP,
-   mirá `getComputedStyle(svg).rotate` (`none` → `180deg`).
-4. **Navbar:** una sola fila siempre. Por debajo de `sm` se ocultan el logo
-   Pinterex y el separador para que no se pise con los links; **“Inicio” queda
-   visible en móvil** (y el logo también enlaza al inicio con su `aria-label`).
-   El header mide **54 px en móvil** y **70 px desde `sm`**. Si cambiás esa
-   altura, actualizá el sticky de `CatalogNav.astro`:
-   `top-[54px] sm:top-[70px]`.
-5. **Catálogo:** un producto `featured` a todo el ancho y los otros cuatro en
-   2×2. El número del título se calcula con `products.length`, no se escribe a mano.
-6. **Favicon:** `public/M.webp` (la **M mayúscula importa**) más un
-   `public/favicon.ico` generado desde esa misma imagen en 16×16 y 32×32.
-   `public/favicon.svg` quedó de la plantilla de Astro y **no está enlazado**:
-   no volver a agregarlo a `Layout.astro`. Si reemplazás `M.webp`, regenerá
-   el `.ico` o Chrome puede seguir mostrando el icono viejo.
-7. **Título de pestaña:** `SITE.browserTitle = 'milcarpinturas'`. La ruta
-   `/productos` usa `Productos | milcarpinturas`. Nunca debe aparecer “Astro”.
-8. **Videos:** el **único** disparador del modal es el botón «Ver video» con
-   icono de play, centrado en la miniatura. La tarjeta (`<article>`), la imagen
-   y el texto no abren nada. `bindPlayButton()` ignora clics después de un
-   arrastre mayor a 10 px para no reproducir al deslizar el carrusel. El modal
-   mantiene focus trap, cierra con Escape/clic fuera y devuelve el foco.
+- Usar las utilidades generadas (`bg-brand`, `text-heading`, `bg-brand-green`,
+  etc.). **No hardcodear colores nuevos** en componentes.
+- Tipografía: **Nunito** (400, 600, 700, 800, 900), cargada en `Layout.astro` y
+  expuesta como `--font-sans`. El `<body>` usa `font-sans`.
+- Si cambia la tipografía, actualizar el `<link>` de Google Fonts y el token
+  `--font-sans`; no repartir `font-family` por componentes.
 
-## 5. Checklist antes de reportar un cambio terminado
+## 4. Decisiones actuales
 
-- [ ] `pnpm run check` → 0/0/0 y `pnpm run build` → correcto.
-- [ ] Título y favicon correctos (probar en incógnito por la caché de favicons).
-- [ ] Hero rotando cada 3 s sin pausarse por hover.
-- [ ] Videos: clic en la tarjeta **no** abre; clic en «Ver video» **sí** abre;
-      arrastrar sobre el botón **no** abre; Escape cierra y devuelve el foco.
-- [ ] FAQs y “Cómo se usa”: chevron abajo al cerrar, arriba al abrir.
-- [ ] 320/375/414/640/1440 px: “Inicio” y “Productos” visibles, sin solapes
-      ni scroll horizontal; sticky del catálogo pegado justo bajo el header.
-- [ ] Sin URLs de imágenes repetidas fuera de `media` y sin `ClientRouter`.
+1. **Navbar:** fondo `bg-brand`, solo el logo de Pinterex (el de Milcar se
+   quitó por pedido). Botones en píldora con anillo blanco
+   (`ring-2 ring-white/90`), activo/hover en `bg-brand-green` y texto
+   blanco. Separación: 16 px móvil, 40 px `sm`, 48 px `lg`. El header mide
+   **54 px en móvil** y **70 px desde `sm`**. El `ring` no altera la altura.
+2. **Footer:** fondo `bg-brand-deep`, texto legal centrado y bloque de contacto
+   a la derecha en desktop. En móvil se apila y sigue centrado. El `body` es
+   `flex min-h-screen flex-col` y `main` tiene `flex-1`, así el footer queda
+   pegado abajo aunque el body esté vacío.
+3. **Contacto:** `SITE.contact.whatsapp` es un placeholder (`#contacto`) hasta
+   recibir el número o enlace real. Cambiarlo solo en `src/config/site.ts`.
+4. **Páginas vacías:** `/` y `/productos` existen a propósito para que el navbar
+   no apunte a un 404 mientras se reconstruye el sitio.
+5. **Favicon:** `public/M.webp` (M mayúscula) + `public/favicon.ico`. No enlazar
+   `public/favicon.svg`, que quedó de la plantilla de Astro.
+6. **Título de pestaña:** `SITE.browserTitle = 'milcarpinturas'`. `/productos`
+   usa `Productos | milcarpinturas`.
+7. **Transiciones:** solo CSS nativo (`@view-transition` en `global.css`). No
+   agregar `ClientRouter` ni librerías de animación sin permiso.
+8. **Portada:** `HeroCarousel.astro` ocupa el ancho completo, avanza cada **5 s**
+   (`heroCarousel.intervalMs` en `config/site.ts`) y usa flechas naranjas
+   rellenas, sin borde. Las imágenes viven en `src/data/hero.ts`.
+9. **Aprende con Pinterex:** la tarjeta muestra un video por vez con flechas
+   verdes; el muñeco es un SVG (`ui/Mascot.astro`) para escalar nítido. En
+   móvil la tarjeta va arriba y el muñeco abajo. El bloque naranja contiene
+   “DESDE 2019” y el panel “El color nos une”.
+10. **¿Qué es? / Explora Pinterex:** el título naranja se factorizó en
+    `ui/SectionTitle.astro` y lo comparten las dos secciones. El splash
+    (`PinterexSplash.astro`) y las botellas (`BottlePlaceholder.astro`) son
+    **placeholders** hasta recibir el material definitivo: se reemplazan esos
+    componentes o `src/data/explore.ts` sin tocar la sección. En desktop el
+    hover atenúa la botella y muestra descripción + “Ver más”; en móvil ese
+    texto y botón se muestran siempre debajo del nombre.
+
+## 5. Checklist antes de reportar un cambio
+
+- [ ] `pnpm run check` → 0/0/0.
+- [ ] `pnpm run build` → correcto.
+- [ ] 320/375/640/1440 px sin scroll horizontal.
+- [ ] Navbar: “Inicio” y “Productos” visibles; activo/hover verde.
+- [ ] Portada y “Aprende con Pinterex”: flechas funcionan y no hay scroll
+      horizontal.
+- [ ] “Explora Pinterex”: hover muestra descripción + “Ver más” en desktop y
+      en móvil se ven siempre.
+- [ ] Footer pegado abajo, incluso con body vacío.
+- [ ] Colores nuevos solo como tokens en `global.css`.
+- [ ] `AGENTS.md` y `README.md` actualizados si cambió la estructura.
 
 ## 6. Referencias
 
 - Astro: https://docs.astro.build
-- Routing: https://docs.astro.build/en/guides/routing/
 - Componentes: https://docs.astro.build/en/basics/astro-components/
 - Estilos / Tailwind: https://docs.astro.build/en/guides/styling/
 - View Transitions: https://docs.astro.build/en/guides/view-transitions/

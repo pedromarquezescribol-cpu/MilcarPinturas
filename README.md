@@ -1,214 +1,191 @@
-# Pinterex — landing de pinturas
+# Pinterex — rediseño de la landing
 
-Landing informativa de **Pinterex**, una marca de **Milcar**, hecha con
-**Astro 7 + Tailwind 4 + TypeScript**. Dos categorías: PINTEREX (tela) y PVA
-(papel, cartón, madera). No muestra precios.
+Landing estática de **Pinterex**, una marca de **Milcar**, hecha con
+**Astro 7 + Tailwind 4 + TypeScript**.
 
-El sitio es 100 % estático, tiene dos páginas y no usa frameworks de UI ni
-librerías de animación. Las reglas operativas para agentes/herramientas están
-en [`AGENTS.md`](./AGENTS.md).
+> **Estado actual (diciembre 2026):** el sitio anterior se eliminó y se está
+> reconstruyendo por partes. Hoy existen el **navbar**, el **footer**, el
+> `Layout`, la home con **carrusel de portada** y la sección **“Aprende con
+> Pinterex”**. `/productos` sigue vacía a propósito.
 
-## Identidad de la pestaña
+## Requisitos
 
-| Elemento | Valor / archivo |
-| --- | --- |
-| Título en inicio | `milcarpinturas` |
-| Título en productos | `Productos \| milcarpinturas` |
-| Configuración | `SITE.browserTitle` y `seo` en `src/config/site.ts` |
-| Icono | `public/M.webp` + `public/favicon.ico` (generado desde esa imagen) |
-
-La **M de `M.webp` es mayúscula**. Si se reemplaza esa imagen, hay que volver a
-generar `favicon.ico` desde ella; si no, Chrome puede seguir mostrando el icono
-anterior. `public/favicon.svg` quedó de la plantilla de Astro y **no está en uso**.
+- **Node 24.22.3** (recomendado en esta máquina; con nvm-windows).
+- **pnpm 12.23.0**.
+- Instalación: `pnpm install`.
 
 ## Arranque
 
-Requisitos: Node >= 22.23.4 y pnpm.
-
 ```sh
-pnpm install
-pnpm dev        # http://localhost:4321 (primer plano)
-pnpm check      # tipos: 0 errores, 0 warnings, 0 hints
-pnpm build      # genera ./dist
-pnpm preview    # sirve ./dist
+pnpm astro dev --background   # http://localhost:4321
+pnpm astro dev status
+pnpm astro dev logs
+pnpm astro dev stop
 ```
 
-En este entorno el servidor se maneja en segundo plano:
-
-```sh
-pnpm astro dev --background   # arranca en http://localhost:4321
-pnpm astro dev status         # estado y PID
-pnpm astro dev logs           # requests recientes
-pnpm astro dev stop           # detenerlo
-```
-
-Si querés manejarlo desde tu terminal, primero `pnpm astro dev stop` y después
-`pnpm dev`. No corras ambos a la vez: chocan en el puerto 4321. Astro recarga
-solo los cambios, así que no hace falta reiniciar.
-
-## Páginas y secciones
-
-| Ruta | Secciones (en orden) |
-| --- | --- |
-| `/` | Hero con carrusel → Videos → Categorías (`#categorias`) → Pasos |
-| `/productos` | Hero → Barra de anclas → Productos (`#productos`) → Pasos (`#como-empezar`) → PVA (`#pva`) → Videos (`#videos`) → Preguntas (`#preguntas`) |
-
-Las páginas son **composition roots**: eligen secciones y les pasan datos por
-props. Las secciones de listado no importan datos por su cuenta. La excepción
-son `HomeHero.astro` y `ProductHero.astro`, que son únicas y leen la
-configuración y `media` directamente.
+Si preferís manejarlo desde tu terminal, primero ejecutá `pnpm astro dev stop`
+y recién después `pnpm dev`. No levantes dos servidores en el puerto 4321.
 
 ## Estructura
 
 ```text
 src/
-├── config/site.ts        rutas, navbar, footer, anclas, SEO y velocidad del hero
-├── types/content.ts      contratos de contenido
+├── assets/logos/            logos de Milcar y Pinterex
+├── components/layout/
+│   ├── Navbar.astro         header naranja con logo Pinterex y botones
+│   └── Footer.astro         footer naranja con texto legal y contacto
+├── components/sections/
+│   ├── HeroCarousel.astro   portada a pantalla completa, auto cada 5 s
+│   ├── LearnSection.astro   “Aprende con Pinterex”, videos y cierre naranja
+│   └── AboutSection.astro   “¿Qué es?” y “Explora Pinterex”
+├── components/ui/
+│   ├── Mascot.astro         mascota de Pinterex en SVG responsive
+│   ├── SectionTitle.astro   título naranja reutilizable de sección
+│   ├── ExploreCard.astro    tarjeta de producto con hover
+│   ├── BottlePlaceholder.astro  botella SVG provisional
+│   └── PinterexSplash.astro     splash con el logo, provisional
+├── config/site.ts           marca, rutas, navLinks, SEO, contacto y tiempos
 ├── data/
-│   ├── images.ts         diccionario único de fotos (media) + heroSlides
-│   ├── content.ts        categorías, pasos, intro PVA y FAQs
-│   ├── products.ts       productos textiles y PVA
-│   └── videos.ts         IDs de YouTube de los videos
-├── lib/
-│   ├── catalog.ts        selectores de productos
-│   ├── navigation.ts     detección de ruta activa
-│   └── youtube.ts        validación de IDs, miniaturas y URL embebida
-├── components/
-│   ├── ui/               Badge, ActionLink, Photo
-│   ├── layout/           Navbar y Footer
-│   └── sections/         HomeHero, VideoCarousel, CategoryCards, StepCards,
-│                         ProductHero, CatalogNav, ProductGrid, ProductCard,
-│                         PvaSection, Faq
+│   ├── hero.ts              slides de la portada
+│   ├── learn.ts             videos del carrusel de “Aprende”
+│   ├── history.ts           texto de “El color nos une”
+│   └── explore.ts           intro de “¿Qué es?” y productos
+├── layouts/Layout.astro     head, navbar, main y footer
+├── lib/navigation.ts        regla pura para marcar la ruta activa
+├── pages/
+│   ├── index.astro          hero + “Aprende” + “¿Qué es?”
+│   └── productos.astro      página vacía para no romper el navbar
 ├── scripts/
-│   ├── hero-carousel.ts  rotación de la portada
-│   └── video-carousel.ts scroll del carrusel + modal de video
-├── layouts/Layout.astro  head, navbar, slot y footer
-├── pages/                index.astro y productos.astro
-└── styles/global.css     tokens de marca y animaciones CSS
-public/                   M.webp, favicon.ico, favicon.svg (sin usar)
-src/assets/logos/         logomilcar.png y logo-pinterex.webp
+│   ├── hero-carousel.ts     avance automático y flechas de la portada
+│   └── learn-carousel.ts    cambio de video en la tarjeta
+├── styles/global.css        tokens de color/fuente y transiciones
+└── types/content.ts         contratos compartidos
+public/                      favicon y M.webp
 ```
-
-## Principio de contenido
-
-El usuario es una persona común. Por eso:
-
-- Una idea por sección y frases cortas.
-- Solo 4 preguntas frecuentes y 3 pasos de uso.
-- Los detalles largos (modo de uso, consejos) van dentro de un `<details>`:
-  están disponibles, pero no cansan a quien solo quiere mirar.
-- Cada ficha de producto responde a tres preguntas: **qué es, cuándo usarlo,
-  cómo usarlo**.
-- Sin precios.
 
 ## Dónde cambiar cada cosa
 
-| Quiero... | Editar |
-| --- | --- |
-| Colores o tipografía | `src/styles/global.css` (`@theme`) |
-| Marca, matriz, enlaces, footer o SEO | `src/config/site.ts` |
-| Título que se ve en la pestaña | `src/config/site.ts` (`SITE.browserTitle`) |
-| Icono de la pestaña | `public/M.webp` y regenerar `public/favicon.ico` |
-| Velocidad del carrusel de portada | `src/config/site.ts` (`heroCarousel.intervalMs`) |
-| Una imagen, o reutilizar la misma en varias partes | `src/data/images.ts` (objeto `media`) |
-| Fotos del hero | `src/data/images.ts` (`heroSlides`) |
-| Texto de los productos | `src/data/products.ts` |
-| Pasos, categorías, intro PVA o FAQs | `src/data/content.ts` |
-| Videos de Pinterex | `src/data/videos.ts` (el `id` de YouTube) |
-| Reglas de selección del catálogo | `src/lib/catalog.ts` |
-| Orden de las secciones | `src/pages/*.astro` |
-| Apariencia de badges o botones | `src/components/ui/Badge.astro` y `ActionLink.astro` |
+| Qué querés cambiar | Archivo |
+|---|---|
+| Nombre, razón social, rutas, SEO, contacto | `src/config/site.ts` |
+| Colores y tipografía base | `src/styles/global.css` (`@theme`) |
+| Fuente cargada desde Google Fonts | `src/layouts/Layout.astro` |
+| Logo, links y botones del navbar | `src/components/layout/Navbar.astro` |
+| Texto legal, botón de contacto y WhatsApp | `src/components/layout/Footer.astro` |
+| Slides de la portada | `src/data/hero.ts` |
+| Videos de “Aprende con Pinterex” | `src/data/learn.ts` |
+| Texto de “El color nos une” | `src/data/history.ts` |
+| Intro de “¿Qué es?” y productos | `src/data/explore.ts` |
+| Contenido de una página | `src/pages/*.astro` + nuevas secciones |
+| Regla de ruta activa | `src/lib/navigation.ts` |
 
-En `src/data/images.ts` cada clave de `media` es **una foto**, no una sección.
-Si la misma imagen aparece en el hero y en una tarjeta, ambas usan la misma
-clave. Para poner las fotos definitivas solo se reemplaza el valor de la clave
-y el cambio se replica en todo el sitio. Las fotos locales nuevo van en
-`public/` (`/nombre.ext`) o se importan desde `src/assets/` si se quiere URL
-con hash, como los logos del navbar.
+## Paleta
 
-## Comportamientos importantes
+Definida como tokens de Tailwind 4 en `global.css`:
 
-### Carrusel de portada
+| Token | Valor | Uso |
+|---|---|---|
+| `brand` | `#FE8300` | primario |
+| `brand-deep` | `#FE6B00` | primario 2 / footer |
+| `brand-soft` | `#FFF1DC` | fondo suave auxiliar |
+| `brand-green` | `#90D500` | activo/hover del navbar |
+| `brand-yellow` | `#FFC61E` | franja superior de la onda |
+| `heading` | `#FE6B00` | títulos |
+| `ink` | `#000000` | texto principal |
+| `whatsapp` | `#25D366` | icono de WhatsApp |
 
-- Rota automáticamente cada **3 s** (`heroCarousel.intervalMs` en `site.ts`,
-  pasado al DOM como `data-hero-interval`).
-- Tiene puntos clickeables y un contador `01 / 04`.
-- No se pausa al pasar el mouse ni con `prefers-reduced-motion`: es una
-  decisión de producto, no un bug.
+Usar las utilidades (`bg-brand`, `text-heading`, etc.) en lugar de valores
+sueltos. Si aparece un color nuevo, primero se agrega como token.
 
-### Carrusel de videos
+## Tipografía
 
-- Los IDs inválidos se descartan con `getPlayableVideos()`; las miniaturas
-  vienen de `img.youtube.com` y el reproductor usa `youtube-nocookie.com`.
-- El modal se cierra con el botón **Cerrar**, con `Escape` o haciendo clic
-  fuera, y devuelve el foco al botón que lo abrió. Mantiene el foco dentro
-  mientras está abierto (focus trap).
-- **Solo abre el video el botón «Ver video» con el icono de play**, centrado
-  en la miniatura. La tarjeta, la imagen y el texto no hacen nada al clickear,
-  para que deslizar el carrusel no reproduzca un video por accidente.
-- Además, si se detecta un arrastre de más de 10 px sobre ese botón, el clic
-  se ignora.
+- **Nunito** (400, 600, 700, 800, 900), cargada desde Google Fonts en
+  `Layout.astro`.
+- El token `--font-sans` de `global.css` la aplica globalmente.
+- Los tamaños y pesos se eligen por componente con utilidades Tailwind.
 
-### Desplegables y transiciones
+## Navbar
 
-- Los `<details data-smooth>` (productos y FAQs) muestran un chevron: abajo al
-  estar cerrados y arriba al estar abiertos.
-- La animación de altura es solo CSS (`::details-content` + `interpolate-size`)
-  y se aplica con `@supports`, con fallback al comportamiento nativo.
-- Las transiciones entre `/` y `/productos` son View Transitions nativas,
-  también solo CSS. No se usa `ClientRouter`.
-- Todo el movimiento se respeta con `prefers-reduced-motion`, excepto el
-  carrusel del hero, por decisión explícita.
+- Fondo naranja `bg-brand` y logo de Pinterex (el de Milcar se quitó por pedido).
+- Botones “Inicio” y “Productos” en píldora con anillo blanco.
+- Fondo fijo `bg-brand-deep` (`#FE6B00`); hover y ruta activa en
+  `bg-brand-green` (`#90D500`) con texto blanco.
+- Separación: 16 px móvil, 40 px `sm`, 48 px `lg`.
+- Altura del header: **54 px** en móvil y **70 px** desde `sm`.
+- “Productos” apunta a `/productos`, que hoy es una página vacía a propósito.
 
-### Navbar responsive
+## Portada
 
-- Una sola fila en todos los anchos. En móvil (< 640 px) se ocultan el logo
-  Pinterex y el separador para que no se superponga con los enlaces; desde
-  `sm` se muestran ambos logos.
-- **“Inicio” siempre está visible**, incluso en móvil. El logo también enlaza
-  al inicio y tiene un `aria-label` explícito.
-- El header mide 54 px en móvil y 70 px desde `sm`. Si cambiás su altura,
-  actualizá el sticky de `src/components/sections/CatalogNav.astro`
-  (`top-[54px] sm:top-[70px]`).
+- `HeroCarousel.astro` muestra imágenes de portada a pantalla completa.
+- Avanza sola cada **5 s** (`heroCarousel.intervalMs` en `config/site.ts`).
+- Flechas naranjas rellenas, sin borde; `←` y `→` en blanco.
+- Se pausa cuando la pestaña deja de estar visible.
+- Las imágenes se cambian en `src/data/hero.ts`.
 
-### Catálogo
+## Aprende con Pinterex
 
-- Un producto principal (`featured: true`) ocupa todo el ancho, con imagen y
-  texto en dos columnas grandes.
-- Los otros cuatro se muestran en una grilla 2×2 sin huecos.
-- El encabezado usa `products.length`, así que el número nunca se desincroniza.
+- Título, subtítulo y tarjeta blanca con carrusel de videos de YouTube.
+- Las flechas verdes cambian la miniatura y el texto del video a la vez.
+- Los videos (miniatura, descripción y enlace) están en `src/data/learn.ts`.
+- El muñeco es un **SVG inline** (`components/ui/Mascot.astro`): escala nítido.
+- En desktop va a la derecha, sobre la onda naranja. **En móvil la tarjeta va
+  arriba y el muñeco abajo**, como en el diseño.
+- El bloque naranja contiene “DESDE 2019” y el panel “El color nos une”, cuyo
+  texto vive en `src/data/history.ts`.
+- El fondo de la sección queda **blanco a propósito** hasta recibir la imagen
+  de fondo definitiva, que se aplicará al contenedor.
 
-## Paleta y tipografía
+## ¿Qué es? / Explora Pinterex
 
-Del logo `src/assets/logos/logomilcar.png`:
+- Mismo título naranja con contorno, ahora factorizado en
+  `components/ui/SectionTitle.astro` (también lo usa “Aprende con Pinterex”).
+- El splash con el logo de Pinterex (`PinterexSplash.astro`) y las botellas
+  (`BottlePlaceholder.astro`) son **placeholders**: se reemplazan cuando llegue
+  el material definitivo, sin tocar la sección.
+- El texto introductorio vive en `exploreIntro` y los productos en
+  `exploreProducts`, ambos en `src/data/explore.ts`.
+- En desktop, al pasar el cursor sobre una tarjeta se atenúa la botella y
+  aparecen la descripción y el botón “Ver más” (mismo estilo que el resto).
+- En móvil no hay hover: la descripción y el botón se muestran siempre debajo
+  del nombre del producto.
 
-| Token | Valor |
-| --- | --- |
-| `--color-brand` | `#FF9B02` |
-| `--color-brand-deep` | `#FD6B00` |
-| `--color-brand-soft` | `#FFF1DC` |
+## Footer
 
-Tipografía: **Nunito** (cargada desde Google Fonts en `Layout.astro`).
-Los estilos de badges, botones y fotos están centralizados en `src/components/ui/`.
+- Fondo `bg-brand-deep` (`#FE6B00`).
+- Texto legal centrado: año, razón social y crédito.
+- Botón “Contáctanos” + icono de WhatsApp a la derecha en desktop.
+- En móvil se apila y permanece centrado.
+- Queda pegado al fondo gracias a `body` en columna y `main` con `flex-1`.
+- El enlace de WhatsApp es un placeholder (`#contacto`) en `SITE.contact`.
+  Cuando esté el número real, se cambia solo en `src/config/site.ts`.
 
-## Verificación rápida
+## Cómo agregar una sección
 
-Antes de dar un cambio por terminado:
+1. Crear el componente en `src/components/sections/`.
+2. Recibir los textos/datos por props; no importar datos globales dentro de la
+   sección.
+3. Componer la sección desde `src/pages/index.astro` o `productos.astro`.
+4. Si el texto es largo o se repite, moverlo a `src/data/`.
+5. Verificar en 320/375/640/1440 px.
+
+## Verificación
 
 ```sh
-pnpm run check && pnpm run build
+pnpm run check   # 0 errores, 0 warnings, 0 hints
+pnpm run build   # genera dist/ estático
 ```
 
-Y en el navegador:
+El build es 100 % estático. Para publicar en Hostinger, subir **el contenido**
+de `dist/` a `public_html/`, incluyendo `_astro/`, `index.html`,
+`productos/index.html`, `M.webp` y `favicon.ico`. No subir `src/` ni
+`node_modules/`.
 
-1. Título de la pestaña = `milcarpinturas`; favicon = la “M” (probá en
-   incógnito si no se ve, los favicons se cachean aparte).
-2. Hero rotando cada 3 s; clic en la tarjeta de video **no** abre nada;
-   clic en «Ver video» **sí** abre; `Escape` cierra.
-3. Chevrons de FAQs y de “Cómo se usa” girando al abrir/cerrar.
-4. A 320, 375, 414, 640 y 1440 px: “Inicio” y “Productos” visibles, sin
-   solapes ni scroll horizontal, y la barra del catálogo pegada bajo el header.
+## Identidad de la pestaña
 
-Si el favicon sigue siendo el de Astro, no es el servidor: abrí
-`http://localhost:4321/M.webp` y `http://localhost:4321/favicon.ico`; si ambos
-muestran tu imagen, cerrá Chrome por completo y volvelo a abrir.
+| Ruta | Título |
+|---|---|
+| `/` | `milcarpinturas` |
+| `/productos` | `Productos | milcarpinturas` |
+
+Favicon: `public/M.webp` + `public/favicon.ico`. `public/favicon.svg` no está
+enlazado.

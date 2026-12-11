@@ -2,9 +2,14 @@
 
 @theme {
 	--font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
-	--color-brand: #FF9B02;
-	--color-brand-deep: #FD6B00;
+	--color-brand: #FE8300;
+	--color-brand-deep: #FE6B00;
 	--color-brand-soft: #FFF1DC;
+	--color-brand-green: #90D500;
+	--color-brand-yellow: #FFC61E;
+	--color-heading: #FE6B00;
+	--color-ink: #000000;
+	--color-whatsapp: #25D366;
 }
 
 @layer base {

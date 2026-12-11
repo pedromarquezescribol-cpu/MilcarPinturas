@@ -1,0 +1,84 @@
+---
+import type { BottleColors } from '../../types/content';
+
+/** Botella placeholder de un producto. Se reemplaza cuando llegue el material. */
+interface Props {
+	colors: BottleColors;
+	labelTitle: string;
+	labelSubtitle: string;
+}
+
+const { colors, labelTitle, labelSubtitle } = Astro.props;
+---
+
+<svg
+	class="h-auto w-full"
+	viewBox="0 0 200 280"
+	fill="none"
+	role="img"
+	aria-label={`Botella de ${labelTitle} ${labelSubtitle}`}
+>
+	<!-- Tapa -->
+	<rect x="52" y="8" width="96" height="42" rx="10" fill={colors.cap}></rect>
+	<rect x="52" y="36" width="96" height="14" rx="7" fill="#000000" opacity="0.12"></rect>
+	{
+		Array.from({ length: 7 }).map((_, index) => (
+			<rect
+				x={62 + index * 12}
+				y="14"
+				width="4"
+				height="24"
+				rx="2"
+				fill="#000000"
+				opacity="0.12"
+			/>
+		))
+	}
+
+	<!-- Cuello -->
+	<rect x="68" y="48" width="64" height="22" rx="6" fill={colors.body}></rect>
+
+	<!-- Cuerpo -->
+	<rect x="20" y="66" width="160" height="200" rx="28" fill={colors.body}></rect>
+	<rect x="36" y="88" width="20" height="156" rx="10" fill="#FFFFFF" opacity="0.28"></rect>
+	<ellipse cx="100" cy="72" rx="66" ry="9" fill="#FFFFFF" opacity="0.18"></ellipse>
+
+	<!-- Etiqueta -->
+	<rect
+		x="38"
+		y="124"
+		width="124"
+		height="112"
+		rx="14"
+		fill="#FFFFFF"
+		stroke={colors.accent}
+		stroke-width="3"></rect>
+	<circle cx="58" cy="145" r="10" fill={colors.accent} opacity="0.9"></circle>
+	<circle cx="73" cy="136" r="5" fill={colors.accent} opacity="0.65"></circle>
+	<circle cx="50" cy="160" r="4" fill={colors.accent} opacity="0.65"></circle>
+
+	<text
+		x="100"
+		y="181"
+		text-anchor="middle"
+		font-family="Nunito, sans-serif"
+		font-size="17"
+		font-weight="900"
+		fill="#241609">PINTEREX</text>
+	<text
+		x="100"
+		y="201"
+		text-anchor="middle"
+		font-family="Nunito, sans-serif"
+		font-size="11"
+		font-weight="900"
+		fill={colors.accent}>{labelTitle}</text>
+	<text
+		x="100"
+		y="216"
+		text-anchor="middle"
+		font-family="Nunito, sans-serif"
+		font-size="9"
+		font-weight="700"
+		fill="#6B5A4B">{labelSubtitle}</text>
+</svg>

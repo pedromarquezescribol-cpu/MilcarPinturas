@@ -1,19 +1,7 @@
-/**
- * Contratos de contenido. Solo los campos que la web realmente muestra.
- * Menos campos = menos texto que mantener y más fácil de auditar.
- */
-
-export type BadgeVariant = 'brand' | 'deep' | 'dark' | 'light' | 'soft' | 'muted';
-export type ActionVariant = 'dark' | 'brand' | 'deep' | 'light';
-
+/** Contratos base que usa el navbar. Se ampliarán al reconstruir el sitio. */
 export interface NavLink {
 	href: string;
 	label: string;
-}
-
-export interface FooterGroup {
-	title: string;
-	links: NavLink[];
 }
 
 export interface SeoMeta {
@@ -21,67 +9,39 @@ export interface SeoMeta {
 	description: string;
 }
 
-export interface BaseProduct {
-	id: string;
-	name: string;
-	description: string;
-	image: string;
-	alt: string;
-}
-
-/** Producto textil: qué es, para qué sirve y tres pasos de uso. */
-export interface TextileProduct extends BaseProduct {
-	tag: string;
-	presentation: string;
-	badges: string[];
-	steps: string[];
-	tip?: string;
-	featured?: boolean;
-}
-
-/** PVA: solo nombre, uso e imagen. */
-export interface PvaProduct extends BaseProduct {
-	bestFor: string;
-}
-
-export interface CategoryCard {
-	title: string;
-	description: string;
-	image: string;
-	alt: string;
-	href: string;
-	cta: string;
-	accent: 'brand' | 'deep';
-}
-
-export interface StepCard {
-	title: string;
-	text: string;
-	image: string;
-	alt: string;
-}
-
-export interface FaqItem {
-	question: string;
-	answer: string;
-}
-
-/** Foto de portada con su texto alternativo. */
 export interface HeroSlide {
 	src: string;
 	alt: string;
 }
 
-export interface DemoVideo {
-	id: string;
+/** Video que se muestra en el carrusel de "Aprende con Pinterex". */
+export interface LearnVideo {
 	title: string;
 	description: string;
-	badge: string;
+	thumbnail: string;
+	alt: string;
+	href: string;
 }
 
-export interface PvaIntro {
+/** Bloque de historia dentro del cierre naranja. */
+export interface StoryBlock {
 	title: string;
+	paragraphs: string[];
+}
+
+/** Colores de la botella placeholder de "Explora Pinterex". */
+export interface BottleColors {
+	body: string;
+	cap: string;
+	accent: string;
+}
+
+/** Producto placeholder de "Explora Pinterex". */
+export interface ExploreProduct {
+	id: string;
+	name: string;
 	description: string;
-	image: string;
-	imageAlt: string;
+	labelTitle: string;
+	labelSubtitle: string;
+	colors: BottleColors;
 }
