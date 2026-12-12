@@ -1,0 +1,19 @@
+---
+/** Icono de flecha direccional reutilizable para los controles de carrusel. */
+interface Props {
+	direction: 'prev' | 'next';
+	class?: string;
+}
+
+const { direction, class: className = 'h-6 w-6' } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+	{
+		direction === 'prev' ? (
+			<path d="M10 4 2 12l8 8v-5h13V9H10V4Z" />
+		) : (
+			<path d="M14 4l8 8-8 8v-5H1V9h13V4Z" />
+		)
+	}
+</svg>

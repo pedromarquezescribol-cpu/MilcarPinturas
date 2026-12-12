@@ -1,0 +1,80 @@
+---
+/**
+ * Manchas decorativas SVG provisionales para fondos de sección.
+ * Se reemplazan cuando lleguen las texturas o fondos definitivos de marketing.
+ */
+interface Props {
+	variant: 'products-hero' | 'paint-types' | 'learn-carousel' | 'milcar-card';
+}
+
+const { variant } = Astro.props;
+
+const SPLASH_LAYOUTS = {
+	'products-hero': {
+		viewBox: '0 0 1440 600',
+		className: 'opacity-80',
+		circles: [
+			{ cx: 710, cy: -10, r: 68, fill: '#FFC61E', opacity: '0.65' },
+			{ cx: 1390, cy: 18, r: 88, fill: '#90D500', opacity: '0.7' },
+			{ cx: 1310, cy: 10, r: 46, fill: '#0095D9', opacity: '0.55' },
+			{ cx: 48, cy: 575, r: 95, fill: '#FE8300', opacity: '0.7' },
+			{ cx: 720, cy: 595, r: 78, fill: '#FFC61E', opacity: '0.7' },
+			{ cx: 1385, cy: 580, r: 105, fill: '#D63384', opacity: '0.75' },
+			{ cx: 1290, cy: 595, r: 50, fill: '#FFC61E', opacity: '0.65' },
+		],
+	},
+	'paint-types': {
+		viewBox: '0 0 1440 800',
+		className: 'opacity-65',
+		circles: [
+			{ cx: 1365, cy: 18, r: 56, fill: '#FFC61E', opacity: '1' },
+			{ cx: 1290, cy: 10, r: 28, fill: '#D63384', opacity: '0.7' },
+			{ cx: 12, cy: 390, r: 54, fill: '#0095D9', opacity: '0.65' },
+			{ cx: 28, cy: 445, r: 34, fill: '#90D500', opacity: '0.7' },
+		],
+	},
+	'learn-carousel': {
+		viewBox: '0 0 1440 620',
+		className: 'opacity-70',
+		circles: [
+			{ cx: 18, cy: 24, r: 68, fill: '#FFC61E', opacity: '1' },
+			{ cx: 72, cy: 12, r: 30, fill: '#FE8300', opacity: '0.65' },
+			{ cx: 1416, cy: 40, r: 80, fill: '#90D500', opacity: '0.8' },
+			{ cx: 1350, cy: 12, r: 46, fill: '#0095D9', opacity: '0.65' },
+			{ cx: 290, cy: 605, r: 52, fill: '#90D500', opacity: '0.6' },
+			{ cx: 1290, cy: 600, r: 68, fill: '#FFC61E', opacity: '0.7' },
+		],
+	},
+	'milcar-card': {
+		viewBox: '0 0 900 180',
+		className: 'opacity-75',
+		circles: [
+			{ cx: 145, cy: -6, r: 34, fill: '#FFC61E', opacity: '1' },
+			{ cx: 182, cy: 8, r: 18, fill: '#FE8300', opacity: '0.65' },
+			{ cx: 482, cy: -8, r: 30, fill: '#9B59B6', opacity: '0.8' },
+			{ cx: 888, cy: 14, r: 36, fill: '#90D500', opacity: '0.85' },
+			{ cx: 852, cy: 8, r: 18, fill: '#46B8DA', opacity: '0.7' },
+			{ cx: 24, cy: 166, r: 42, fill: '#1C94D2', opacity: '0.85' },
+			{ cx: 70, cy: 176, r: 24, fill: '#90D500', opacity: '0.7' },
+			{ cx: 468, cy: 178, r: 34, fill: '#FFC61E', opacity: '0.85' },
+			{ cx: 510, cy: 178, r: 20, fill: '#E84393', opacity: '0.75' },
+			{ cx: 894, cy: 70, r: 24, fill: '#9B59B6', opacity: '0.75' },
+		],
+	},
+} as const;
+
+const layout = SPLASH_LAYOUTS[variant];
+---
+
+<svg
+	class:list={['pointer-events-none absolute inset-0 h-full w-full', layout.className]}
+	viewBox={layout.viewBox}
+	preserveAspectRatio="none"
+	aria-hidden="true"
+>
+	{
+		layout.circles.map((circle) => (
+			<circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={circle.fill} opacity={circle.opacity} />
+		))
+	}
+</svg>

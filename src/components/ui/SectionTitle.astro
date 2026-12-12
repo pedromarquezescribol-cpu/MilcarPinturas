@@ -2,21 +2,27 @@
 /** Título de sección reutilizable: naranja con contorno blanco y sombra. */
 interface Props {
 	id?: string;
+	as?: 'h2' | 'h3' | 'span';
+	size?: 'lg' | 'sm';
 	class?: string;
 }
 
-const { id, class: className = '' } = Astro.props;
+const { id, as: Tag = 'h2', size = 'lg', class: className = '' } = Astro.props;
+
+const sizeClasses =
+	size === 'sm' ? 'text-lg sm:text-xl' : 'text-3xl sm:text-4xl lg:text-5xl';
 ---
 
-<h2
+<Tag
 	id={id}
 	class:list={[
-		'title-outline text-center text-3xl font-black uppercase leading-none tracking-tight text-heading sm:text-4xl lg:text-5xl',
+		'title-outline text-center font-display font-black uppercase leading-none tracking-tight text-heading',
+		sizeClasses,
 		className,
 	]}
 >
 	<slot />
-</h2>
+</Tag>
 
 <style>
 	.title-outline {

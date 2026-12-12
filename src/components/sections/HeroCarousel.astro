@@ -1,5 +1,6 @@
 ---
 import type { HeroSlide } from '../../types/content';
+import ArrowIcon from '../ui/ArrowIcon.astro';
 
 interface Props {
 	slides: HeroSlide[];
@@ -44,14 +45,7 @@ const { slides, ctaHref, ctaLabel = 'Ver más', intervalMs = 5000 } = Astro.prop
 			aria-label="Imagen anterior"
 			class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-deep/80 text-white shadow-lg transition hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:left-5 sm:h-12 sm:w-12"
 		>
-			<svg
-				class="h-6 w-6 sm:h-7 sm:w-7"
-				viewBox="0 0 24 24"
-				fill="currentColor"
-				aria-hidden="true"
-			>
-				<path d="M10 4 2 12l8 8v-5h13V9H10V4Z"></path>
-			</svg>
+			<ArrowIcon direction="prev" class="h-6 w-6 sm:h-7 sm:w-7" />
 		</button>
 
 		<button
@@ -60,14 +54,7 @@ const { slides, ctaHref, ctaLabel = 'Ver más', intervalMs = 5000 } = Astro.prop
 			aria-label="Imagen siguiente"
 			class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-deep/80 text-white shadow-lg transition hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:right-5 sm:h-12 sm:w-12"
 		>
-			<svg
-				class="h-6 w-6 sm:h-7 sm:w-7"
-				viewBox="0 0 24 24"
-				fill="currentColor"
-				aria-hidden="true"
-			>
-				<path d="M14 4l8 8-8 8v-5H1V9h13V4Z"></path>
-			</svg>
+			<ArrowIcon direction="next" class="h-6 w-6 sm:h-7 sm:w-7" />
 		</button>
 
 		<a

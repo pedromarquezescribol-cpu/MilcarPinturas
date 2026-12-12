@@ -1,0 +1,104 @@
+---
+import type { PaintTypesContent } from '../../types/content';
+import BottlePlaceholder from '../ui/BottlePlaceholder.astro';
+import PaintSplashes from '../ui/PaintSplashes.astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+import TwoToneWave from '../ui/TwoToneWave.astro';
+
+interface Props {
+	content: PaintTypesContent;
+}
+
+const { content } = Astro.props;
+
+const fanOffsets = [
+	'-rotate-12 -mr-3 drop-shadow-[0_8px_14px_rgba(0,0,0,0.18)]',
+	'z-10 -translate-y-1 drop-shadow-[0_10px_16px_rgba(0,0,0,0.2)]',
+	'rotate-12 -ml-3 drop-shadow-[0_8px_14px_rgba(0,0,0,0.18)]',
+] as const;
+---
+
+<section class="relative overflow-hidden bg-white pt-10 sm:pt-14" aria-labelledby="tipos-pintura-title">
+	<PaintSplashes variant="paint-types" />
+
+	<div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+		<SectionTitle id="tipos-pintura-title" class="sm:text-left">
+			{content.title}
+		</SectionTitle>
+
+		<div class="mt-10 space-y-10 sm:mt-12 sm:space-y-12">
+			{
+				content.items.map((item) => {
+					const isMediaRight = item.mediaSide === 'right';
+
+					return (
+						<article
+							id={item.id}
+							class="relative scroll-mt-24 rounded-[34px] border-4 border-brand bg-white px-5 pb-7 pt-8 shadow-[0_14px_30px_rgba(0,0,0,0.14)] sm:rounded-[40px] sm:px-8 sm:pb-8 sm:pt-7"
+						>
+							<div class="grid items-center gap-6 md:grid-cols-2 md:gap-8">
+								<div class:list={['flex items-center justify-center', isMediaRight && 'md:order-2']}>
+									{item.media.src ? (
+										<img
+											src={item.media.src}
+											alt={item.media.alt}
+											loading="lazy"
+											class="mx-auto max-h-56 w-auto object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.16)]"
+										/>
+									) : (
+										<div
+											class="flex items-end justify-center py-2"
+											role="img"
+											aria-label={item.media.alt}
+										>
+											{item.media.placeholders.map((bottle, bottleIndex) => (
+												<div
+													class:list={[
+														'w-24 sm:w-28',
+														fanOffsets[bottleIndex] ?? fanOffsets[1],
+													]}
+												>
+													<BottlePlaceholder
+														colors={bottle.colors}
+														labelTitle={bottle.labelTitle}
+														labelSubtitle={bottle.labelSubtitle}
+														decorative
+													/>
+												</div>
+											))}
+										</div>
+									)}
+								</div>
+
+								<div class:list={['text-center', isMediaRight && 'md:order-1']}>
+									<h3>
+										<span class="flex justify-center md:-mt-14 md:mb-1">
+											<SectionTitle
+												as="span"
+												class="inline-block rounded-full bg-white/95 px-2.5"
+											>
+												{item.titlePrefix}
+											</SectionTitle>
+										</span>
+										<span class="mt-1 block font-hand text-3xl font-bold leading-tight tracking-wide text-ink sm:text-4xl">
+											{item.subtitle}
+										</span>
+									</h3>
+
+									<p class="mt-3 text-sm font-bold leading-relaxed text-ink/90 sm:text-[15px]">
+										{item.description}
+									</p>
+								</div>
+							</div>
+						</article>
+					);
+				})
+			}
+		</div>
+	</div>
+
+	<!-- Onda bicolor que enlaza con la sección naranja "Colores Pinterex" -->
+	<div class="relative mt-8 sm:mt-12">
+		<TwoToneWave variant="paint-types" />
+	</div>
+</section>

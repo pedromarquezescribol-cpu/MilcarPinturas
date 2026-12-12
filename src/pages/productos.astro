@@ -1,6 +1,33 @@
 ---
-import { seo } from '../config/site';
+import LearnCarouselSection from '../components/sections/LearnCarouselSection.astro';
+import MilcarSection from '../components/sections/MilcarSection.astro';
+import PaintTypesSection from '../components/sections/PaintTypesSection.astro';
+import ProductColorsSection from '../components/sections/ProductColorsSection.astro';
+import ProductsHero from '../components/sections/ProductsHero.astro';
+import { navLinks, seo, socialLinks } from '../config/site';
+import { exploreProducts } from '../data/explore';
+import { learnVideos } from '../data/learn';
+import { milcarContent } from '../data/milcar';
+import {
+	paintTypesContent,
+	productColorsContent,
+	productsHeroContent,
+} from '../data/products';
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title={seo.products.title} description={seo.products.description}></Layout>
+<Layout title={seo.products.title} description={seo.products.description}>
+	<ProductsHero content={productsHeroContent} />
+
+	<PaintTypesSection content={paintTypesContent} />
+
+	<ProductColorsSection content={productColorsContent} products={exploreProducts} />
+
+	<LearnCarouselSection videos={learnVideos} />
+
+	<MilcarSection
+		content={milcarContent}
+		navLinks={navLinks}
+		socialLinks={socialLinks}
+	/>
+</Layout>

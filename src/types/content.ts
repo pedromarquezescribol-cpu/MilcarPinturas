@@ -1,4 +1,7 @@
 /** Contratos compartidos de navegación, SEO y secciones de la landing. */
+
+/* --- Navegación, SEO y enlaces globales --- */
+
 export interface NavLink {
 	href: string;
 	label: string;
@@ -9,12 +12,23 @@ export interface SeoMeta {
 	description: string;
 }
 
+export type SocialPlatform = 'youtube' | 'instagram' | 'facebook' | 'tiktok';
+
+/** Enlace a una red social mostrada en la sección institucional de Milcar. */
+export interface SocialLink {
+	platform: SocialPlatform;
+	label: string;
+	href: string;
+}
+
+/* --- Secciones de inicio --- */
+
 export interface HeroSlide {
 	src: string;
 	alt: string;
 }
 
-/** Video que se muestra en el carrusel de "Aprende con Pinterex". */
+/** Video que se muestra en los carruseles de "Aprende con Pinterex". */
 export interface LearnVideo {
 	title: string;
 	description: string;
@@ -23,24 +37,19 @@ export interface LearnVideo {
 	href: string;
 }
 
-/** Bloque de historia dentro del cierre naranja. */
+/** Bloque de historia dentro del cierre naranja de "Aprende con Pinterex". */
 export interface StoryBlock {
 	title: string;
 	paragraphs: string[];
 }
 
-/** Colores de la botella placeholder de "Explora Pinterex". */
+/* --- Catálogo compartido de productos Pinterex --- */
+
+/** Colores de la botella SVG provisional. */
 export interface BottleColors {
 	body: string;
 	cap: string;
 	accent: string;
-}
-
-/** Imagen o icono de producto para "Explora Pinterex". */
-export interface ProductIcon {
-	/** Ruta de la imagen final (ej. "/images/productos/textil.webp") o null mientras se use el placeholder. */
-	src: string | null;
-	alt: string;
 }
 
 /** Datos provisionales para renderizar la botella SVG mientras llegan las imágenes finales. */
@@ -50,7 +59,14 @@ export interface BottlePlaceholderData {
 	colors: BottleColors;
 }
 
-/** Producto de "Explora Pinterex" cargado desde JSON. */
+/** Imagen o icono de producto para "Explora Pinterex" y "Colores Pinterex". */
+export interface ProductIcon {
+	/** Ruta de la imagen final (ej. "/images/productos/textil.webp") o null mientras se use el placeholder. */
+	src: string | null;
+	alt: string;
+}
+
+/** Producto de Pinterex cargado desde `src/data/explore.json`. */
 export interface ExploreProduct {
 	id: string;
 	name: string;
@@ -60,7 +76,7 @@ export interface ExploreProduct {
 	placeholder: BottlePlaceholderData;
 }
 
-/** Estructura completa del catálogo introductorio en `src/data/explore.json`. */
+/** Estructura completa de `src/data/explore.json`. */
 export interface ExploreContent {
 	introTitle: string;
 	intro: string;
@@ -70,14 +86,61 @@ export interface ExploreContent {
 	products: ExploreProduct[];
 }
 
-export type SocialPlatform = 'youtube' | 'instagram' | 'facebook' | 'tiktok';
+/* --- Secciones de `/productos` --- */
 
-/** Enlace a una red social mostrada en la sección final. */
-export interface SocialLink {
-	platform: SocialPlatform;
+/** Botón de categoría de pintura en la portada de `/productos`. */
+export interface ProductCategory {
+	id: string;
 	label: string;
 	href: string;
 }
+
+/** Banner fijo superior de `/productos` (imagen final o par de botellas provisionales). */
+export interface ProductHeroBanner {
+	/** Ruta de la imagen final del banner o null mientras se use el placeholder. */
+	src: string | null;
+	alt: string;
+	placeholders: [BottlePlaceholderData, BottlePlaceholderData];
+}
+
+/** Contenido de la portada de `/productos` en `src/data/products.json`. */
+export interface ProductsHeroContent {
+	title: string;
+	banner: ProductHeroBanner;
+	categories: ProductCategory[];
+}
+
+/** Imagen definitiva o grupo de botellas provisionales para "Tipos de pintura". */
+export interface PaintTypeMedia {
+	/** Ruta de la imagen final (ej. "/images/productos/tipo-textil.webp") o null si usa placeholders. */
+	src: string | null;
+	alt: string;
+	placeholders: BottlePlaceholderData[];
+}
+
+/** Tarjeta de categoría principal dentro de "Tipos de pintura". */
+export interface PaintTypeItem {
+	id: string;
+	titlePrefix: string;
+	subtitle: string;
+	description: string;
+	mediaSide: 'left' | 'right';
+	media: PaintTypeMedia;
+}
+
+/** Contenido de la sección "Tipos de pintura" en `/productos`. */
+export interface PaintTypesContent {
+	title: string;
+	items: PaintTypeItem[];
+}
+
+/** Encabezado de la sección "Colores Pinterex" en `/productos`. */
+export interface ProductColorsContent {
+	title: string;
+	ctaLabel: string;
+}
+
+/* --- Cierre institucional de Milcar --- */
 
 /** Contenido de la sección institucional de Milcar arriba del footer. */
 export interface MilcarSectionContent {

@@ -1,0 +1,75 @@
+---
+import type { LearnVideo } from '../../types/content';
+
+/** Miniatura enlazada a YouTube con botón de play y píldora CTA reutilizable. */
+interface Props {
+	video: LearnVideo;
+	ctaLabel: string;
+	aspectClass?: string;
+	playStyle?: 'solid' | 'glass';
+	eager?: boolean;
+	hidden?: boolean;
+	isCarouselMedia?: boolean;
+	class?: string;
+}
+
+const {
+	video,
+	ctaLabel,
+	aspectClass = 'aspect-[4/3]',
+	playStyle = 'solid',
+	eager = false,
+	hidden = false,
+	isCarouselMedia = false,
+	class: className = '',
+} = Astro.props;
+
+const isGlass = playStyle === 'glass';
+---
+
+<a
+	href={video.href}
+	target="_blank"
+	rel="noopener noreferrer"
+	hidden={hidden}
+	data-learn-media={isCarouselMedia ? '' : undefined}
+	class:list={[
+		'group relative block focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep',
+		className,
+	]}
+>
+	<img
+		src={video.thumbnail}
+		alt={video.alt}
+		width="900"
+		height="700"
+		loading={eager ? 'eager' : 'lazy'}
+		class:list={[aspectClass, 'w-full object-cover transition duration-300 group-hover:scale-[1.03]']}
+	/>
+	<span
+		class="absolute inset-0 bg-black/15 transition group-hover:bg-black/25"
+		aria-hidden="true"></span>
+	<span
+		class:list={[
+			'absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full transition group-hover:scale-105',
+			isGlass
+				? 'h-12 w-12 border-2 border-white/95 bg-white/30 text-white shadow-md backdrop-blur-[1px]'
+				: 'h-14 w-14 bg-white/90 text-brand-deep shadow-lg',
+		]}
+		aria-hidden="true"
+	>
+		<svg class="ml-0.5 h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M8 5v14l11-7Z"></path>
+		</svg>
+	</span>
+	<span
+		class:list={[
+			'absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full font-extrabold text-white shadow-lg ring-2 transition',
+			isGlass
+				? 'bottom-2.5 bg-brand px-4 py-1 text-xs ring-white/90 group-hover:bg-brand-deep'
+				: 'bottom-3 bg-brand-deep px-5 py-1.5 text-xs ring-white/80 group-hover:brightness-95 sm:bottom-4 sm:px-6 sm:py-2 sm:text-sm',
+		]}
+	>
+		{ctaLabel}
+	</span>
+</a>

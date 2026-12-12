@@ -1,7 +1,10 @@
 ---
 import type { LearnVideo, StoryBlock } from '../../types/content';
+import ArrowIcon from '../ui/ArrowIcon.astro';
 import Mascot from '../ui/Mascot.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
+import TwoToneWave from '../ui/TwoToneWave.astro';
+import VideoThumbnail from '../ui/VideoThumbnail.astro';
 
 interface Props {
 	videos: LearnVideo[];
@@ -18,7 +21,7 @@ const { videos, story } = Astro.props;
 	<div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 		<header class="text-center">
 			<SectionTitle id="aprende-title">Aprende con Pinterex</SectionTitle>
-			<p class="mt-2 text-lg font-extrabold italic text-ink sm:text-2xl">
+			<p class="mt-2 font-hand text-2xl font-bold tracking-wide text-ink sm:text-3xl">
 				Ideas para empezar a pintar
 			</p>
 		</header>
@@ -35,37 +38,13 @@ const { videos, story } = Astro.props;
 					<div class="relative sm:w-[46%] sm:shrink-0">
 						{
 							videos.map((video, index) => (
-								<a
-									href={video.href}
-									target="_blank"
-									rel="noopener noreferrer"
+								<VideoThumbnail
+									video={video}
+									ctaLabel="Ver video"
+									eager={index === 0}
 									hidden={index !== 0}
-									data-learn-media
-									class="group relative block"
-								>
-									<img
-										src={video.thumbnail}
-										alt={video.alt}
-										width="900"
-										height="700"
-										loading={index === 0 ? 'eager' : 'lazy'}
-										class="aspect-[4/3] w-full object-cover"
-									/>
-									<span class="absolute inset-0 bg-black/10 transition group-hover:bg-black/20" aria-hidden="true" />
-									<span
-										class="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand-deep shadow-lg transition group-hover:scale-105"
-										aria-hidden="true"
-									>
-										<svg class="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
-											<path d="M8 5v14l11-7Z" />
-										</svg>
-									</span>
-									<span
-										class="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-deep px-5 py-1.5 text-xs font-extrabold text-white shadow-lg ring-2 ring-white/80 transition group-hover:brightness-95 sm:bottom-4 sm:px-6 sm:py-2 sm:text-sm"
-									>
-										Ver video
-									</span>
-								</a>
+									isCarouselMedia
+								/>
 							))
 						}
 					</div>
@@ -74,10 +53,10 @@ const { videos, story } = Astro.props;
 						{
 							videos.map((video, index) => (
 								<div hidden={index !== 0} data-learn-body class="flex flex-col items-center">
-									<h3 class="text-lg font-black uppercase leading-tight text-heading sm:text-xl">
+									<h3 class="font-display text-lg font-black uppercase leading-tight text-heading sm:text-xl">
 										{video.title}
 									</h3>
-									<p class="mt-2 max-w-xs text-sm font-semibold leading-6 text-ink/80">
+									<p class="mt-2 max-w-xs text-sm font-bold leading-6 text-ink/85">
 										{video.description}
 									</p>
 								</div>
@@ -91,9 +70,7 @@ const { videos, story } = Astro.props;
 								aria-label="Video anterior"
 								class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-green text-white shadow-md transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-deep focus-visible:ring-offset-2"
 							>
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-									<path d="M10 4 2 12l8 8v-5h13V9H10V4Z" />
-								</svg>
+								<ArrowIcon direction="prev" class="h-5 w-5" />
 							</button>
 							<button
 								type="button"
@@ -101,9 +78,7 @@ const { videos, story } = Astro.props;
 								aria-label="Video siguiente"
 								class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-green text-white shadow-md transition hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-deep focus-visible:ring-offset-2"
 							>
-								<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-									<path d="M14 4l8 8-8 8v-5H1V9h13V4Z" />
-								</svg>
+								<ArrowIcon direction="next" class="h-5 w-5" />
 							</button>
 						</div>
 					</div>
@@ -119,26 +94,12 @@ const { videos, story } = Astro.props;
 
 	<!-- Bloque naranja: onda superior bicolor, cierre y panel de historia -->
 	<div class="relative mt-4">
-		<svg
-			class="block h-24 w-full sm:h-36 lg:h-48"
-			viewBox="0 0 1440 240"
-			preserveAspectRatio="none"
-			aria-hidden="true"
-		>
-			<!-- Franja amarilla: baja en un valle suave, sube detrás de la mascota y cae en medialuna a la derecha -->
-			<path
-				class="fill-brand-yellow"
-				d="M0 62C150 64 270 122 430 122C650 122 840 16 1050 16C1220 16 1340 66 1440 118V240H0Z"></path>
-			<!-- Onda naranja oscura: mantiene la franja amarilla a la izquierda y cae más pronunciada a la derecha -->
-			<path
-				class="fill-brand-deep"
-				d="M0 108C160 112 280 152 440 152C630 152 770 74 950 74C1160 74 1300 156 1440 228V240H0Z"></path>
-		</svg>
+		<TwoToneWave variant="learn" />
 
 		<div class="-mt-px bg-brand-deep px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
 			<div class="mx-auto max-w-6xl">
 				<p
-					class="desde-outline text-center text-[clamp(2.5rem,9vw,6.5rem)] font-black uppercase leading-none tracking-tight text-brand-soft"
+					class="desde-outline text-center font-display text-[clamp(2.5rem,9vw,6.5rem)] font-black uppercase leading-none tracking-tight text-brand-soft"
 				>
 					Desde 2019
 				</p>
@@ -149,10 +110,10 @@ const { videos, story } = Astro.props;
 					<Mascot class="w-32 shrink-0 scale-x-[-1] sm:w-40 lg:w-48" />
 
 					<div class="text-center sm:text-left">
-						<h3 class="text-2xl font-black text-ink sm:text-3xl">{story.title}</h3>
+						<h3 class="font-hand text-3xl font-bold tracking-wide text-ink sm:text-4xl">{story.title}</h3>
 						{
 							story.paragraphs.map((paragraph) => (
-								<p class="mt-3 text-sm font-semibold leading-6 text-ink/80">{paragraph}</p>
+								<p class="mt-3 text-sm font-bold leading-6 text-ink/85">{paragraph}</p>
 							))
 						}
 					</div>

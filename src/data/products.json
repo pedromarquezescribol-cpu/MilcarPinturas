@@ -1,0 +1,150 @@
+{
+	"hero": {
+		"title": "Nuestros Productos",
+		"banner": {
+			"src": null,
+			"alt": "Termolina Lechosa y Pintura Textil Pinterex",
+			"placeholders": [
+				{
+					"labelTitle": "TERMOLINA",
+					"labelSubtitle": "LECHOSA",
+					"colors": {
+						"body": "#F3F4F6",
+						"cap": "#FE6B00",
+						"accent": "#E21F26"
+					}
+				},
+				{
+					"labelTitle": "PINTURA",
+					"labelSubtitle": "TEXTIL",
+					"colors": {
+						"body": "#FFC61E",
+						"cap": "#F3F4F6",
+						"accent": "#1C7CC4"
+					}
+				}
+			]
+		},
+		"categories": [
+			{
+				"id": "textil",
+				"label": "Textil",
+				"href": "#textil"
+			},
+			{
+				"id": "textil-metalico",
+				"label": "Textil Metálico",
+				"href": "#textil-metalico"
+			},
+			{
+				"id": "complementos",
+				"label": "Complementos",
+				"href": "#complementos"
+			},
+			{
+				"id": "pva",
+				"label": "PVA",
+				"href": "#pva"
+			},
+			{
+				"id": "pva-metalico",
+				"label": "PVA Metálico",
+				"href": "#pva-metalico"
+			},
+			{
+				"id": "pva-fosforescente",
+				"label": "PVA Fosforescente",
+				"href": "#pva-fosforescente"
+			}
+		]
+	},
+	"paintTypes": {
+		"title": "Tipos de pintura",
+		"items": [
+			{
+				"id": "textil",
+				"titlePrefix": "Pintura",
+				"subtitle": "textil",
+				"description": "La pintura textil Pinterex de Milcar se aplica directamente sobre la tela y es ideal para personalizar prendas, bolsos y otros accesorios de fibras naturales. Ofrece colores vivos e intensos, tiene buen rendimiento y es soluble en agua. Puedes mezclar sus colores entre sí para crear tus propios tonos.",
+				"mediaSide": "left",
+				"media": {
+					"src": null,
+					"alt": "Frascos de pintura textil Pinterex en verde, amarillo y rojo",
+					"placeholders": [
+						{
+							"labelTitle": "PINTURA",
+							"labelSubtitle": "TEXTIL",
+							"colors": {
+								"body": "#B8E600",
+								"cap": "#F3F4F6",
+								"accent": "#1C7CC4"
+							}
+						},
+						{
+							"labelTitle": "PINTURA",
+							"labelSubtitle": "TEXTIL",
+							"colors": {
+								"body": "#FFC61E",
+								"cap": "#F3F4F6",
+								"accent": "#1C7CC4"
+							}
+						},
+						{
+							"labelTitle": "PINTURA",
+							"labelSubtitle": "TEXTIL",
+							"colors": {
+								"body": "#E21F26",
+								"cap": "#F3F4F6",
+								"accent": "#1C7CC4"
+							}
+						}
+					]
+				}
+			},
+			{
+				"id": "pva",
+				"titlePrefix": "Pintura",
+				"subtitle": "Artesanía y PVA",
+				"description": "La pintura PVA Pinterex de Milcar está lista para usar y deja un acabado mate resistente. Es ideal para decorar artesanías de madera, MDF, cerámica, yeso, cuero y goma eva. Es soluble en agua y puedes mezclar sus colores entre sí para crear tus propios tonos.",
+				"mediaSide": "right",
+				"media": {
+					"src": null,
+					"alt": "Frascos de pintura PVA Pinterex en celeste, amarillo y fucsia",
+					"placeholders": [
+						{
+							"labelTitle": "ARTESANÍA",
+							"labelSubtitle": "PVA",
+							"colors": {
+								"body": "#0095D9",
+								"cap": "#E21F26",
+								"accent": "#005E9C"
+							}
+						},
+						{
+							"labelTitle": "ARTESANÍA",
+							"labelSubtitle": "PVA",
+							"colors": {
+								"body": "#FFC61E",
+								"cap": "#E21F26",
+								"accent": "#005E9C"
+							}
+						},
+						{
+							"labelTitle": "ARTESANÍA",
+							"labelSubtitle": "PVA",
+							"colors": {
+								"body": "#EC3E94",
+								"cap": "#E21F26",
+								"accent": "#005E9C"
+							}
+						}
+					]
+				}
+			}
+		]
+	},
+	"colors": {
+		"title": "Colores Pinterex",
+		"ctaLabel": "Ver más"
+	}
+}

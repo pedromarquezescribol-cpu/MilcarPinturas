@@ -5,9 +5,12 @@ Landing estática de **Pinterex**, una marca de **Milcar**, hecha con
 
 > **Estado actual (diciembre 2026):** el sitio anterior se eliminó y se está
 > reconstruyendo por partes. Hoy existen el **navbar**, el **footer**, el
-> `Layout` y la home completa (**carrusel de portada**, **“Aprende con
+> `Layout`, la home completa (**carrusel de portada**, **“Aprende con
 > Pinterex”**, **“¿Qué es?” / “Explora Pinterex”** y la **sección institucional
-> de Milcar** con menú y redes). `/productos` sigue vacía a propósito.
+> de Milcar** con menú y redes) y `/productos` completa (**portada fija +
+> categorías animadas**, **“Tipos de pintura”**, **“Colores Pinterex”**,
+> **carrusel “Aprende con Pinterex”** y el **cierre de Milcar**), con
+> placeholders donde faltan artes finales.
 
 ## Requisitos
 
@@ -36,35 +39,46 @@ src/
 │   ├── Navbar.astro         header naranja con logo Pinterex y botones
 │   └── Footer.astro         footer naranja con texto legal y contacto
 ├── components/sections/
-│   ├── HeroCarousel.astro   portada a pantalla completa, auto cada 5 s
-│   ├── LearnSection.astro   “Aprende con Pinterex”, videos y cierre naranja
-│   ├── AboutSection.astro   “¿Qué es?” y “Explora Pinterex”
-│   └── MilcarSection.astro  cierre institucional de Milcar, menú y redes
+│   ├── HeroCarousel.astro         portada a pantalla completa, auto cada 5 s
+│   ├── LearnSection.astro         “Aprende con Pinterex”, videos y cierre naranja
+│   ├── AboutSection.astro         “¿Qué es?” y “Explora Pinterex”
+│   ├── MilcarSection.astro        cierre institucional de Milcar, menú y redes
+│   ├── ProductsHero.astro         portada fija de `/productos` con categorías animadas
+│   ├── PaintTypesSection.astro    “Tipos de pintura” con onda bicolor de transición
+│   ├── ProductColorsSection.astro “Colores Pinterex” sobre fondo naranja
+│   └── LearnCarouselSection.astro carrusel de tarjetas “Aprende con Pinterex” en `/productos`
 ├── components/ui/
-│   ├── Mascot.astro         mascota de Pinterex en SVG responsive
-│   ├── SectionTitle.astro   título naranja reutilizable de sección
-│   ├── ExploreCard.astro    producto tipo icono con contorno y hover
-│   ├── BottleVisual.astro   resuelve imagen real del JSON o placeholder SVG
-│   ├── BottlePlaceholder.astro  botella SVG provisional
-│   ├── PinterexSplash.astro     splash con el logo, provisional
-│   ├── MilcarLogo.astro     logo vectorial de Milcar sin fondo opaco
-│   └── SocialIcon.astro     iconos circulares de redes sociales
-├── config/site.ts           marca, rutas, navLinks, socialLinks, SEO y tiempos
+│   ├── ArrowIcon.astro            flecha reutilizable para carruseles
+│   ├── Mascot.astro               mascota de Pinterex en SVG responsive
+│   ├── SectionTitle.astro         título naranja reutilizable de sección
+│   ├── ExploreCard.astro          producto tipo icono con contorno y hover
+│   ├── BottleVisual.astro         resuelve imagen real del JSON o placeholder SVG
+│   ├── BottlePlaceholder.astro    botella SVG provisional
+│   ├── PinterexSplash.astro       splash con el logo, provisional
+│   ├── PaintSplashes.astro        manchas SVG provisionales para fondos de sección
+│   ├── TwoToneWave.astro          onda bicolor de transición reutilizable
+│   ├── VideoThumbnail.astro       miniatura enlazada a YouTube con play y CTA
+│   ├── MilcarLogo.astro           logo vectorial de Milcar sin fondo opaco
+│   └── SocialIcon.astro           iconos circulares de redes sociales
+├── config/site.ts                 marca, rutas, navLinks, socialLinks, SEO y tiempos
 ├── data/
-│   ├── hero.ts              slides de la portada
-│   ├── learn.ts             videos del carrusel de “Aprende”
-│   ├── history.ts           texto de “El color nos une”
-│   ├── milcar.ts            textos de la sección final de Milcar
-│   ├── explore.json         intro, textos y lista de productos de “Explora”
-│   └── explore.ts           reexporta `explore.json` con contratos TS
-├── layouts/Layout.astro     head, navbar, main y footer
-├── lib/navigation.ts        regla pura para marcar la ruta activa
+│   ├── hero.ts                    slides de la portada
+│   ├── learn.ts                   videos del carrusel de “Aprende”
+│   ├── history.ts                 texto de “El color nos une”
+│   ├── milcar.ts                  textos de la sección final de Milcar
+│   ├── explore.json               intro, textos y lista de productos de “Explora”
+│   ├── explore.ts                 reexporta `explore.json` con contratos TS
+│   ├── products.json              portada, tipos de pintura y título de colores en `/productos`
+│   └── products.ts                reexporta `products.json` con contratos TS
+├── layouts/Layout.astro           head, navbar, main y footer
+├── lib/navigation.ts              regla pura para marcar la ruta activa
 ├── pages/
-│   ├── index.astro          hero + “Aprende” + “¿Qué es?” + “Milcar”
-│   └── productos.astro      página vacía para no romper el navbar
+│   ├── index.astro                hero + “Aprende” + “¿Qué es?” + “Milcar”
+│   └── productos.astro            portada + “Tipos” + “Colores” + “Aprende” + “Milcar”
 ├── scripts/
-│   ├── hero-carousel.ts     avance automático y flechas de la portada
-│   └── learn-carousel.ts    cambio de video en la tarjeta
+│   ├── hero-carousel.ts           avance automático y flechas de la portada
+│   ├── learn-carousel.ts          cambio de video en la tarjeta de inicio
+│   └── learn-grid-carousel.ts     carrusel horizontal de videos en `/productos`
 ├── styles/global.css        tokens de color/fuente y transiciones
 ├── types/content.ts         contratos compartidos
 └── env.d.ts                 referencias de tipos de Astro
@@ -86,6 +100,7 @@ public/                      favicon y M.webp
 | Texto de la sección Milcar | `src/data/milcar.ts` |
 | Redes sociales y links globales | `src/config/site.ts` |
 | Intro de “¿Qué es?” y productos | `src/data/explore.json` |
+| Portada de `/productos` y categorías | `src/data/products.json` |
 | Contenido de una página | `src/pages/*.astro` + nuevas secciones |
 | Regla de ruta activa | `src/lib/navigation.ts` |
 
@@ -109,9 +124,9 @@ sueltos. Si aparece un color nuevo, primero se agrega como token.
 
 ## Tipografía
 
-- **Nunito** (400, 600, 700, 800, 900), cargada desde Google Fonts en
-  `Layout.astro`.
-- El token `--font-sans` de `global.css` la aplica globalmente.
+- `--font-sans` (`font-sans`): **Montserrat** (600, 700, 800) para textos normales y botones.
+- `--font-display` (`font-display`): **Nunito** (800, 900) para títulos naranjas con contorno blanco.
+- `--font-hand` (`font-hand`): **Sweetest Cat Ever** con respaldo web **Patrick Hand** para subtítulos manuscritos (*Ideas para empezar a pintar*, *El color nos une*, *textil*, *Artesanía y PVA*).
 - Los tamaños y pesos se eligen por componente con utilidades Tailwind.
 
 ## Navbar
@@ -122,7 +137,7 @@ sueltos. Si aparece un color nuevo, primero se agrega como token.
   `bg-brand-green` (`#90D500`) con texto blanco.
 - Separación: 16 px móvil, 40 px `sm`, 48 px `lg`.
 - Altura del header: **58 px** en móvil y **70 px** desde `sm`.
-- “Productos” apunta a `/productos`, que hoy es una página vacía a propósito.
+- “Productos” apunta a `/productos`, que ya incluye portada fija, “Tipos de pintura”, “Colores Pinterex”, carrusel de tutoriales y cierre de Milcar.
 
 ## Portada
 
@@ -173,6 +188,19 @@ sueltos. Si aparece un color nuevo, primero se agrega como token.
 - El enlace de WhatsApp es un placeholder (`#contacto`) en `SITE.contact`.
   Cuando esté el número real, se cambia solo en `src/config/site.ts`.
 
+## Dónde reemplazar los placeholders cuando lleguen los artes finales
+
+| Recurso provisional | Dónde actualizarlo |
+|---|---|
+| Slides de la portada (`/`) | `src/data/hero.ts` |
+| Miniaturas y enlaces de YouTube | `src/data/learn.ts` |
+| Botellas de las 6 líneas Pinterex (`icon.src`) | `src/data/explore.json` |
+| Banner fijo y grupos de botellas (`/productos`) | `src/data/products.json` |
+| Redes sociales y WhatsApp | `src/config/site.ts` |
+| Mascota, splash Pinterex y logo Milcar transparente | `Mascot.astro`, `PinterexSplash.astro`, `MilcarLogo.astro` |
+| Manchas de fondo por sección | `src/components/ui/PaintSplashes.astro` |
+| Fuente local *Sweetest Cat Ever* (`@font-face`) | `src/styles/global.css` |
+
 ## Cómo agregar una sección
 
 1. Crear el componente en `src/components/sections/`.
@@ -201,5 +229,4 @@ de `dist/` a `public_html/`, incluyendo `_astro/`, `index.html`,
 | `/` | `milcarpinturas` |
 | `/productos` | `Productos | milcarpinturas` |
 
-Favicon: `public/M.webp` + `public/favicon.ico`. `public/favicon.svg` no está
-enlazado.
+Favicon: `public/M.webp` + `public/favicon.ico`.

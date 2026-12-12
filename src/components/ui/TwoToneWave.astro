@@ -1,0 +1,40 @@
+---
+/** Onda bicolor de transición entre secciones blancas y bloques `bg-brand-deep`. */
+interface Props {
+	variant: 'learn' | 'paint-types';
+	class?: string;
+}
+
+const { variant, class: className = '' } = Astro.props;
+
+const WAVES = {
+	learn: {
+		viewBox: '0 0 1440 240',
+		heightClass: 'h-24 sm:h-36 lg:h-48',
+		yellowPath:
+			'M0 62C150 64 270 122 430 122C650 122 840 16 1050 16C1220 16 1340 66 1440 118V240H0Z',
+		orangePath:
+			'M0 108C160 112 280 152 440 152C630 152 770 74 950 74C1160 74 1300 156 1440 228V240H0Z',
+	},
+	'paint-types': {
+		viewBox: '0 0 1440 200',
+		heightClass: 'h-20 sm:h-28 lg:h-36',
+		yellowPath:
+			'M0 76C150 74 260 118 400 118C650 118 870 16 1120 16C1270 16 1365 30 1440 46V200H0Z',
+		orangePath:
+			'M0 92C160 94 270 138 410 138C640 138 860 54 1080 54C1240 54 1350 86 1440 128V200H0Z',
+	},
+} as const;
+
+const wave = WAVES[variant];
+---
+
+<svg
+	class:list={['block w-full', wave.heightClass, className]}
+	viewBox={wave.viewBox}
+	preserveAspectRatio="none"
+	aria-hidden="true"
+>
+	<path class="fill-brand-yellow" d={wave.yellowPath}></path>
+	<path class="fill-brand-deep" d={wave.orangePath}></path>
+</svg>

@@ -2,10 +2,15 @@ const DEFAULT_INTERVAL_MS = 5000;
 
 function setupHeroCarousel(root: HTMLElement) {
 	const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-hero-slide]'));
-	if (slides.length < 2) return;
-
 	const prev = root.querySelector<HTMLButtonElement>('[data-hero-prev]');
 	const next = root.querySelector<HTMLButtonElement>('[data-hero-next]');
+
+	if (slides.length < 2) {
+		if (prev) prev.hidden = true;
+		if (next) next.hidden = true;
+		return;
+	}
+
 	const intervalMs = Number(root.dataset.heroInterval) || DEFAULT_INTERVAL_MS;
 
 	let current = 0;

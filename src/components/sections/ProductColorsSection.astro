@@ -1,0 +1,39 @@
+---
+import type { ExploreProduct, ProductColorsContent } from '../../types/content';
+import ExploreCard from '../ui/ExploreCard.astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+
+interface Props {
+	content: ProductColorsContent;
+	products: ExploreProduct[];
+}
+
+const { content, products } = Astro.props;
+---
+
+<section
+	class="-mt-px bg-brand-deep px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-12 lg:px-8"
+	aria-labelledby="colores-pinterex-title"
+>
+	<div
+		class="relative mx-auto max-w-5xl rounded-[36px] border-4 border-brand bg-white px-5 pb-10 pt-12 shadow-[0_20px_45px_rgba(0,0,0,0.18)] sm:rounded-[44px] sm:px-10 sm:pb-12 sm:pt-14"
+	>
+		<div class="absolute inset-x-0 -top-4 flex justify-center px-4 sm:-top-6">
+			<SectionTitle id="colores-pinterex-title" class="px-3">
+				{content.title}
+			</SectionTitle>
+		</div>
+
+		<div class="mx-auto grid max-w-4xl grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10">
+			{
+				products.map((product) => (
+					<ExploreCard
+						product={product}
+						href={`#${product.id}`}
+						ctaLabel={content.ctaLabel}
+					/>
+				))
+			}
+		</div>
+	</div>
+</section>
