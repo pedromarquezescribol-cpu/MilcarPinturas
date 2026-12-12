@@ -1,6 +1,7 @@
 ---
 import Footer from '../components/layout/Footer.astro';
 import Navbar from '../components/layout/Navbar.astro';
+import VideoModal from '../components/ui/VideoModal.astro';
 import { SITE, seo } from '../config/site';
 import '../styles/global.css';
 
@@ -35,5 +36,6 @@ const { title = seo.default.title, description = seo.default.description } = Ast
 			<slot />
 		</main>
 		<Footer />
+		<VideoModal />
 	</body>
 </html>

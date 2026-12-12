@@ -57,7 +57,8 @@ src/
 │   ├── PinterexSplash.astro       splash con el logo, provisional
 │   ├── PaintSplashes.astro        manchas SVG provisionales para fondos de sección
 │   ├── TwoToneWave.astro          onda bicolor de transición reutilizable
-│   ├── VideoThumbnail.astro       miniatura enlazada a YouTube con play y CTA
+│   ├── VideoThumbnail.astro       miniatura de YouTube con play y CTA para abrir en modal
+│   ├── VideoModal.astro           modal `<dialog>` global para reproducir YouTube sin salir
 │   ├── MilcarLogo.astro           logo vectorial de Milcar sin fondo opaco
 │   └── SocialIcon.astro           iconos circulares de redes sociales
 ├── config/site.ts                 marca, rutas, navLinks, socialLinks, SEO y tiempos
@@ -70,15 +71,18 @@ src/
 │   ├── explore.ts                 reexporta `explore.json` con contratos TS
 │   ├── products.json              portada, tipos de pintura y título de colores en `/productos`
 │   └── products.ts                reexporta `products.json` con contratos TS
-├── layouts/Layout.astro           head, navbar, main y footer
-├── lib/navigation.ts              regla pura para marcar la ruta activa
+├── layouts/Layout.astro           head, navbar, main, footer y modal de video
+├── lib/
+│   ├── navigation.ts              regla pura para marcar la ruta activa
+│   └── youtube.ts                 convierte URLs/IDs de YouTube a embed del modal
 ├── pages/
 │   ├── index.astro                hero + “Aprende” + “¿Qué es?” + “Milcar”
 │   └── productos.astro            portada + “Tipos” + “Colores” + “Aprende” + “Milcar”
 ├── scripts/
 │   ├── hero-carousel.ts           avance automático y flechas de la portada
 │   ├── learn-carousel.ts          cambio de video en la tarjeta de inicio
-│   └── learn-grid-carousel.ts     carrusel horizontal de videos en `/productos`
+│   ├── learn-grid-carousel.ts     carrusel horizontal de videos en `/productos`
+│   └── video-modal.ts             apertura/cierre del modal de YouTube en página
 ├── styles/global.css        tokens de color/fuente y transiciones
 ├── types/content.ts         contratos compartidos
 └── env.d.ts                 referencias de tipos de Astro
@@ -151,7 +155,9 @@ sueltos. Si aparece un color nuevo, primero se agrega como token.
 
 - Título, subtítulo y tarjeta blanca con carrusel de videos de YouTube.
 - Las flechas verdes cambian la miniatura y el texto del video a la vez.
-- Los videos (miniatura, descripción y enlace) están en `src/data/learn.ts`.
+- Los videos (miniatura, descripción y enlace de YouTube) están en
+  `src/data/learn.ts`. Todos los videos se abren en el modal de YouTube dentro
+  de la misma página (`VideoModal.astro`), sin abrir nuevas pestañas.
 - El muñeco es un **SVG inline** (`components/ui/Mascot.astro`): escala nítido.
 - En desktop va a la derecha, sobre la onda naranja. **En móvil la tarjeta va
   arriba y el muñeco abajo**, como en el diseño.

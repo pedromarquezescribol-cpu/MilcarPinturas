@@ -67,7 +67,8 @@ src/
 │   ├── PinterexSplash.astro       splash con el logo, provisional
 │   ├── PaintSplashes.astro        manchas SVG provisionales para fondos de sección
 │   ├── TwoToneWave.astro          onda bicolor de transición reutilizable
-│   ├── VideoThumbnail.astro       miniatura enlazada a YouTube con play y CTA
+│   ├── VideoThumbnail.astro       miniatura de YouTube con play y CTA para abrir en modal
+│   ├── VideoModal.astro           modal `<dialog>` global para reproducir YouTube sin salir
 │   ├── MilcarLogo.astro           logo vectorial de Milcar sin fondo opaco
 │   └── SocialIcon.astro           iconos circulares de redes sociales
 ├── config/site.ts                 marca, rutas, navLinks, socialLinks, SEO y tiempos
@@ -80,15 +81,18 @@ src/
 │   ├── explore.ts                 reexporta `explore.json` con contratos TS
 │   ├── products.json              portada, tipos de pintura y título de colores en `/productos`
 │   └── products.ts                reexporta `products.json` con contratos TS
-├── layouts/Layout.astro           head, navbar, main y footer
-├── lib/navigation.ts              regla pura para marcar la ruta activa
+├── layouts/Layout.astro           head, navbar, main, footer y modal de video
+├── lib/
+│   ├── navigation.ts              regla pura para marcar la ruta activa
+│   └── youtube.ts                 convierte URLs/IDs de YouTube a embed del modal
 ├── pages/
 │   ├── index.astro                hero + “Aprende” + “¿Qué es?” + “Milcar”
 │   └── productos.astro            portada + “Tipos” + “Colores” + “Aprende” + “Milcar”
 ├── scripts/
 │   ├── hero-carousel.ts           avance automático y flechas de la portada
 │   ├── learn-carousel.ts          cambio de video en la tarjeta de inicio
-│   └── learn-grid-carousel.ts     carrusel horizontal de videos en `/productos`
+│   ├── learn-grid-carousel.ts     carrusel horizontal de videos en `/productos`
+│   └── video-modal.ts             apertura/cierre del modal de YouTube en página
 ├── styles/global.css        tokens de color/fuente y transiciones
 ├── types/content.ts         contratos compartidos
 └── env.d.ts                 referencias de tipos de Astro
@@ -151,10 +155,13 @@ Todo se centraliza en `@theme` dentro de `src/styles/global.css`:
 8. **Portada:** `HeroCarousel.astro` ocupa el ancho completo, avanza cada **5 s**
    (`heroCarousel.intervalMs` en `config/site.ts`) y usa flechas naranjas
    rellenas, sin borde. Las imágenes viven en `src/data/hero.ts`.
-9. **Aprende con Pinterex:** la tarjeta muestra un video por vez con flechas
-   verdes; el muñeco es un SVG (`ui/Mascot.astro`) para escalar nítido. En
-   móvil la tarjeta va arriba y el muñeco abajo. El bloque naranja contiene
-   “DESDE 2019” y el panel “El color nos une”.
+9. **Aprende con Pinterex y regla de videos:** la tarjeta muestra un video por
+   vez con flechas verdes; el muñeco es un SVG (`ui/Mascot.astro`) para escalar
+   nítido. En móvil la tarjeta va arriba y el muñeco abajo. El bloque naranja
+   contiene “DESDE 2019” y el panel “El color nos une”. **Regla obligatoria:**
+   todos los videos de YouTube deben abrirse y reproducirse dentro del modal en
+   la misma página (`VideoModal.astro` + `VideoThumbnail.astro` + `lib/youtube.ts`),
+   nunca enviando al usuario a una pestaña externa.
 10. **¿Qué es? / Explora Pinterex:** el título naranja se factorizó en
     `ui/SectionTitle.astro` y lo comparten las dos secciones. El splash
     (`PinterexSplash.astro`) y las botellas (`BottlePlaceholder.astro`) son

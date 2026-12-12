@@ -1,7 +1,8 @@
 ---
+import { getYouTubeEmbedUrl } from '../../lib/youtube';
 import type { LearnVideo } from '../../types/content';
 
-/** Miniatura enlazada a YouTube con botón de play y píldora CTA reutilizable. */
+/** Miniatura interactiva que abre el video de YouTube en el modal de la página. */
 interface Props {
 	video: LearnVideo;
 	ctaLabel: string;
@@ -25,16 +26,21 @@ const {
 } = Astro.props;
 
 const isGlass = playStyle === 'glass';
+const embedUrl = getYouTubeEmbedUrl(video.href);
 ---
 
-<a
-	href={video.href}
-	target="_blank"
-	rel="noopener noreferrer"
+<button
+	type="button"
 	hidden={hidden}
 	data-learn-media={isCarouselMedia ? '' : undefined}
+	data-video-trigger
+	data-video-title={video.title}
+	data-video-embed={embedUrl ?? ''}
+	data-video-thumb={video.thumbnail}
+	data-video-alt={video.alt}
+	aria-label={`Reproducir video: ${video.title}`}
 	class:list={[
-		'group relative block focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep',
+		'group relative block w-full cursor-pointer text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep',
 		className,
 	]}
 >
@@ -72,4 +78,4 @@ const isGlass = playStyle === 'glass';
 	>
 		{ctaLabel}
 	</span>
-</a>
+</button>
