@@ -1,73 +1,22 @@
 ---
+import OptimizedImage from './OptimizedImage.astro';
+
 /**
- * Sello "Industria Nacional" con mancha tricolor (rojo, amarillo, verde).
- * Se usa en el encabezado del catálogo de colores.
+ * Sello oficial "Industria Nacional" usando la imagen optimizada a WebP en build.
  */
 interface Props {
 	class?: string;
+	imgClass?: string;
 }
 
-const { class: className = '' } = Astro.props;
+const { class: className = '', imgClass = 'w-52 sm:w-64 lg:w-72' } = Astro.props;
 ---
 
-<div
-	class:list={['relative inline-flex items-center justify-center', className]}
-	role="img"
-	aria-label="Industria Nacional"
->
-	<svg
-		class="h-auto w-44 sm:w-52 drop-shadow-[0_4px_10px_rgba(0,0,0,0.14)]"
-		viewBox="0 0 240 150"
-		fill="none"
-		aria-hidden="true"
-	>
-		<!-- Franja superior roja con salpicaduras -->
-		<path
-			d="M36 32C58 20 112 18 164 22C195 24 212 31 206 46C203 53 190 56 172 56H52C36 56 26 48 36 32Z"
-			fill="#E21F26"
-		/>
-		<circle cx="28" cy="30" r="4" fill="#E21F26" />
-		<circle cx="48" cy="18" r="3" fill="#E21F26" />
-		<circle cx="96" cy="14" r="3.5" fill="#E21F26" />
-		<circle cx="152" cy="15" r="3" fill="#E21F26" />
-		<circle cx="204" cy="24" r="4" fill="#E21F26" />
-		<circle cx="218" cy="38" r="3" fill="#E21F26" />
-
-		<!-- Franja media amarilla con salpicaduras -->
-		<path
-			d="M28 54H208C218 62 218 82 204 92H34C22 83 20 64 28 54Z"
-			fill="#FFC61E"
-		/>
-		<circle cx="18" cy="68" r="3.5" fill="#FFC61E" />
-		<circle cx="222" cy="72" r="4" fill="#FFC61E" />
-		<circle cx="216" cy="56" r="2.5" fill="#FFC61E" />
-
-		<!-- Franja inferior verde con salpicaduras -->
-		<path
-			d="M36 90H202C210 100 198 118 170 122C120 128 70 127 42 118C28 113 28 98 36 90Z"
-			fill="#009A44"
-		/>
-		<circle cx="44" cy="128" r="3.5" fill="#009A44" />
-		<circle cx="88" cy="133" r="4" fill="#009A44" />
-		<circle cx="138" cy="134" r="3" fill="#009A44" />
-		<circle cx="182" cy="129" r="3.5" fill="#009A44" />
-		<circle cx="212" cy="112" r="3" fill="#009A44" />
-	</svg>
-
-	<span
-		class="badge-text pointer-events-none absolute text-center font-display text-lg font-black uppercase leading-none tracking-tight text-white sm:text-xl"
-	>
-		INDUSTRIA<br />NACIONAL
-	</span>
+<div class:list={['inline-flex items-center justify-center', className]}>
+	<OptimizedImage
+		src="hero/industria-nacional.png"
+		alt="Industria Nacional"
+		loading="lazy"
+		class:list={['h-auto object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.14)]', imgClass]}
+	/>
 </div>
-
-<style>
-	.badge-text {
-		text-shadow:
-			-1.5px -1.5px 0 #fe6b00,
-			1.5px -1.5px 0 #fe6b00,
-			-1.5px 1.5px 0 #fe6b00,
-			1.5px 1.5px 0 #fe6b00,
-			0 2px 6px rgb(0 0 0 / 0.35);
-	}
-</style>

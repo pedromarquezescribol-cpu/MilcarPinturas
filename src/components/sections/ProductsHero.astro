@@ -1,6 +1,7 @@
 ---
 import type { ProductsHeroContent } from '../../types/content';
 import BottlePlaceholder from '../ui/BottlePlaceholder.astro';
+import NationalIndustryBadge from '../ui/NationalIndustryBadge.astro';
 import PaintSplashes from '../ui/PaintSplashes.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 
@@ -28,7 +29,7 @@ function getDropDelayMs(index: number): number {
 	class="relative overflow-x-clip bg-neutral-50"
 	aria-labelledby="productos-hero-title"
 >
-	<!-- Fondo fijo (imagen definitiva o composición placeholder de 2 pinturas) -->
+	<!-- Fondo fijo (imagen definitiva o manchas decorativas) -->
 	<div class="pointer-events-none absolute inset-0 overflow-hidden">
 		{
 			banner.src ? (
@@ -44,55 +45,54 @@ function getDropDelayMs(index: number): number {
 			) : (
 				<div class="relative h-full w-full bg-neutral-50">
 					<PaintSplashes variant="products-hero" />
-
-					<!-- Lado izquierdo en desktop: sello nacional + par fijo de 2 pinturas -->
-					<div class="mx-auto hidden h-full max-w-6xl items-center px-8 lg:flex">
-						<div class="relative flex w-[42%] flex-col items-center justify-center">
-							<div
-								class="mb-2 self-start rounded-2xl bg-gradient-to-b from-[#E21F26] via-[#FFC61E] to-[#009A44] px-3 py-1.5 text-center shadow-sm"
-							>
-								<span class="block text-[10px] font-black uppercase leading-tight tracking-wide text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]">
-									Industria<br />Nacional
-								</span>
-							</div>
-
-							<div class="flex items-end justify-center">
-								<div class="w-36 -rotate-3 drop-shadow-[0_12px_18px_rgba(0,0,0,0.18)] xl:w-40">
-									<BottlePlaceholder
-										colors={banner.placeholders[0].colors}
-										labelTitle={banner.placeholders[0].labelTitle}
-										labelSubtitle={banner.placeholders[0].labelSubtitle}
-									/>
-								</div>
-								<div class="-ml-6 w-36 rotate-2 drop-shadow-[0_12px_18px_rgba(0,0,0,0.18)] xl:w-40">
-									<BottlePlaceholder
-										colors={banner.placeholders[1].colors}
-										labelTitle={banner.placeholders[1].labelTitle}
-										labelSubtitle={banner.placeholders[1].labelSubtitle}
-									/>
-								</div>
-							</div>
-						</div>
-					</div>
 				</div>
 			)
 		}
 	</div>
 
-	<!-- Contenido sobre el banner: título y botones verdes animados -->
-	<div
-		class="relative z-10 mx-auto flex min-h-[390px] max-w-6xl items-center px-6 py-10 sm:min-h-[430px] sm:px-8 sm:py-12 lg:min-h-[480px] lg:py-14"
-	>
-		<div class="grid w-full items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-			<div class="hidden lg:block" aria-hidden="true"></div>
+	<!-- Sello Industria Nacional arriba a la izquierda en móvil y web -->
+	<NationalIndustryBadge
+		class="pointer-events-none absolute left-3 top-3 z-20 sm:left-6 sm:top-5 lg:left-8 lg:top-6"
+		imgClass="w-20 sm:w-28 lg:w-32"
+	/>
 
-			<div class="mx-auto w-full max-w-xl">
+	<!-- Contenido sobre el banner: en móvil ordena título/botones arriba y pinturas debajo -->
+	<div
+		class="relative z-10 mx-auto flex min-h-[390px] max-w-6xl items-center px-4 pb-8 pt-16 sm:min-h-[430px] sm:px-8 sm:py-12 lg:min-h-[480px] lg:py-14"
+	>
+		<div class="grid w-full items-center gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
+			{
+				!banner.src ? (
+					<div class="order-2 flex flex-col items-center justify-center lg:order-1">
+						<div class="flex items-end justify-center">
+							<div class="w-24 -rotate-3 drop-shadow-[0_12px_18px_rgba(0,0,0,0.18)] sm:w-32 lg:w-36 xl:w-40">
+								<BottlePlaceholder
+									colors={banner.placeholders[0].colors}
+									labelTitle={banner.placeholders[0].labelTitle}
+									labelSubtitle={banner.placeholders[0].labelSubtitle}
+								/>
+							</div>
+							<div class="-ml-5 w-24 rotate-2 drop-shadow-[0_12px_18px_rgba(0,0,0,0.18)] sm:-ml-6 sm:w-32 lg:w-36 xl:w-40">
+								<BottlePlaceholder
+									colors={banner.placeholders[1].colors}
+									labelTitle={banner.placeholders[1].labelTitle}
+									labelSubtitle={banner.placeholders[1].labelSubtitle}
+								/>
+							</div>
+						</div>
+					</div>
+				) : (
+					<div class="hidden lg:block" aria-hidden="true"></div>
+				)
+			}
+
+			<div class="order-1 mx-auto w-full max-w-md lg:order-2">
 				<SectionTitle id="productos-hero-title" class="mx-auto max-w-[13ch] leading-tight">
 					{content.title}
 				</SectionTitle>
 
 				<ul
-					class="mt-6 grid grid-cols-1 gap-3.5 sm:mt-8 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-[repeat(var(--cat-rows),minmax(0,1fr))] sm:gap-x-6 sm:gap-y-4"
+					class="mx-auto mt-6 grid max-w-[330px] grid-flow-col grid-cols-2 grid-rows-[repeat(var(--cat-rows),minmax(0,1fr))] gap-x-2.5 gap-y-2.5 sm:mt-8 sm:max-w-[420px] sm:gap-x-4 sm:gap-y-3.5"
 					style={`--cat-rows: ${categoryRows}`}
 				>
 					{
@@ -100,7 +100,7 @@ function getDropDelayMs(index: number): number {
 							<li class="category-drop" style={`--drop-delay: ${getDropDelayMs(index)}ms`}>
 								<a
 									href={category.href}
-									class="block w-full rounded-full border-2 border-white bg-brand-green px-5 py-2 text-center font-hand text-base font-bold tracking-wide text-white shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition duration-200 hover:-translate-y-0.5 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:text-lg"
+									class="flex h-full items-center justify-center rounded-full border-2 border-white bg-brand-green px-3 py-1.5 text-center font-hand text-[13px] font-bold leading-tight tracking-wide text-white shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition duration-200 hover:-translate-y-0.5 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:px-4 sm:py-2 sm:text-base"
 								>
 									{category.label}
 								</a>
