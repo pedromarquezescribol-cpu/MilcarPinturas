@@ -1,6 +1,7 @@
 ---
 import type { ExploreProduct } from '../../types/content';
 import BottlePlaceholder from './BottlePlaceholder.astro';
+import OptimizedImage from './OptimizedImage.astro';
 
 /** Renderiza la imagen final del producto si existe en el JSON o su placeholder SVG. */
 interface Props {
@@ -13,10 +14,10 @@ const { product, decorative = false } = Astro.props;
 
 {
 	product.icon.src ? (
-		<img
+		<OptimizedImage
 			src={product.icon.src}
-			alt={decorative ? '' : product.icon.alt}
-			aria-hidden={decorative ? 'true' : undefined}
+			alt={product.icon.alt}
+			decorative={decorative}
 			loading="lazy"
 			class="h-auto w-full object-contain"
 		/>

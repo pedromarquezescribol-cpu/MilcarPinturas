@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import { resolveAssetImage } from '../../lib/images';
+
+/**
+ * Renderiza una imagen optimizada a `.webp` en build si proviene de `src/assets/`,
+ * o usa `<img>` estándar para URLs externas o rutas de `public/`.
+ */
+interface Props {
+	src: string;
+	alt: string;
+	class?: string;
+	loading?: 'eager' | 'lazy';
+	fetchpriority?: 'high' | 'low' | 'auto';
+	decorative?: boolean;
+	quality?: number;
+}
+
+const {
+	src,
+	alt,
+	class: className = '',
+	loading = 'lazy',
+	fetchpriority,
+	decorative = false,
+	quality = 85,
+} = Astro.props;
+
+const asset = resolveAssetImage(src);
+const finalAlt = decorative ? '' : alt;
+const ariaHidden = decorative ? 'true' : undefined;
+---
+
+{
+	asset ? (
+		<Image
+			src={asset}
+			alt={finalAlt}
+			format="webp"
+			quality={quality}
+			loading={loading}
+			fetchpriority={fetchpriority}
+			decoding="async"
+			aria-hidden={ariaHidden}
+			class={className}
+		/>
+	) : (
+		<img
+			src={src}
+			alt={finalAlt}
+			loading={loading}
+			fetchpriority={fetchpriority}
+			decoding="async"
+			aria-hidden={ariaHidden}
+			class={className}
+		/>
+	)
+}

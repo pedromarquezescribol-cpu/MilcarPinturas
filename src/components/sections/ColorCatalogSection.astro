@@ -1,0 +1,160 @@
+---
+import type { ColorGroup } from '../../types/content';
+import ArrowIcon from '../ui/ArrowIcon.astro';
+import BottlePlaceholder from '../ui/BottlePlaceholder.astro';
+import ColorSwatch from '../ui/ColorSwatch.astro';
+import NationalIndustryBadge from '../ui/NationalIndustryBadge.astro';
+import OptimizedImage from '../ui/OptimizedImage.astro';
+import PaintSplashes from '../ui/PaintSplashes.astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+
+interface Props {
+	groups: ColorGroup[];
+}
+
+const { groups } = Astro.props;
+const hasMultipleGroups = groups.length > 1;
+---
+
+<section
+	class="relative overflow-x-clip bg-white pt-8 sm:pt-10"
+	data-color-catalog
+	aria-label="Catálogo de colores Pinterex"
+>
+	<PaintSplashes variant="color-catalog" />
+
+	<div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		{
+			hasMultipleGroups && (
+				<div class="mb-4 flex items-center justify-center gap-2.5 sm:mb-6" role="tablist" aria-label="Grupos de pintura">
+					{groups.map((group, index) => (
+						<button
+							type="button"
+							role="tab"
+							data-color-group-tab={group.id}
+							aria-selected={index === 0 ? 'true' : 'false'}
+							class:list={[
+								'rounded-full px-4 py-1.5 font-hand text-sm font-bold tracking-wide transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-deep sm:px-5 sm:text-base',
+								index === 0
+									? 'bg-brand-green text-white shadow-sm'
+									: 'bg-brand-soft text-ink hover:bg-brand-green/20',
+							]}
+						>
+							{group.subtitle}
+						</button>
+					))}
+				</div>
+			)
+		}
+
+		<div class="relative">
+			{
+				hasMultipleGroups && (
+					<>
+						<button
+							type="button"
+							data-color-prev
+							aria-label="Grupo anterior"
+							class="absolute left-0 top-36 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white shadow-md transition hover:scale-105 hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/40 sm:left-2 sm:top-40 sm:h-12 sm:w-12"
+						>
+							<ArrowIcon direction="prev" class="h-5 w-5 sm:h-6 sm:w-6" />
+						</button>
+
+						<button
+							type="button"
+							data-color-next
+							aria-label="Siguiente grupo"
+							class="absolute right-0 top-36 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white shadow-md transition hover:scale-105 hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/40 sm:right-2 sm:top-40 sm:h-12 sm:w-12"
+						>
+							<ArrowIcon direction="next" class="h-5 w-5 sm:h-6 sm:w-6" />
+						</button>
+					</>
+				)
+			}
+
+			{
+				groups.map((group, index) => (
+					<div
+						id={group.id}
+						role="tabpanel"
+						data-color-group-panel={group.id}
+						hidden={index !== 0}
+						class="mx-auto max-w-5xl"
+					>
+						<header class="text-center">
+							<SectionTitle as="h1" size="lg">
+								{group.titlePrefix}
+							</SectionTitle>
+							<p class="mt-0.5 font-hand text-3xl font-bold leading-none text-ink sm:text-4xl">
+								{group.subtitle}
+							</p>
+
+							<div class="mx-auto mt-6 flex max-w-2xl flex-col items-center justify-center gap-6 px-10 sm:mt-8 sm:flex-row sm:gap-12 sm:px-14">
+								<div class="flex items-end justify-center">
+									{group.media.src ? (
+										<OptimizedImage
+											src={group.media.src}
+											alt={group.media.alt}
+											loading={index === 0 ? 'eager' : 'lazy'}
+											class="max-h-52 w-auto object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.18)] sm:max-h-56"
+										/>
+									) : (
+										<div
+											class="flex items-end justify-center"
+											role="img"
+											aria-label={group.media.alt}
+										>
+											{group.media.placeholders.map((bottle, bottleIndex) => (
+												<div
+													class:list={[
+														'w-28 drop-shadow-[0_12px_18px_rgba(0,0,0,0.18)] sm:w-32',
+														bottleIndex === 0 ? 'z-10' : '-ml-7 -translate-y-2',
+													]}
+												>
+													<BottlePlaceholder
+														colors={bottle.colors}
+														labelTitle={bottle.labelTitle}
+														labelSubtitle={bottle.labelSubtitle}
+														decorative
+													/>
+												</div>
+											))}
+										</div>
+									)}
+								</div>
+
+								<NationalIndustryBadge />
+							</div>
+						</header>
+
+						<ul
+							class="mx-auto mt-10 flex max-w-[960px] flex-wrap justify-center gap-x-4 gap-y-6 sm:mt-12 sm:gap-x-5 sm:gap-y-7"
+							aria-label={`Colores de ${group.titlePrefix} ${group.subtitle}`}
+						>
+							{group.colors.map((color) => (
+								<ColorSwatch color={color} />
+							))}
+						</ul>
+					</div>
+				))
+			}
+		</div>
+	</div>
+
+	<!-- Botón volver arriba, apoyado sobre el borde del footer -->
+	<div class="relative z-10 mt-14 flex justify-center sm:mt-16">
+		<a
+			href="#top"
+			aria-label="Volver arriba"
+			class="flex h-9 w-12 items-center justify-center rounded-t-full bg-brand-deep text-white shadow-md transition hover:bg-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/40"
+		>
+			<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6" />
+			</svg>
+		</a>
+	</div>
+</section>
+
+<script>
+	import '../../scripts/color-catalog';
+</script>

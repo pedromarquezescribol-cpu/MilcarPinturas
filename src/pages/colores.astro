@@ -1,0 +1,10 @@
+---
+import ColorCatalogSection from '../components/sections/ColorCatalogSection.astro';
+import { seo } from '../config/site';
+import { colorGroups } from '../data/colors';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title={seo.colors.title} description={seo.colors.description}>
+	<ColorCatalogSection groups={colorGroups} />
+</Layout>

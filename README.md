@@ -105,6 +105,8 @@ public/                      favicon y M.webp
 | Redes sociales y links globales | `src/config/site.ts` |
 | Intro de “¿Qué es?” y productos | `src/data/explore.json` |
 | Portada de `/productos` y categorías | `src/data/products.json` |
+| Catálogo de colores (`/colores`) | `src/data/colors.json` |
+| Imágenes optimizadas a WebP en build | `src/assets/` (`colores/`, `productos/`, `hero/`, `logos/`) |
 | Contenido de una página | `src/pages/*.astro` + nuevas secciones |
 | Regla de ruta activa | `src/lib/navigation.ts` |
 

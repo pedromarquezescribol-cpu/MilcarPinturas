@@ -1,0 +1,52 @@
+---
+import { needsSwatchOutline, resolveSwatchTextTone } from '../../lib/color';
+import type { PaintColorItem } from '../../types/content';
+
+/**
+ * Muestra individual de color con la mancha circular de pincelada del diseño de referencia
+ * (trazo único continuo) y código en píldora verde.
+ */
+interface Props {
+	color: PaintColorItem;
+}
+
+const { color } = Astro.props;
+const textTone = resolveSwatchTextTone(color.hex, color.textTone);
+const hasOutline = needsSwatchOutline(color.hex, color.outline);
+---
+
+<li class="group flex w-[114px] flex-col items-center sm:w-[122px]">
+	<div
+		class="relative flex h-24 w-24 items-center justify-center transition-transform duration-200 group-hover:scale-105 sm:h-[104px] sm:w-[104px]"
+	>
+		<svg
+			class="h-full w-full overflow-visible"
+			viewBox="0 0 120 120"
+			fill="none"
+			aria-hidden="true"
+		>
+			<path
+				d="M 23 36 L 19 37 L 24 31 L 22 28 L 29 27 L 28 23 L 36 23 C 44 17, 53 14, 62 14 L 65 12 L 66 15 C 76 15, 86 19, 95 27 C 87 22, 79 20, 71 20 C 84 20, 97 26, 106 38 C 97 30, 88 26, 78 26 C 92 27, 106 36, 113 53 C 106 42, 98 36, 90 35 C 96 44, 99 54, 98 65 C 97 78, 89 90, 77 97 C 66 103, 52 104, 39 100 L 34 102 L 38 97 L 28 99 L 33 93 L 23 93 L 29 88 C 20 80, 15 69, 15 57 L 13 54 L 16 51 C 17 45, 19 40, 23 36 Z"
+				fill={color.hex}
+				stroke={hasOutline ? '#374151' : undefined}
+				stroke-width={hasOutline ? '1' : undefined}
+				stroke-linejoin="round"
+			/>
+		</svg>
+
+		<span
+			class:list={[
+				'pointer-events-none absolute inset-x-4 -translate-x-1 text-center font-sans text-[10.5px] font-extrabold uppercase leading-[1.15] tracking-tight sm:text-[11px]',
+				textTone === 'dark' ? 'text-neutral-900' : 'text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]',
+			]}
+		>
+			{color.name}
+		</span>
+	</div>
+
+	<span
+		class="mt-1 inline-block rounded-full border-2 border-brand-green bg-white px-3 py-0.5 text-center font-sans text-[11px] font-extrabold tracking-tight text-ink shadow-[0_2px_6px_rgba(0,0,0,0.14)]"
+	>
+		COD. {color.code}
+	</span>
+</li>

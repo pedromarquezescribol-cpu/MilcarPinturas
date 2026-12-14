@@ -118,6 +118,33 @@ export interface PaintTypeMedia {
 	placeholders: BottlePlaceholderData[];
 }
 
+/* --- Secciones de `/colores` --- */
+
+/** Color individual dentro de un grupo del catálogo (`src/data/colors.json`). */
+export interface PaintColorItem {
+	code: string;
+	name: string;
+	hex: string;
+	/** Opcional: fuerza texto claro u oscuro; si se omite se calcula por contraste. */
+	textTone?: 'light' | 'dark';
+	/** Opcional: fuerza contorno sutil (útil para blanco o tonos muy claros). */
+	outline?: boolean;
+}
+
+/** Grupo de pinturas en `/colores` (ej. Pintura textil, Pintura PVA). */
+export interface ColorGroup {
+	id: string;
+	titlePrefix: string;
+	subtitle: string;
+	media: PaintTypeMedia;
+	colors: PaintColorItem[];
+}
+
+/** Contenido completo de `src/data/colors.json`. */
+export interface ColorCatalogContent {
+	groups: ColorGroup[];
+}
+
 /** Tarjeta de categoría principal dentro de "Tipos de pintura". */
 export interface PaintTypeItem {
 	id: string;

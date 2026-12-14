@@ -22,6 +22,7 @@ export const SITE = {
 	routes: {
 		home: '/',
 		products: '/productos',
+		colors: '/colores',
 	},
 } as const;
 
@@ -33,6 +34,7 @@ export const heroCarousel = {
 export const navLinks: NavLink[] = [
 	{ href: SITE.routes.home, label: 'Inicio' },
 	{ href: SITE.routes.products, label: 'Productos' },
+	{ href: SITE.routes.colors, label: 'Colores' },
 ];
 
 /** TODO: reemplazar por los enlaces reales de redes sociales. */
@@ -43,7 +45,7 @@ export const socialLinks: SocialLink[] = [
 	{ platform: 'tiktok', label: 'TikTok', href: '#redes' },
 ];
 
-export const seo: Record<'default' | 'home' | 'products', SeoMeta> = {
+export const seo: Record<'default' | 'home' | 'products' | 'colors', SeoMeta> = {
 	default: {
 		title: SITE.browserTitle,
 		description: 'Pinturas para tela PINTEREX y pinturas PVA para papel, cartón y madera.',
@@ -55,5 +57,9 @@ export const seo: Record<'default' | 'home' | 'products', SeoMeta> = {
 	products: {
 		title: `Productos | ${SITE.browserTitle}`,
 		description: 'Productos PINTEREX para tela y pinturas PVA para otras superficies.',
+	},
+	colors: {
+		title: `Colores | ${SITE.browserTitle}`,
+		description: 'Catálogo de colores PINTEREX por grupo: pintura textil y pintura PVA.',
 	},
 };

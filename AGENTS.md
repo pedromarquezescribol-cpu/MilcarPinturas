@@ -44,7 +44,11 @@ trabajo** y las decisiones que no conviene revertir sin permiso.
 
 ```text
 src/
-├── assets/logos/            logos de Milcar y Pinterex
+├── assets/
+│   ├── colores/             imágenes de botellas para `/colores` (convertidas a WebP en build)
+│   ├── hero/                imágenes de portada
+│   ├── logos/               logos de Milcar y Pinterex
+│   └── productos/           imágenes de `/productos`
 ├── components/layout/
 │   ├── Navbar.astro         header naranja con logo Pinterex y botones
 │   └── Footer.astro         footer naranja con texto legal y contacto
@@ -56,6 +60,7 @@ src/
 │   ├── ProductsHero.astro         portada fija de `/productos` con categorías animadas
 │   ├── PaintTypesSection.astro    “Tipos de pintura” con onda bicolor de transición
 │   ├── ProductColorsSection.astro “Colores Pinterex” sobre fondo naranja
+│   ├── ColorCatalogSection.astro  catálogo interactivo por grupo en `/colores`
 │   └── LearnCarouselSection.astro carrusel de tarjetas “Aprende con Pinterex” en `/productos`
 ├── components/ui/
 │   ├── ArrowIcon.astro            flecha reutilizable para carruseles
@@ -64,6 +69,9 @@ src/
 │   ├── ExploreCard.astro          producto tipo icono con contorno y hover
 │   ├── BottleVisual.astro         resuelve imagen real del JSON o placeholder SVG
 │   ├── BottlePlaceholder.astro    botella SVG provisional
+│   ├── ColorSwatch.astro          mancha circular de pintura + píldora `COD.`
+│   ├── NationalIndustryBadge.astro sello tricolor "Industria Nacional"
+│   ├── OptimizedImage.astro       convierte imágenes locales de `src/assets/` a WebP en build
 │   ├── PinterexSplash.astro       splash con el logo, provisional
 │   ├── PaintSplashes.astro        manchas SVG provisionales para fondos de sección
 │   ├── TwoToneWave.astro          onda bicolor de transición reutilizable
@@ -80,18 +88,24 @@ src/
 │   ├── explore.json               intro, textos y lista de productos de “Explora”
 │   ├── explore.ts                 reexporta `explore.json` con contratos TS
 │   ├── products.json              portada, tipos de pintura y título de colores en `/productos`
-│   └── products.ts                reexporta `products.json` con contratos TS
+│   ├── products.ts                reexporta `products.json` con contratos TS
+│   ├── colors.json                grupos (Textil, PVA) y catálogo de colores de `/colores`
+│   └── colors.ts                  reexporta `colors.json` con contratos TS
 ├── layouts/Layout.astro           head, navbar, main, footer y modal de video
 ├── lib/
+│   ├── color.ts                   contraste automático y contorno para manchas de color
+│   ├── images.ts                  resuelve rutas de `src/assets/` para compilarlas a WebP
 │   ├── navigation.ts              regla pura para marcar la ruta activa
 │   └── youtube.ts                 convierte URLs/IDs de YouTube a embed del modal
 ├── pages/
 │   ├── index.astro                hero + “Aprende” + “¿Qué es?” + “Milcar”
-│   └── productos.astro            portada + “Tipos” + “Colores” + “Aprende” + “Milcar”
+│   ├── productos.astro            portada + “Tipos” + “Colores” + “Aprende” + “Milcar”
+│   └── colores.astro              catálogo de colores por grupo (Textil / PVA)
 ├── scripts/
 │   ├── hero-carousel.ts           avance automático y flechas de la portada
 │   ├── learn-carousel.ts          cambio de video en la tarjeta de inicio
 │   ├── learn-grid-carousel.ts     carrusel horizontal de videos en `/productos`
+│   ├── color-catalog.ts           cambio de grupo por flechas, pestañas y hash en `/colores`
 │   └── video-modal.ts             apertura/cierre del modal de YouTube en página
 ├── styles/global.css        tokens de color/fuente y transiciones
 ├── types/content.ts         contratos compartidos
