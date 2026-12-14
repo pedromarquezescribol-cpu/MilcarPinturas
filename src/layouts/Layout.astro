@@ -13,6 +13,15 @@ interface Props {
 }
 
 const { title = seo.default.title, description = seo.default.description, showIntro = false } = Astro.props;
+
+/**
+ * URL canónica del entorno: `PUBLIC_SITE_URL` (ej. `.env.dev`) o, si falta,
+ * el `site` de producción definido en `astro.config.mjs`.
+ */
+const siteUrl = import.meta.env.PUBLIC_SITE_URL || Astro.site;
+const canonicalUrl = siteUrl ? new URL(Astro.url.pathname, siteUrl).href : undefined;
+/** Builds de prueba (`pnpm run build:dev`) agregan `noindex` para que Google no los indexe. */
+const noIndex = import.meta.env.PUBLIC_NOINDEX === 'true';
 ---
 
 <!doctype html>
@@ -23,6 +32,8 @@ const { title = seo.default.title, description = seo.default.description, showIn
 		<link rel="icon" type="image/webp" sizes="any" href="/M.webp" />
 		<link rel="icon" sizes="32x32" href="/favicon.ico" />
 		<meta name="description" content={description} />
+		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+		{noIndex && <meta name="robots" content="noindex, nofollow" />}
 		<meta name="generator" content={Astro.generator} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

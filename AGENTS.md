@@ -40,6 +40,16 @@ trabajo** y las decisiones que no conviene revertir sin permiso.
   pnpm run build   # genera dist/ estático
   ```
 
+- **Despliegue (Hostinger, FTP/FTPS):** el sitio es 100 % estático; se publica
+  subiendo el **contenido** de `dist/` (incluido `.htaccess`).
+  - Prueba: `dev.milcarpinturas.com` → `pnpm run build:dev` (lee `.env.dev`:
+    `PUBLIC_SITE_URL=https://dev.milcarpinturas.com` y `PUBLIC_NOINDEX=true`).
+  - **Producción (obligatorio al publicar en el sitio oficial):** `https://milcarpinturas.com`
+    → compilar con `pnpm run build` (usa `site` de `astro.config.mjs` y **no**
+    lleva `noindex` ni `PUBLIC_SITE_URL` de prueba).
+  - Usar una cuenta FTP limitada a la carpeta del sitio; nunca SSH ni la
+    cuenta FTP principal para despliegues automáticos.
+
 ## 2. Estructura actual
 
 ```text
@@ -101,7 +111,8 @@ src/
 ├── pages/
 │   ├── index.astro                hero + “Aprende” + “¿Qué es?” + “Milcar”
 │   ├── productos.astro            portada + “Tipos” + “Colores” + “Aprende” + “Milcar”
-│   └── colores.astro              catálogo de colores por grupo (Textil / PVA)
+│   ├── colores.astro              catálogo de colores por grupo (Textil / PVA)
+│   └── 404.astro                  página de error con la marca (`dist/404.html`)
 ├── scripts/
 │   ├── hero-carousel.ts           avance automático y flechas de la portada
 │   ├── learn-carousel.ts          cambio de video en la tarjeta de inicio
@@ -112,7 +123,7 @@ src/
 ├── styles/global.css        tokens de color/fuente y transiciones
 ├── types/content.ts         contratos compartidos
 └── env.d.ts                 referencias de tipos de Astro
-public/                      favicon y M.webp
+public/                      favicon, M.webp y `.htaccess` (HTTPS, caché, 404 en Hostinger)
 ```
 
 - **Dependencia correcta:** página → sección (props) → tipos/UI. Las páginas son

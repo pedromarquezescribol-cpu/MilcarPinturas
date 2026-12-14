@@ -30,6 +30,20 @@ pnpm astro dev stop
 Si preferís manejarlo desde tu terminal, primero ejecutá `pnpm astro dev stop`
 y recién después `pnpm dev`. No levantes dos servidores en el puerto 4321.
 
+## Despliegue en Hostinger (manual por FTP/FTPS)
+
+El sitio es estático: se publica subiendo el **contenido** de `dist/`.
+
+| Entorno | URL | Build |
+|---|---|---|
+| Prueba | https://dev.milcarpinturas.com | `pnpm run build:dev` |
+| Producción | https://milcarpinturas.com | `pnpm run build` |
+
+- `pnpm run build:dev` usa `.env.dev` (`PUBLIC_SITE_URL=https://dev.milcarpinturas.com` y `PUBLIC_NOINDEX=true` para que Google no indexe la prueba).
+- **Importante al pasar a producción:** el sitio oficial (`https://milcarpinturas.com`) debe compilarse con `pnpm run build` (sin `--mode dev` ni `PUBLIC_NOINDEX`) para que use el dominio oficial y permita la indexación en Google.
+- `public/.htaccess` se copia a `dist/` y fuerza HTTPS, configura caché y la 404.
+- Subir con una cuenta FTP **limitada a la carpeta del sitio** (FTPS si es posible).
+
 ## Estructura
 
 ```text

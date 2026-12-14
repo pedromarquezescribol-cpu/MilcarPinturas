@@ -1,0 +1,45 @@
+# Configuración de Hostinger (Apache/LiteSpeed) para el sitio estático de Astro.
+# Astro copia este archivo tal cual a `dist/.htaccess` en cada build.
+
+# --- Seguridad básica ---
+Options -Indexes
+ServerSignature Off
+
+<IfModule mod_headers.c>
+	Header always set X-Content-Type-Options "nosniff"
+	Header always set X-Frame-Options "SAMEORIGIN"
+	Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# --- Forzar HTTPS ---
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteCond %{HTTPS} !=on
+	RewriteCond %{HTTP:X-Forwarded-Proto} !https
+	RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- Página 404 propia (generada desde src/pages/404.astro) ---
+ErrorDocument 404 /404.html
+
+# --- Compresión (LiteSpeed ya comprime, esto cubre Apache) ---
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml
+</IfModule>
+
+# --- Caché ---
+<IfModule mod_headers.c>
+	# Archivos de `/_astro/`: el nombre cambia en cada build, se pueden cachear 1 año.
+	SetEnvIf Request_URI "^/_astro/" ASTRO_ASSET
+	Header set Cache-Control "public, max-age=31536000, immutable" env=ASTRO_ASSET
+
+	# HTML: siempre revalidar para que los cambios se vean apenas se publican.
+	<FilesMatch "\.html$">
+		Header set Cache-Control "no-cache"
+	</FilesMatch>
+
+	# Favicon y archivos sueltos de `public/`: 1 semana.
+	<FilesMatch "\.(ico|webp|png|jpg|jpeg|svg)$">
+		Header set Cache-Control "public, max-age=604800" env=!ASTRO_ASSET
+	</FilesMatch>
+</IfModule>
