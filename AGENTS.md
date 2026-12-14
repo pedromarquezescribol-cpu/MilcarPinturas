@@ -72,6 +72,7 @@ src/
 │   ├── ColorSwatch.astro          mancha circular de pintura + píldora `COD.`
 │   ├── NationalIndustryBadge.astro sello tricolor "Industria Nacional"
 │   ├── OptimizedImage.astro       convierte imágenes locales de `src/assets/` a WebP en build
+│   ├── PaintIntroOverlay.astro    telón inicial de pintura líquida (solo `/` al cargar/recargar)
 │   ├── PinterexSplash.astro       splash con el logo, provisional
 │   ├── PaintSplashes.astro        manchas SVG provisionales para fondos de sección
 │   ├── TwoToneWave.astro          onda bicolor de transición reutilizable
@@ -106,6 +107,7 @@ src/
 │   ├── learn-carousel.ts          cambio de video en la tarjeta de inicio
 │   ├── learn-grid-carousel.ts     carrusel horizontal de videos en `/productos`
 │   ├── color-catalog.ts           cambio de grupo por flechas, pestañas y hash en `/colores`
+│   ├── paint-intro.ts             limpieza y registro de sesión de la intro de pintura
 │   └── video-modal.ts             apertura/cierre del modal de YouTube en página
 ├── styles/global.css        tokens de color/fuente y transiciones
 ├── types/content.ts         contratos compartidos
@@ -186,6 +188,12 @@ Todo se centraliza en `@theme` dentro de `src/styles/global.css`:
     naranja (`var(--color-brand)`); en desktop el hover atenúa la botella a
     pastel manteniendo el contorno y muestra el recuadro blanco con el nombre y
     “Ver más”; en móvil el nombre, descripción y botón se muestran siempre debajo.
+11. **Intro de pintura líquida (`/`):** `PaintIntroOverlay.astro` + `paint-intro.ts`
+    se activan con `showIntro` en `index.astro` → `Layout.astro`. Solo se muestra
+    en `/` en la primera visita de la sesión o al recargar el navegador (`reload`),
+    nunca en navegación interna entre pestañas ni con `prefers-reduced-motion`.
+    Para cambiarla o quitarla, basta editar `PaintIntroOverlay.astro` o quitar
+    `showIntro` de `src/pages/index.astro`.
 
 ## 5. Checklist antes de reportar un cambio
 

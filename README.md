@@ -107,6 +107,7 @@ public/                      favicon y M.webp
 | Portada de `/productos` y categorías | `src/data/products.json` |
 | Catálogo de colores (`/colores`) | `src/data/colors.json` |
 | Imágenes optimizadas a WebP en build | `src/assets/` (`colores/`, `productos/`, `hero/`, `logos/`) |
+| Animación inicial de pintura (`/`) | `src/components/ui/PaintIntroOverlay.astro` + `src/scripts/paint-intro.ts` |
 | Contenido de una página | `src/pages/*.astro` + nuevas secciones |
 | Regla de ruta activa | `src/lib/navigation.ts` |
 

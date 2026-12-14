@@ -1,0 +1,218 @@
+---
+import pinterexLogo from '../../assets/logos/logo-pinterex.webp';
+import { SITE } from '../../config/site';
+
+/**
+ * Telón inicial de pintura líquida viscosa:
+ * - Se muestra solo en `/` en la primera visita o al recargar el navegador.
+ * - Combina gradiente húmedo, gotas redondeadas con menisco suave y brillos especulares.
+ */
+---
+
+<div
+	id="paint-intro"
+	data-paint-intro
+	class="paint-intro pointer-events-none fixed inset-0 z-[100] select-none"
+	aria-hidden="true"
+>
+	<!-- Cuerpo de pintura húmeda con sutil profundidad -->
+	<div
+		class="relative flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_42%,#FF9B26_0%,#FE8300_48%,#FE6B00_100%)]"
+	>
+		<div class="paint-intro-logo flex flex-col items-center gap-3 px-6">
+			<img
+				src={pinterexLogo.src}
+				width={pinterexLogo.width}
+				height={pinterexLogo.height}
+				alt=""
+				class="h-16 w-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.25)] sm:h-24"
+			/>
+			<span class="font-hand text-xl font-bold tracking-wide text-white/95 drop-shadow-sm sm:text-2xl">
+				{SITE.name}
+			</span>
+		</div>
+
+		<!-- Borde inferior viscoso: gotas redondeadas de pintura espesa con brillo húmedo -->
+		<div class="pointer-events-none absolute inset-x-0 top-full -mt-1 overflow-hidden leading-none">
+			<div class="paint-drip-layer relative w-[160%] sm:w-[130%]">
+				<!-- Capa trasera de sombra/espesor -->
+				<svg
+					class="paint-wave-back block h-36 w-full sm:h-52"
+					viewBox="0 0 1440 240"
+					preserveAspectRatio="none"
+					fill="none"
+				>
+					<path
+						d="M0,0 L1440,0 L1440,42
+						C1395,42 1385,118 1350,118 C1315,118 1310,48 1265,48
+						C1220,48 1205,168 1165,168 C1125,168 1118,54 1068,54
+						C1018,54 1002,135 965,135 C928,135 920,44 868,44
+						C816,44 798,195 755,195 C712,195 702,52 648,52
+						C594,52 578,142 540,142 C502,142 492,46 438,46
+						C384,46 368,176 326,176 C284,176 274,50 222,50
+						C170,50 155,126 118,126 C81,126 70,44 0,44 Z"
+						fill="#E05500"
+					/>
+				</svg>
+
+				<!-- Capa frontal de pintura líquida con gotas bulbosas y brillos especulares -->
+				<svg
+					class="paint-wave-front -mt-36 block h-40 w-full sm:-mt-52 sm:h-56"
+					viewBox="0 0 1440 260"
+					preserveAspectRatio="none"
+					fill="none"
+				>
+					<defs>
+						<linearGradient id="paint-liquid-grad" x1="0" y1="0" x2="0" y2="1">
+							<stop offset="0%" stop-color="#FE6B00" />
+							<stop offset="55%" stop-color="#FE8300" />
+							<stop offset="100%" stop-color="#FF9624" />
+						</linearGradient>
+					</defs>
+
+					<!-- Cuerpo líquido continuo con gotas redondeadas de pintura -->
+					<path
+						d="M0,0 L1440,0 L1440,36
+						C1400,36 1390,108 1358,108 C1326,108 1320,38 1276,38
+						C1232,38 1222,196 1182,196 C1142,196 1134,46 1084,46
+						C1034,46 1020,140 984,140 C948,140 938,38 886,38
+						C834,38 820,224 776,224 C732,224 722,48 666,48
+						C610,48 596,154 558,154 C520,154 510,40 456,40
+						C402,40 388,188 348,188 C308,188 298,44 246,44
+						C194,44 180,132 144,132 C108,132 96,36 46,36
+						C20,36 10,36 0,36 Z"
+						fill="url(#paint-liquid-grad)"
+					/>
+
+					<!-- Gotas desprendiéndose suavemente -->
+					<ellipse cx="776" cy="244" rx="11" ry="13" fill="#FF9624" />
+					<ellipse cx="348" cy="212" rx="9" ry="11" fill="#FF9624" />
+					<ellipse cx="1182" cy="218" rx="9" ry="11" fill="#FF9624" />
+
+					<!-- Brillos especulares húmedos sobre cada gota -->
+					<path
+						d="M764,130 C764,165 766,196 772,208"
+						stroke="rgba(255,255,255,0.42)"
+						stroke-width="6"
+						stroke-linecap="round"
+					/>
+					<path
+						d="M337,118 C337,146 339,166 344,175"
+						stroke="rgba(255,255,255,0.38)"
+						stroke-width="5"
+						stroke-linecap="round"
+					/>
+					<path
+						d="M1171,122 C1171,150 1173,172 1178,183"
+						stroke="rgba(255,255,255,0.38)"
+						stroke-width="5"
+						stroke-linecap="round"
+					/>
+					<path
+						d="M548,96 C548,116 550,132 554,141"
+						stroke="rgba(255,255,255,0.34)"
+						stroke-width="4.5"
+						stroke-linecap="round"
+					/>
+					<path
+						d="M975,88 C975,108 977,120 980,128"
+						stroke="rgba(255,255,255,0.34)"
+						stroke-width="4.5"
+						stroke-linecap="round"
+					/>
+				</svg>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	:global(html[data-skip-intro='true']) .paint-intro {
+		display: none;
+	}
+
+	.paint-intro {
+		will-change: transform;
+		animation: paint-curtain-lift 1.85s cubic-bezier(0.7, 0, 0.25, 1) 0.9s forwards;
+	}
+
+	.paint-intro-logo {
+		animation: paint-logo-pulse 0.65s ease-out both;
+	}
+
+	.paint-drip-layer {
+		transform-origin: top center;
+		will-change: transform;
+		animation: paint-drip-stretch 2.75s ease-in-out forwards;
+	}
+
+	.paint-wave-front {
+		will-change: transform;
+		animation: paint-wave-sway 2.6s ease-in-out infinite alternate;
+	}
+
+	.paint-wave-back {
+		will-change: transform;
+		animation: paint-wave-sway-reverse 3s ease-in-out infinite alternate;
+	}
+
+	@keyframes paint-curtain-lift {
+		0% {
+			transform: translate3d(0, 0, 0);
+		}
+		100% {
+			transform: translate3d(0, -145%, 0);
+		}
+	}
+
+	@keyframes paint-drip-stretch {
+		0% {
+			transform: scaleY(0.88);
+		}
+		45% {
+			transform: scaleY(1.08);
+		}
+		100% {
+			transform: scaleY(1.18);
+		}
+	}
+
+	@keyframes paint-logo-pulse {
+		0% {
+			opacity: 0;
+			transform: scale(0.92);
+		}
+		100% {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+
+	@keyframes paint-wave-sway {
+		0% {
+			transform: translate3d(0, 0, 0);
+		}
+		100% {
+			transform: translate3d(-12%, 0, 0);
+		}
+	}
+
+	@keyframes paint-wave-sway-reverse {
+		0% {
+			transform: translate3d(-10%, 0, 0);
+		}
+		100% {
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.paint-intro {
+			display: none;
+		}
+	}
+</style>
+
+<script>
+	import '../../scripts/paint-intro';
+</script>

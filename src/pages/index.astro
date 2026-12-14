@@ -12,7 +12,7 @@ import { milcarContent } from '../data/milcar';
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title={seo.home.title} description={seo.home.description}>
+<Layout title={seo.home.title} description={seo.home.description} showIntro>
 	<HeroCarousel
 		slides={heroSlides}
 		ctaHref={SITE.routes.products}

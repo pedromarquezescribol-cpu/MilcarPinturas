@@ -1,6 +1,7 @@
 ---
 import Footer from '../components/layout/Footer.astro';
 import Navbar from '../components/layout/Navbar.astro';
+import PaintIntroOverlay from '../components/ui/PaintIntroOverlay.astro';
 import VideoModal from '../components/ui/VideoModal.astro';
 import { SITE, seo } from '../config/site';
 import '../styles/global.css';
@@ -8,9 +9,10 @@ import '../styles/global.css';
 interface Props {
 	title?: string;
 	description?: string;
+	showIntro?: boolean;
 }
 
-const { title = seo.default.title, description = seo.default.description } = Astro.props;
+const { title = seo.default.title, description = seo.default.description, showIntro = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,8 +31,24 @@ const { title = seo.default.title, description = seo.default.description } = Ast
 			rel="stylesheet"
 		/>
 		<title>{title}</title>
+		{
+			showIntro && (
+				<script is:inline>
+					try {
+						var nav = performance.getEntriesByType('navigation')[0];
+						var isReload = nav && nav.type === 'reload';
+						var seen = window.sessionStorage.getItem('pinterex-intro-seen') === '1';
+						var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+						if (reduced || (seen && !isReload)) {
+							document.documentElement.dataset.skipIntro = 'true';
+						}
+					} catch {}
+				</script>
+			)
+		}
 	</head>
 	<body class="flex min-h-screen flex-col bg-white font-sans text-ink antialiased">
+		{showIntro && <PaintIntroOverlay />}
 		<Navbar />
 		<main class="flex-1">
 			<slot />
