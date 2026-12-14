@@ -23,10 +23,22 @@ export interface SocialLink {
 
 /* --- Secciones de inicio --- */
 
-export interface HeroSlide {
+export interface HeroSlideImage {
 	src: string;
 	alt: string;
 }
+
+export interface HeroComposedLayers {
+	background: HeroSlideImage;
+	center: HeroSlideImage;
+	leftBottle: HeroSlideImage;
+	rightBottle: HeroSlideImage;
+	badge: HeroSlideImage;
+}
+
+export type HeroSlide =
+	| { kind?: 'image'; src: string; alt: string }
+	| { kind: 'composed'; alt: string; layers: HeroComposedLayers };
 
 /** Video que se muestra en los carruseles de "Aprende con Pinterex". */
 export interface LearnVideo {

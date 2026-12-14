@@ -1,6 +1,7 @@
 ---
 import type { HeroSlide } from '../../types/content';
 import ArrowIcon from '../ui/ArrowIcon.astro';
+import OptimizedImage from '../ui/OptimizedImage.astro';
 
 interface Props {
 	slides: HeroSlide[];
@@ -19,31 +20,108 @@ const { slides, ctaHref, ctaLabel = 'Ver más', intervalMs = 5000 } = Astro.prop
 	aria-label="Portada de Pinterex"
 	aria-roledescription="carrusel"
 >
-	<div class="relative h-[58svh] min-h-[360px] w-full sm:h-auto sm:aspect-[16/9] sm:max-h-[760px]">
+	<div class="relative h-[58svh] min-h-[360px] w-full sm:h-[calc(100svh-70px)]">
 		{
-			slides.map((slide, index) => (
-				<img
-					src={slide.src}
-					alt={slide.alt}
-					width="1920"
-					height="1080"
-					loading={index === 0 ? 'eager' : 'lazy'}
-					fetchpriority={index === 0 ? 'high' : undefined}
-					data-hero-slide
-					aria-hidden={index === 0 ? undefined : 'true'}
-					class:list={[
-						'absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out',
-						index === 0 ? 'opacity-100' : 'opacity-0',
-					]}
-				/>
-			))
+			slides.map((slide, index) =>
+				slide.kind === 'composed' ? (
+					<div
+						data-hero-slide
+						data-hero-composed
+						role="img"
+						aria-label={slide.alt}
+						aria-hidden={index === 0 ? undefined : 'true'}
+						class:list={[
+							'hero-composed absolute inset-0 overflow-hidden transition-opacity duration-700 ease-in-out',
+							index === 0 ? 'opacity-100' : 'opacity-0',
+						]}
+					>
+						<!-- 1. Fondo con manchas -->
+						<OptimizedImage
+							src={slide.layers.background.src}
+							alt=""
+							decorative
+							loading={index === 0 ? 'eager' : 'lazy'}
+							fetchpriority={index === 0 ? 'high' : undefined}
+							class="absolute inset-0 h-full w-full object-cover"
+						/>
+
+						<!-- 2. Imagen central sin fondo (Fase 2: aparece suave después de los botes) -->
+						<div
+							class="hero-layer hero-layer-center pointer-events-none absolute left-1/2 top-[48%] w-[58%] max-w-[540px] sm:w-[44%] lg:w-[40%]"
+						>
+							<OptimizedImage
+								src={slide.layers.center.src}
+								alt=""
+								decorative
+								loading={index === 0 ? 'eager' : 'lazy'}
+								fetchpriority={index === 0 ? 'high' : undefined}
+								class="h-auto w-full object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.18)]"
+							/>
+						</div>
+
+						<!-- 3a. Botes inferiores izquierdos (Fase 1: entran desde la izquierda) -->
+						<div
+							class="hero-layer hero-layer-left pointer-events-none absolute bottom-[3%] left-[1%] w-[44%] max-w-[560px] sm:bottom-[4%] sm:left-[2%] sm:w-[36%] lg:left-[3%] lg:w-[33%]"
+						>
+							<OptimizedImage
+								src={slide.layers.leftBottle.src}
+								alt=""
+								decorative
+								loading={index === 0 ? 'eager' : 'lazy'}
+								class="h-auto w-full object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)]"
+							/>
+						</div>
+
+						<!-- 3b. Botes superiores derechos (Fase 2: entran desde la derecha) -->
+						<div
+							class="hero-layer hero-layer-right pointer-events-none absolute right-[1%] top-[4%] w-[44%] max-w-[560px] sm:right-[2%] sm:top-[5%] sm:w-[36%] lg:right-[3%] lg:w-[33%]"
+						>
+							<OptimizedImage
+								src={slide.layers.rightBottle.src}
+								alt=""
+								decorative
+								loading={index === 0 ? 'eager' : 'lazy'}
+								class="h-auto w-full object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)]"
+							/>
+						</div>
+
+						<!-- 4. Mancha Industria Nacional abajo a la derecha (Fase 3: aparece al final) -->
+						<div
+							class="hero-layer hero-layer-badge pointer-events-none absolute bottom-[10%] right-[7%] w-[20%] max-w-[190px] sm:bottom-[11%] sm:right-[9%] sm:w-[15%] lg:right-[10%] lg:w-[14%]"
+						>
+							<OptimizedImage
+								src={slide.layers.badge.src}
+								alt=""
+								decorative
+								loading={index === 0 ? 'eager' : 'lazy'}
+								class="h-auto w-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.18)]"
+							/>
+						</div>
+					</div>
+				) : (
+					<img
+						src={slide.src}
+						alt={slide.alt}
+						width="1920"
+						height="1080"
+						loading={index === 0 ? 'eager' : 'lazy'}
+						fetchpriority={index === 0 ? 'high' : undefined}
+						data-hero-slide
+						aria-hidden={index === 0 ? undefined : 'true'}
+						class:list={[
+							'absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out',
+							index === 0 ? 'opacity-100' : 'opacity-0',
+						]}
+					/>
+				),
+			)
 		}
 
 		<button
 			type="button"
 			data-hero-prev
 			aria-label="Imagen anterior"
-			class="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-deep/80 text-white shadow-lg transition hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:left-5 sm:h-12 sm:w-12"
+			class="absolute left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-deep/80 text-white shadow-lg transition hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:left-5 sm:h-12 sm:w-12"
 		>
 			<ArrowIcon direction="prev" class="h-6 w-6 sm:h-7 sm:w-7" />
 		</button>
@@ -52,19 +130,81 @@ const { slides, ctaHref, ctaLabel = 'Ver más', intervalMs = 5000 } = Astro.prop
 			type="button"
 			data-hero-next
 			aria-label="Imagen siguiente"
-			class="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-deep/80 text-white shadow-lg transition hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:right-5 sm:h-12 sm:w-12"
+			class="absolute right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-brand-deep/80 text-white shadow-lg transition hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:right-5 sm:h-12 sm:w-12"
 		>
 			<ArrowIcon direction="next" class="h-6 w-6 sm:h-7 sm:w-7" />
 		</button>
 
 		<a
 			href={ctaHref}
-			class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-brand-deep px-6 py-2 text-sm font-extrabold text-white shadow-lg ring-2 ring-white/80 transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:bottom-6"
+			class="absolute bottom-4 left-1/2 z-10 -translate-x-1/2 rounded-full bg-brand-deep px-6 py-2 text-sm font-extrabold text-white shadow-lg ring-2 ring-white/80 transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:bottom-6"
 		>
 			{ctaLabel}
 		</a>
 	</div>
 </section>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		.hero-layer {
+			opacity: 0;
+			will-change: transform, opacity;
+			transition-property: transform, opacity;
+			transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+		}
+
+		/* Fase 1: bote izquierdo */
+		.hero-layer-left {
+			transform: translate3d(-110px, 0, 0);
+			transition-duration: 1400ms;
+			transition-delay: 0ms;
+		}
+
+		/* Fase 2: bote derecho */
+		.hero-layer-right {
+			transform: translate3d(110px, 0, 0);
+			transition-duration: 1400ms;
+			transition-delay: 1200ms;
+		}
+
+		/* Fase 3: centro */
+		.hero-layer-center {
+			transform: translate3d(-50%, -50%, 0) scale(0.9);
+			transition-duration: 1400ms;
+			transition-delay: 2400ms;
+		}
+
+		/* Fase 4: mancha Industria Nacional */
+		.hero-layer-badge {
+			transform: translate3d(0, 16px, 0) scale(0.86);
+			transition-duration: 1200ms;
+			transition-delay: 3600ms;
+		}
+
+		.hero-composed.is-hero-animated .hero-layer {
+			opacity: 1;
+		}
+
+		.hero-composed.is-hero-animated .hero-layer-center {
+			transform: translate3d(-50%, -50%, 0) scale(1);
+		}
+
+		.hero-composed.is-hero-animated .hero-layer-left,
+		.hero-composed.is-hero-animated .hero-layer-right {
+			transform: translate3d(0, 0, 0);
+		}
+
+		.hero-composed.is-hero-animated .hero-layer-badge {
+			transform: translate3d(0, 0, 0) scale(1);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.hero-layer-center {
+			transform: translate(-50%, -50%);
+		}
+	}
+</style>
 
 <script>
 	import '../../scripts/hero-carousel';
