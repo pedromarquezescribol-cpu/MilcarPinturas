@@ -2,6 +2,7 @@
 import type { HeroSlide } from '../../types/content';
 import ArrowIcon from '../ui/ArrowIcon.astro';
 import OptimizedImage from '../ui/OptimizedImage.astro';
+import SectionTitle from '../ui/SectionTitle.astro';
 
 interface Props {
 	slides: HeroSlide[];
@@ -98,6 +99,121 @@ const { slides, ctaHref, ctaLabel = 'Ver más', intervalMs = 5000 } = Astro.prop
 							/>
 						</div>
 					</div>
+				) : slide.kind === 'feature' ? (
+					<div
+						data-hero-slide
+						data-hero-composed
+						role="img"
+						aria-label={slide.alt}
+						aria-hidden={index === 0 ? undefined : 'true'}
+						class:list={[
+							'hero-composed absolute inset-0 overflow-hidden transition-opacity duration-700 ease-in-out',
+							index === 0 ? 'opacity-100' : 'opacity-0',
+						]}
+					>
+						<!-- Fondo con manchas -->
+						<OptimizedImage
+							src={slide.content.background.src}
+							alt=""
+							decorative
+							loading="lazy"
+							class="absolute inset-0 h-full w-full object-cover"
+						/>
+
+						<div class="relative z-10 mx-auto flex h-full max-w-7xl items-center px-3 pb-12 pt-3 sm:px-8 sm:pb-14 sm:pt-4 lg:px-14">
+							<div
+								class:list={[
+									'grid w-full items-center gap-2 sm:gap-6 lg:gap-10',
+									slide.content.bottleSide === 'right'
+										? 'grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] sm:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)]'
+										: 'grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] sm:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]',
+								]}
+							>
+								<!-- Botella (izq en slide 2, der en slide 3) -->
+								<div
+									class:list={[
+										'hero-layer flex justify-center',
+										slide.content.bottleSide === 'right'
+											? 'hero-feature-right order-2'
+											: 'hero-feature-left order-1',
+									]}
+								>
+									<OptimizedImage
+										src={slide.content.bottle.src}
+										alt=""
+										decorative
+										loading="lazy"
+										class="max-h-[38svh] w-auto object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.22)] sm:max-h-[68svh]"
+									/>
+								</div>
+
+								<!-- Textos y flecha (der en slide 2, izq en slide 3) -->
+								<div
+									class:list={[
+										'hero-layer flex flex-col items-center text-center',
+										slide.content.bottleSide === 'right'
+											? 'hero-feature-left order-1'
+											: 'hero-feature-right order-2',
+									]}
+								>
+									<div class="relative inline-flex flex-col items-center">
+										<SectionTitle as="p" size="xl" class="text-2xl sm:text-5xl lg:text-6xl xl:text-7xl">
+											{slide.content.title}
+										</SectionTitle>
+										<p class="mt-0.5 font-hand text-xl font-bold leading-none text-ink sm:text-3xl lg:text-4xl">
+											{slide.content.subtitle}
+										</p>
+										<OptimizedImage
+											src={slide.content.arrow.src}
+											alt=""
+											decorative
+											loading="lazy"
+											class:list={[
+												'pointer-events-none absolute bottom-0 hidden h-auto w-10 sm:block sm:w-14 lg:w-16',
+												slide.content.bottleSide === 'right'
+													? '-right-8 sm:-right-16 lg:-right-20'
+													: '-left-8 sm:-left-16 lg:-left-20',
+											]}
+										/>
+									</div>
+
+									<div class="mt-3 grid w-full max-w-2xl grid-cols-1 gap-y-1.5 text-left sm:mt-6 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-3 lg:mt-8 lg:gap-x-8">
+										<ul class="space-y-1.5 sm:space-y-3">
+											{slide.content.bulletsLeft.map((bullet) => (
+												<li class="flex items-start gap-1.5 sm:gap-2.5">
+													<span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full border-2 border-brand sm:mt-1.5 sm:h-3 sm:w-3" aria-hidden="true" />
+													<span class="font-sans text-[10px] font-extrabold uppercase leading-tight text-ink sm:text-sm lg:text-base">
+														{bullet}
+													</span>
+												</li>
+											))}
+										</ul>
+										<ul class="space-y-1.5 sm:space-y-3">
+											{slide.content.bulletsRight.map((bullet) => (
+												<li class="flex items-start gap-1.5 sm:gap-2.5">
+													<span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full border-2 border-brand sm:mt-1.5 sm:h-3 sm:w-3" aria-hidden="true" />
+													<span class="font-sans text-[10px] font-extrabold uppercase leading-tight text-ink sm:text-sm lg:text-base">
+														{bullet}
+													</span>
+												</li>
+											))}
+										</ul>
+									</div>
+
+									<div class="mt-3 sm:mt-6 lg:mt-8">
+										<SectionTitle as="p" size="xl" class="text-xl sm:text-4xl lg:text-5xl">
+											{slide.content.highlightTop}
+										</SectionTitle>
+										{slide.content.highlightLines.map((line) => (
+											<SectionTitle as="p" size="lg" class="mt-0.5 text-sm sm:text-2xl lg:text-3xl">
+												{line}
+											</SectionTitle>
+										))}
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
 				) : (
 					<img
 						src={slide.src}
@@ -181,6 +297,19 @@ const { slides, ctaHref, ctaLabel = 'Ver más', intervalMs = 5000 } = Astro.prop
 			transition-delay: 3600ms;
 		}
 
+		/* Slides 2 y 3 (feature): primero entra izquierda; al terminar entra derecha */
+		.hero-feature-left {
+			transform: translate3d(-110px, 0, 0);
+			transition-duration: 1300ms;
+			transition-delay: 200ms;
+		}
+
+		.hero-feature-right {
+			transform: translate3d(110px, 0, 0);
+			transition-duration: 1300ms;
+			transition-delay: 1450ms;
+		}
+
 		.hero-composed.is-hero-animated .hero-layer {
 			opacity: 1;
 		}
@@ -190,7 +319,9 @@ const { slides, ctaHref, ctaLabel = 'Ver más', intervalMs = 5000 } = Astro.prop
 		}
 
 		.hero-composed.is-hero-animated .hero-layer-left,
-		.hero-composed.is-hero-animated .hero-layer-right {
+		.hero-composed.is-hero-animated .hero-layer-right,
+		.hero-composed.is-hero-animated .hero-feature-left,
+		.hero-composed.is-hero-animated .hero-feature-right {
 			transform: translate3d(0, 0, 0);
 		}
 

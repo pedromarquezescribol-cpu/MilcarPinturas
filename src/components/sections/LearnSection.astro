@@ -2,6 +2,7 @@
 import type { LearnVideo, StoryBlock } from '../../types/content';
 import ArrowIcon from '../ui/ArrowIcon.astro';
 import Mascot from '../ui/Mascot.astro';
+import OptimizedImage from '../ui/OptimizedImage.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 import TwoToneWave from '../ui/TwoToneWave.astro';
 import VideoThumbnail from '../ui/VideoThumbnail.astro';
@@ -31,7 +32,7 @@ const { videos, story } = Astro.props;
 		>
 			<!-- Tarjeta con carrusel de videos -->
 			<article
-				class="relative z-10 overflow-hidden rounded-[28px] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.18)] ring-1 ring-black/5"
+				class="relative z-20 overflow-hidden rounded-[28px] bg-white shadow-[0_20px_50px_rgba(0,0,0,0.18)] ring-1 ring-black/5 lg:mb-8"
 				data-learn-carousel
 			>
 				<div class="flex flex-col sm:flex-row">
@@ -85,9 +86,19 @@ const { videos, story } = Astro.props;
 				</div>
 			</article>
 
-			<!-- Mascota: en móvil baja debajo de la tarjeta -->
-			<div class="relative z-20 -mb-14 flex justify-center sm:-mb-20 lg:-mb-32 lg:-ml-8 lg:justify-end">
-				<Mascot class="w-56 drop-shadow-[0_16px_18px_rgba(0,0,0,0.15)] sm:w-64 lg:w-[300px]" />
+			<!-- Mascota: en móvil baja debajo de la tarjeta; en desktop su mano sostiene la esquina -->
+			<div class="relative z-10 -mb-16 flex justify-center sm:-mb-24 lg:-mb-36 lg:-ml-[88px] lg:justify-end">
+				<OptimizedImage
+					src="milcar/flechaVerde.png"
+					alt=""
+					decorative
+					loading="lazy"
+					class="pointer-events-none absolute -top-14 left-28 z-30 hidden h-auto w-20 lg:block"
+				/>
+				<Mascot
+					variant="card"
+					class="w-72 drop-shadow-[0_16px_18px_rgba(0,0,0,0.15)] sm:w-80 lg:w-[370px] xl:w-[400px]"
+				/>
 			</div>
 		</div>
 	</div>
@@ -101,7 +112,7 @@ const { videos, story } = Astro.props;
 				<div
 					class="relative flex flex-col-reverse items-center gap-6 rounded-[34px] border-4 border-brand bg-white px-6 pb-7 pt-7 shadow-[0_20px_45px_rgba(0,0,0,0.18)] sm:flex-row sm:gap-8 sm:rounded-[40px] sm:px-8 sm:pb-8 sm:pt-8 lg:px-10 lg:pb-10 lg:pt-9"
 				>
-					<Mascot class="w-32 shrink-0 scale-x-[-1] sm:w-40 lg:w-48" />
+					<Mascot variant="story" class="w-44 shrink-0 sm:w-56 lg:w-64" />
 
 					<div class="flex-1 text-center">
 						<SectionTitle

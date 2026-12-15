@@ -2,6 +2,7 @@
 import type { ProductsHeroContent } from '../../types/content';
 import BottlePlaceholder from '../ui/BottlePlaceholder.astro';
 import NationalIndustryBadge from '../ui/NationalIndustryBadge.astro';
+import OptimizedImage from '../ui/OptimizedImage.astro';
 import PaintSplashes from '../ui/PaintSplashes.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 
@@ -29,42 +30,38 @@ function getDropDelayMs(index: number): number {
 	class="relative overflow-x-clip bg-neutral-50"
 	aria-labelledby="productos-hero-title"
 >
-	<!-- Fondo fijo (imagen definitiva o manchas decorativas) -->
+	<!-- Fondo fijo con manchas decorativas -->
 	<div class="pointer-events-none absolute inset-0 overflow-hidden">
-		{
-			banner.src ? (
-				<img
-					src={banner.src}
-					alt={banner.alt}
-					width="1920"
-					height="840"
-					loading="eager"
-					fetchpriority="high"
-					class="h-full w-full object-cover"
-				/>
-			) : (
-				<div class="relative h-full w-full bg-neutral-50">
-					<PaintSplashes variant="products-hero" />
-				</div>
-			)
-		}
+		<div class="relative h-full w-full bg-neutral-50">
+			<PaintSplashes variant="products-hero" />
+		</div>
 	</div>
 
 	<!-- Sello Industria Nacional arriba a la izquierda en móvil y web -->
 	<NationalIndustryBadge
 		class="pointer-events-none absolute left-3 top-3 z-20 sm:left-6 sm:top-5 lg:left-8 lg:top-6"
-		imgClass="w-20 sm:w-28 lg:w-32"
+		imgClass="w-20 sm:w-24 md:w-28 lg:w-32"
 	/>
 
-	<!-- Contenido sobre el banner: en móvil ordena título/botones arriba y pinturas debajo -->
+	<!-- `items-end` pega la mano al límite inferior de la sección; 2 columnas desde `sm` (640px) -->
 	<div
-		class="relative z-10 mx-auto flex min-h-[390px] max-w-6xl items-center px-4 pb-8 pt-16 sm:min-h-[430px] sm:px-8 sm:py-12 lg:min-h-[480px] lg:py-14"
+		class="relative z-10 mx-auto flex max-w-6xl items-end px-4 pt-16 sm:min-h-[380px] sm:px-6 sm:pt-10 md:min-h-[430px] lg:min-h-[480px] lg:px-8 lg:pt-12"
 	>
-		<div class="grid w-full items-center gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
-			{
-				!banner.src ? (
-					<div class="order-2 flex flex-col items-center justify-center lg:order-1">
-						<div class="flex items-end justify-center">
+		<div class="grid w-full items-end gap-4 sm:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] sm:items-center sm:gap-4 md:gap-8">
+			<div class="order-2 flex items-end justify-start self-end sm:order-1">
+				{
+					banner.src ? (
+						<div class="hand-enter-left -mb-1 -ml-4 w-72 sm:-ml-6 sm:w-[300px] md:w-[370px] lg:-ml-8 lg:w-[440px] xl:w-[480px]">
+							<OptimizedImage
+								src={banner.src}
+								alt={banner.alt}
+								loading="eager"
+								fetchpriority="high"
+								class="block h-auto w-full object-contain drop-shadow-[0_14px_24px_rgba(0,0,0,0.18)]"
+							/>
+						</div>
+					) : (
+						<div class="flex items-end justify-center pb-8 sm:pb-12 lg:pb-14">
 							<div class="w-24 -rotate-3 drop-shadow-[0_12px_18px_rgba(0,0,0,0.18)] sm:w-32 lg:w-36 xl:w-40">
 								<BottlePlaceholder
 									colors={banner.placeholders[0].colors}
@@ -80,19 +77,17 @@ function getDropDelayMs(index: number): number {
 								/>
 							</div>
 						</div>
-					</div>
-				) : (
-					<div class="hidden lg:block" aria-hidden="true"></div>
-				)
-			}
+					)
+				}
+			</div>
 
-			<div class="order-1 mx-auto w-full max-w-md lg:order-2">
+			<div class="order-1 mx-auto w-full max-w-md pb-2 sm:order-2 sm:pb-8 md:pb-10 lg:pb-12">
 				<SectionTitle id="productos-hero-title" class="mx-auto max-w-[13ch] leading-tight">
 					{content.title}
 				</SectionTitle>
 
 				<ul
-					class="mx-auto mt-6 grid max-w-[330px] grid-flow-col grid-cols-2 grid-rows-[repeat(var(--cat-rows),minmax(0,1fr))] gap-x-2.5 gap-y-2.5 sm:mt-8 sm:max-w-[420px] sm:gap-x-4 sm:gap-y-3.5"
+					class="mx-auto mt-5 grid max-w-[320px] grid-flow-col grid-cols-2 grid-rows-[repeat(var(--cat-rows),minmax(0,1fr))] gap-x-2.5 gap-y-2.5 sm:mt-6 sm:max-w-[340px] md:mt-8 md:max-w-[420px] md:gap-x-4 md:gap-y-3.5"
 					style={`--cat-rows: ${categoryRows}`}
 				>
 					{
@@ -100,7 +95,7 @@ function getDropDelayMs(index: number): number {
 							<li class="category-drop" style={`--drop-delay: ${getDropDelayMs(index)}ms`}>
 								<a
 									href={category.href}
-									class="flex h-full items-center justify-center rounded-full border-2 border-white bg-brand-green px-3 py-1.5 text-center font-hand text-[13px] font-bold leading-tight tracking-wide text-white shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition duration-200 hover:-translate-y-0.5 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:px-4 sm:py-2 sm:text-base"
+									class="flex h-full items-center justify-center rounded-full border-2 border-white bg-brand-green px-3 py-1.5 text-center font-hand text-[13px] font-bold leading-tight tracking-wide text-white shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition duration-200 hover:-translate-y-0.5 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep md:px-4 md:py-2 md:text-base"
 								>
 									{category.label}
 								</a>
@@ -115,9 +110,24 @@ function getDropDelayMs(index: number): number {
 
 <style>
 	@media (prefers-reduced-motion: no-preference) {
+		.hand-enter-left {
+			animation: hand-enter-left 1100ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+		}
+
 		.category-drop {
 			animation: category-drop 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
 			animation-delay: var(--drop-delay, 0ms);
+		}
+
+		@keyframes hand-enter-left {
+			0% {
+				opacity: 0;
+				transform: translate3d(-110px, 0, 0);
+			}
+			100% {
+				opacity: 1;
+				transform: translate3d(0, 0, 0);
+			}
 		}
 
 		@keyframes category-drop {

@@ -36,9 +36,23 @@ export interface HeroComposedLayers {
 	badge: HeroSlideImage;
 }
 
+export interface HeroFeatureContent {
+	bottleSide: 'left' | 'right';
+	background: HeroSlideImage;
+	bottle: HeroSlideImage;
+	arrow: HeroSlideImage;
+	title: string;
+	subtitle: string;
+	bulletsLeft: string[];
+	bulletsRight: string[];
+	highlightTop: string;
+	highlightLines: string[];
+}
+
 export type HeroSlide =
 	| { kind?: 'image'; src: string; alt: string }
-	| { kind: 'composed'; alt: string; layers: HeroComposedLayers };
+	| { kind: 'composed'; alt: string; layers: HeroComposedLayers }
+	| { kind: 'feature'; alt: string; content: HeroFeatureContent };
 
 /** Video que se muestra en los carruseles de "Aprende con Pinterex". */
 export interface LearnVideo {

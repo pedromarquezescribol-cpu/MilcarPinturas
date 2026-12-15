@@ -1,7 +1,7 @@
 ---
-import pinterexLogo from '../../assets/logos/logo-pinterex.webp';
+import OptimizedImage from './OptimizedImage.astro';
 
-/** Splash decorativo con el logo de Pinterex encima. Placeholder de arte final. */
+/** Logo de Pinterex sobre mancha de pintura, optimizado a WebP en build. */
 interface Props {
 	class?: string;
 }
@@ -9,45 +9,9 @@ interface Props {
 const { class: className = '' } = Astro.props;
 ---
 
-<div class:list={['relative', className]}>
-	<svg class="h-auto w-full" viewBox="0 0 300 240" aria-hidden="true">
-		<!-- Base -->
-		<g fill="#F2731C">
-			<circle cx="150" cy="120" r="80"></circle>
-			<circle cx="82" cy="66" r="26"></circle>
-			<circle cx="224" cy="78" r="22"></circle>
-			<circle cx="70" cy="172" r="18"></circle>
-			<circle cx="232" cy="170" r="16"></circle>
-		</g>
-		<g fill="#1C7CC4">
-			<circle cx="68" cy="70" r="30"></circle>
-			<circle cx="44" cy="106" r="12"></circle>
-			<circle cx="98" cy="48" r="10"></circle>
-		</g>
-		<g fill="#6DBE45">
-			<circle cx="222" cy="58" r="26"></circle>
-			<circle cx="250" cy="92" r="10"></circle>
-			<circle cx="198" cy="38" r="8"></circle>
-		</g>
-		<g fill="#E5352B">
-			<circle cx="62" cy="174" r="24"></circle>
-			<circle cx="92" cy="202" r="8"></circle>
-		</g>
-		<g fill="#FFC61E">
-			<circle cx="242" cy="162" r="22"></circle>
-			<circle cx="210" cy="200" r="8"></circle>
-		</g>
-		<g fill="#8E44AD" opacity="0.85">
-			<circle cx="150" cy="36" r="18"></circle>
-			<circle cx="120" cy="24" r="7"></circle>
-		</g>
-	</svg>
-
-	<img
-		src={pinterexLogo.src}
-		width={pinterexLogo.width}
-		height={pinterexLogo.height}
-		alt="Pinterex"
-		class="absolute left-1/2 top-1/2 w-[64%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_4px_6px_rgba(0,0,0,0.3)]"
-	/>
-</div>
+<OptimizedImage
+	src="hero/centro.png"
+	alt="Pinterex de Milcar sobre mancha de pintura"
+	loading="lazy"
+	class:list={['h-auto object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.14)]', className]}
+/>

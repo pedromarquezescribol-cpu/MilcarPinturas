@@ -10,7 +10,7 @@
 			"name": "Pintura textil",
 			"description": "Colores vivos para prendas y telas. Fáciles de aplicar y fijar.",
 			"icon": {
-				"src": null,
+				"src": "productos/pintura-textil-.png",
 				"alt": "Bote de Pintura textil Pinterex"
 			},
 			"placeholder": {
@@ -28,7 +28,7 @@
 			"name": "Pintura textil metálico",
 			"description": "Terminación con brillo metálico para prendas y telas.",
 			"icon": {
-				"src": null,
+				"src": "productos/pintura-textil-metálico.png",
 				"alt": "Bote de Pintura textil metálico Pinterex"
 			},
 			"placeholder": {
@@ -46,7 +46,7 @@
 			"name": "Complementos de pintura",
 			"description": "Cola permanente y complementos para fijar y preparar tus proyectos.",
 			"icon": {
-				"src": null,
+				"src": "productos/cola-permanente.png",
 				"alt": "Bote de Complementos de pintura Pinterex"
 			},
 			"placeholder": {
@@ -64,7 +64,7 @@
 			"name": "Pintura para artesanía PVA",
 			"description": "Pintura PVA ideal para papel, cartón, madera y manualidades.",
 			"icon": {
-				"src": null,
+				"src": "productos/pintura-pva.png",
 				"alt": "Bote de Pintura para artesanía PVA Pinterex"
 			},
 			"placeholder": {
@@ -82,7 +82,7 @@
 			"name": "Pintura para artesanía PVA metálico",
 			"description": "Acabado PVA metálico para dar brillo a tus artesanías.",
 			"icon": {
-				"src": null,
+				"src": "productos/pva-metálico.png",
 				"alt": "Bote de Pintura para artesanía PVA metálico Pinterex"
 			},
 			"placeholder": {
@@ -100,7 +100,7 @@
 			"name": "Pintura para artesanía PVA fosforescente",
 			"description": "Colores PVA intensos y fosforescentes para destacar cada detalle.",
 			"icon": {
-				"src": null,
+				"src": "productos/pva-fosforescente.png",
 				"alt": "Bote de Pintura para artesanía PVA fosforescente Pinterex"
 			},
 			"placeholder": {

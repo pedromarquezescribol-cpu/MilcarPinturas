@@ -34,13 +34,70 @@ export const heroSlides: HeroSlide[] = [
 		},
 	},
 	{
-		kind: 'image',
-		src: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=1920&h=1080&q=80',
-		alt: 'Colores de pintura mezclados para una manualidad',
+		kind: 'feature',
+		alt: 'Pintura para tela Pinterex: ideal para telas naturales',
+		content: {
+			bottleSide: 'left',
+			background: {
+				src: 'hero/slider2/fondo.png',
+				alt: 'Fondo con manchas de pintura',
+			},
+			bottle: {
+				src: 'hero/slider2/pintura.png',
+				alt: 'Frasco de pintura textil Pinterex rojo',
+			},
+			arrow: {
+				src: 'hero/slider2/flecha.png',
+				alt: '',
+			},
+			title: 'PINTURA',
+			subtitle: 'para tela',
+			bulletsLeft: [
+				'APLICACIÓN DIRECTA SOBRE TELA',
+				'COLORES VIVOS, PLENOS E INTENSOS',
+			],
+			bulletsRight: [
+				'PUEDES MEZCLAR LOS COLORES ENTRE SÍ',
+				'MAYOR RENDIMIENTO',
+				'SOLUBLE EN AGUA',
+			],
+			highlightTop: 'IDEAL PARA',
+			highlightLines: ['TELAS NATURALES'],
+		},
 	},
 	{
-		kind: 'image',
-		src: 'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=1920&h=1080&q=80',
-		alt: 'Materiales de pintura sobre una mesa de trabajo',
+		kind: 'feature',
+		alt: 'Pintura PVA Pinterex para artesanía: ideal para cerámica, goma eva, madera, cuero, MDF y yeso',
+		content: {
+			bottleSide: 'right',
+			background: {
+				src: 'hero/slider3/fondo.png',
+				alt: 'Fondo con manchas de pintura',
+			},
+			bottle: {
+				src: 'hero/slider3/pintura.png',
+				alt: 'Frasco de pintura PVA Pinterex amarillo',
+			},
+			arrow: {
+				src: 'hero/slider3/flecha.png',
+				alt: '',
+			},
+			title: 'PINTURA PVA',
+			subtitle: 'para artesanía',
+			bulletsLeft: [
+				'LISTO PARA USAR',
+				'ACABADO MATE RESISTENTE',
+			],
+			bulletsRight: [
+				'PUEDES MEZCLAR LOS COLORES ENTRE SÍ',
+				'SOLUBLE EN AGUA',
+			],
+			highlightTop: 'IDEAL PARA',
+			highlightLines: [
+				'CERÁMICA - GOMA EVA',
+				'MADERA - CUERO',
+				'MDF - YESO',
+			],
+		},
 	},
 ];

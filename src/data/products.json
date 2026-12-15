@@ -2,8 +2,8 @@
 	"hero": {
 		"title": "Nuestros Productos",
 		"banner": {
-			"src": null,
-			"alt": "Termolina Lechosa y Pintura Textil Pinterex",
+			"src": "productos/mano-con-productos.png",
+			"alt": "Mano sosteniendo Termolina Lechosa y Pintura Textil Pinterex",
 			"placeholders": [
 				{
 					"labelTitle": "TERMOLINA",
@@ -68,7 +68,7 @@
 				"description": "La pintura textil Pinterex de Milcar se aplica directamente sobre la tela y es ideal para personalizar prendas, bolsos y otros accesorios de fibras naturales. Ofrece colores vivos e intensos, tiene buen rendimiento y es soluble en agua. Puedes mezclar sus colores entre sí para crear tus propios tonos.",
 				"mediaSide": "left",
 				"media": {
-					"src": null,
+					"src": "hero/bote-derecho.png",
 					"alt": "Frascos de pintura textil Pinterex en verde, amarillo y rojo",
 					"placeholders": [
 						{
@@ -108,7 +108,7 @@
 				"description": "La pintura PVA Pinterex de Milcar está lista para usar y deja un acabado mate resistente. Es ideal para decorar artesanías de madera, MDF, cerámica, yeso, cuero y goma eva. Es soluble en agua y puedes mezclar sus colores entre sí para crear tus propios tonos.",
 				"mediaSide": "right",
 				"media": {
-					"src": null,
+					"src": "hero/bote-izquierdo.png",
 					"alt": "Frascos de pintura PVA Pinterex en celeste, amarillo y fucsia",
 					"placeholders": [
 						{

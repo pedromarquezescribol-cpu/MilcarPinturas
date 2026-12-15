@@ -1,7 +1,7 @@
 ---
 import type { MilcarSectionContent, NavLink, SocialLink } from '../../types/content';
 import MilcarLogo from '../ui/MilcarLogo.astro';
-import PaintSplashes from '../ui/PaintSplashes.astro';
+import OptimizedImage from '../ui/OptimizedImage.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
 
 interface Props {
@@ -47,11 +47,17 @@ const { content, navLinks, socialLinks } = Astro.props;
 			</div>
 		</div>
 
-		<!-- Panel blanco de menú y redes sociales (manchas SVG provisionales hasta recibir arte final) -->
+		<!-- Panel blanco de menú y redes sociales -->
 		<div
 			class="relative mx-auto mt-8 max-w-4xl overflow-hidden rounded-[28px] bg-white px-6 py-7 shadow-[0_10px_28px_rgba(0,0,0,0.16)] sm:mt-10 sm:px-10 sm:py-8"
 		>
-			<PaintSplashes variant="milcar-card" />
+			<OptimizedImage
+				src="milcar/fondo-redes.png"
+				alt=""
+				decorative
+				loading="lazy"
+				class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+			/>
 
 			<div class="relative z-10 grid grid-cols-1 gap-8 md:grid-cols-2 md:items-center md:gap-10">
 				<div class="text-center">

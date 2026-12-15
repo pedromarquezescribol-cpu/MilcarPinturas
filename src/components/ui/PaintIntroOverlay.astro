@@ -1,6 +1,6 @@
 ---
-import pinterexLogo from '../../assets/logos/logo-pinterex.webp';
 import { SITE } from '../../config/site';
+import OptimizedImage from './OptimizedImage.astro';
 
 /**
  * Telón inicial de pintura líquida viscosa:
@@ -20,12 +20,12 @@ import { SITE } from '../../config/site';
 		class="relative flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_50%_42%,#FF9B26_0%,#FE8300_48%,#FE6B00_100%)]"
 	>
 		<div class="paint-intro-logo flex flex-col items-center gap-3 px-6">
-			<img
-				src={pinterexLogo.src}
-				width={pinterexLogo.width}
-				height={pinterexLogo.height}
+			<OptimizedImage
+				src="logos/logo-pinterex.png"
 				alt=""
-				class="h-16 w-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.25)] sm:h-24"
+				decorative
+				loading="eager"
+				class="h-24 w-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.25)] sm:h-36"
 			/>
 			<span class="font-hand text-xl font-bold tracking-wide text-white/95 drop-shadow-sm sm:text-2xl">
 				{SITE.name}

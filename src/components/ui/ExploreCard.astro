@@ -11,14 +11,14 @@ interface Props {
 const { product, href, ctaLabel = 'Ver más' } = Astro.props;
 ---
 
-<article class="group relative flex flex-col items-center p-2">
-	<div class="relative flex w-full max-w-[230px] items-center justify-center">
-		<!-- Contenedor de la botella: silueta blanca con contorno naranja + botella real encima -->
+<article class="relative flex flex-col items-center p-0">
+	<div class="group pointer-events-none relative flex w-full max-w-[300px] items-center justify-center">
+		<!-- Contenedor de la botella: silueta con contorno naranja + botella real que crece suave al hover -->
 		<div
-			class="relative w-36 transition duration-300 sm:w-44 sm:group-hover:scale-105 sm:group-focus-within:scale-105"
+			class="relative w-60 transition-transform duration-500 ease-out sm:w-64 lg:w-72 sm:group-hover:scale-[1.18] sm:group-focus-within:scale-[1.18]"
 		>
 			<div
-				class="bottle-outline pointer-events-none select-none"
+				class="bottle-outline select-none"
 				aria-hidden="true"
 			>
 				<div class="brightness-0 invert">
@@ -26,27 +26,28 @@ const { product, href, ctaLabel = 'Ver más' } = Astro.props;
 				</div>
 			</div>
 
-			<div
-				class="absolute inset-0 transition duration-300 sm:group-hover:opacity-35 sm:group-focus-within:opacity-35"
-			>
+			<div class="absolute inset-0">
 				<BottleVisual product={product} />
 			</div>
+
+			<!-- Área interactiva ajustada al contorno visible de la botella (ignora márgenes transparentes) -->
+			<div class="pointer-events-auto absolute inset-x-[17%] inset-y-[4%] rounded-[24px]" aria-hidden="true"></div>
 		</div>
 
-		<!-- Hover desktop: recuadro blanco con nombre en mayúsculas y botón solapado -->
+		<!-- Hover desktop: recuadro blanco contenido dentro del ancho de la etiqueta -->
 		<div
-			class="pointer-events-none absolute inset-x-1 top-1/2 hidden -translate-y-1/2 flex-col items-center opacity-0 transition duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:flex"
+			class="pointer-events-none absolute inset-x-1 top-[56%] hidden -translate-y-1/2 flex-col items-center opacity-0 transition duration-300 ease-out group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:flex"
 		>
 			<div
-				class="w-full max-w-[185px] rounded-xl bg-white px-3 pt-2.5 pb-4 text-center shadow-[0_6px_16px_rgba(0,0,0,0.18)] ring-1 ring-black/5"
+				class="w-full max-w-[136px] rounded-xl bg-white px-2 pt-2 pb-3.5 text-center shadow-[0_6px_16px_rgba(0,0,0,0.18)] ring-1 ring-black/5 lg:max-w-[150px] lg:px-2.5"
 			>
-				<h3 class="text-xs font-black uppercase leading-tight text-ink sm:text-[13px]">
+				<h3 class="text-[11px] font-black uppercase leading-tight text-ink lg:text-xs">
 					{product.name}
 				</h3>
 			</div>
 			<a
 				href={href}
-				class="-mt-3 rounded-full bg-brand px-4 py-1 text-xs font-extrabold text-white shadow-md transition hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-green"
+				class="-mt-2.5 rounded-full bg-brand px-4 py-0.5 text-[11px] font-extrabold text-white shadow-md transition hover:bg-brand-deep focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-green lg:text-xs"
 			>
 				{ctaLabel}
 			</a>
@@ -74,10 +75,10 @@ const { product, href, ctaLabel = 'Ver más' } = Astro.props;
 	/* Contorno sólido color de marca alrededor de la silueta (funciona con SVG y PNG transparente) */
 	.bottle-outline {
 		filter:
-			drop-shadow(1.5px 0 0 var(--color-brand))
-			drop-shadow(-1.5px 0 0 var(--color-brand))
-			drop-shadow(0 1.5px 0 var(--color-brand))
-			drop-shadow(0 -1.5px 0 var(--color-brand))
+			drop-shadow(2px 0 0 var(--color-brand))
+			drop-shadow(-2px 0 0 var(--color-brand))
+			drop-shadow(0 2px 0 var(--color-brand))
+			drop-shadow(0 -2px 0 var(--color-brand))
 			drop-shadow(1.25px 1.25px 0 var(--color-brand))
 			drop-shadow(-1.25px 1.25px 0 var(--color-brand))
 			drop-shadow(1.25px -1.25px 0 var(--color-brand))
