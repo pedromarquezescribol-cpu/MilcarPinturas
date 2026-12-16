@@ -1,6 +1,7 @@
 ---
 import type { ExploreProduct, ProductColorsContent } from '../../types/content';
 import ExploreCard from '../ui/ExploreCard.astro';
+import OptimizedImage from '../ui/OptimizedImage.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 
 interface Props {
@@ -12,11 +13,19 @@ const { content, products } = Astro.props;
 ---
 
 <section
-	class="-mt-px bg-brand-deep px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-12 lg:px-8"
+	class="relative -mt-20 overflow-hidden bg-transparent px-4 pb-16 pt-28 sm:-mt-24 sm:px-6 sm:pb-20 sm:pt-32 lg:-mt-28 lg:px-8 lg:pt-36"
 	aria-labelledby="colores-pinterex-title"
 >
+	<OptimizedImage
+		src="productos/fondo-naranja.png"
+		alt=""
+		decorative
+		loading="lazy"
+		class="pointer-events-none absolute inset-0 z-0 h-full w-full scale-x-[1.03] object-cover object-top sm:object-fill"
+	/>
+
 	<div
-		class="relative mx-auto max-w-5xl rounded-[36px] border-4 border-brand bg-white px-5 pb-10 pt-12 shadow-[0_20px_45px_rgba(0,0,0,0.18)] sm:rounded-[44px] sm:px-10 sm:pb-12 sm:pt-14"
+		class="relative z-20 mx-auto max-w-5xl rounded-[36px] border-4 border-brand bg-white px-5 pb-10 pt-12 shadow-[0_20px_45px_rgba(0,0,0,0.18)] sm:rounded-[44px] sm:px-10 sm:pb-12 sm:pt-14"
 	>
 		<div class="absolute inset-x-0 -top-4 flex justify-center px-4 sm:-top-6">
 			<SectionTitle id="colores-pinterex-title" class="px-3">

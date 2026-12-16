@@ -3,7 +3,6 @@ import type { ProductsHeroContent } from '../../types/content';
 import BottlePlaceholder from '../ui/BottlePlaceholder.astro';
 import NationalIndustryBadge from '../ui/NationalIndustryBadge.astro';
 import OptimizedImage from '../ui/OptimizedImage.astro';
-import PaintSplashes from '../ui/PaintSplashes.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 
 interface Props {
@@ -30,11 +29,16 @@ function getDropDelayMs(index: number): number {
 	class="relative overflow-x-clip bg-neutral-50"
 	aria-labelledby="productos-hero-title"
 >
-	<!-- Fondo fijo con manchas decorativas -->
+	<!-- Fondo fijo del banner de productos (`sm:object-fill` evita recortar las manchas de los bordes) -->
 	<div class="pointer-events-none absolute inset-0 overflow-hidden">
-		<div class="relative h-full w-full bg-neutral-50">
-			<PaintSplashes variant="products-hero" />
-		</div>
+		<OptimizedImage
+			src="productos/fondo-banner-productos.png"
+			alt=""
+			decorative
+			loading="eager"
+			fetchpriority="high"
+			class="h-full w-full object-cover sm:object-fill"
+		/>
 	</div>
 
 	<!-- Sello Industria Nacional arriba a la izquierda en móvil y web -->

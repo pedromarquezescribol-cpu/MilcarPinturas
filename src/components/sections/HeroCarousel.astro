@@ -43,7 +43,7 @@ const { slides, ctaHref, ctaLabel = 'Ver más', intervalMs = 5000 } = Astro.prop
 							decorative
 							loading={index === 0 ? 'eager' : 'lazy'}
 							fetchpriority={index === 0 ? 'high' : undefined}
-							class="absolute inset-0 h-full w-full object-cover"
+							class="absolute inset-0 h-full w-full object-cover sm:object-fill"
 						/>
 
 						<!-- 2. Imagen central sin fondo (Fase 2: aparece suave después de los botes) -->
@@ -117,7 +117,7 @@ const { slides, ctaHref, ctaLabel = 'Ver más', intervalMs = 5000 } = Astro.prop
 							alt=""
 							decorative
 							loading="lazy"
-							class="absolute inset-0 h-full w-full object-cover"
+							class="absolute inset-0 h-full w-full object-cover sm:object-fill"
 						/>
 
 						<div class="relative z-10 mx-auto flex h-full max-w-7xl items-center px-3 pb-12 pt-3 sm:px-8 sm:pb-14 sm:pt-4 lg:px-14">

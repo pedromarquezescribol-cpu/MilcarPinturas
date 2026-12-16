@@ -2,9 +2,7 @@
 import type { PaintTypesContent } from '../../types/content';
 import BottlePlaceholder from '../ui/BottlePlaceholder.astro';
 import OptimizedImage from '../ui/OptimizedImage.astro';
-import PaintSplashes from '../ui/PaintSplashes.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
-import TwoToneWave from '../ui/TwoToneWave.astro';
 
 interface Props {
 	content: PaintTypesContent;
@@ -19,10 +17,16 @@ const fanOffsets = [
 ] as const;
 ---
 
-<section class="relative overflow-hidden bg-white pt-10 sm:pt-14" aria-labelledby="tipos-pintura-title">
-	<PaintSplashes variant="paint-types" />
+<section class="relative bg-white pb-20 pt-10 sm:pb-24 sm:pt-14 lg:pb-28" aria-labelledby="tipos-pintura-title">
+	<OptimizedImage
+		src="productos/seccion-tipos-de-pintura.png"
+		alt=""
+		decorative
+		loading="lazy"
+		class="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover sm:object-fill"
+	/>
 
-	<div class="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+	<div class="relative z-20 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
 		<SectionTitle id="tipos-pintura-title" class="sm:text-left">
 			{content.title}
 		</SectionTitle>
@@ -96,10 +100,5 @@ const fanOffsets = [
 				})
 			}
 		</div>
-	</div>
-
-	<!-- Onda bicolor que enlaza con la sección naranja "Colores Pinterex" -->
-	<div class="relative mt-8 sm:mt-12">
-		<TwoToneWave variant="paint-types" />
 	</div>
 </section>

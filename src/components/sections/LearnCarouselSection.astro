@@ -1,7 +1,7 @@
 ---
 import type { LearnVideo } from '../../types/content';
 import ArrowIcon from '../ui/ArrowIcon.astro';
-import PaintSplashes from '../ui/PaintSplashes.astro';
+import OptimizedImage from '../ui/OptimizedImage.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 import VideoThumbnail from '../ui/VideoThumbnail.astro';
 
@@ -24,7 +24,13 @@ const {
 	class="relative overflow-hidden bg-white pb-16 pt-12 sm:pb-20 sm:pt-16"
 	aria-labelledby="productos-aprende-title"
 >
-	<PaintSplashes variant="learn-carousel" />
+	<OptimizedImage
+		src="productos/fondo-aprende-con-pinterex-videos.png"
+		alt=""
+		decorative
+		loading="lazy"
+		class="pointer-events-none absolute inset-0 h-full w-full object-cover sm:object-fill"
+	/>
 
 	<div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 		<header class="text-center">

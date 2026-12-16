@@ -4,7 +4,6 @@ import ArrowIcon from '../ui/ArrowIcon.astro';
 import Mascot from '../ui/Mascot.astro';
 import OptimizedImage from '../ui/OptimizedImage.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
-import TwoToneWave from '../ui/TwoToneWave.astro';
 import VideoThumbnail from '../ui/VideoThumbnail.astro';
 
 interface Props {
@@ -16,10 +15,20 @@ const { videos, story } = Astro.props;
 ---
 
 <section
-	class="relative overflow-hidden bg-white pt-12 sm:pt-16"
+	class="relative overflow-hidden bg-white"
 	aria-labelledby="aprende-title"
 >
-	<div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+	<!-- Parte superior con fondo de manchas de "Aprende con Pinterex" -->
+	<div class="relative pb-16 pt-12 sm:pb-20 sm:pt-16 lg:pb-24">
+		<OptimizedImage
+			src="inicioFondos/fondo-aprende-con-pinterex (inicio).png"
+			alt=""
+			decorative
+			loading="lazy"
+			class="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover sm:object-fill"
+		/>
+
+		<div class="relative z-20 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 		<header class="text-center">
 			<SectionTitle id="aprende-title">Aprende con Pinterex</SectionTitle>
 			<p class="mt-2 font-hand text-2xl font-bold tracking-wide text-ink sm:text-3xl">
@@ -87,7 +96,7 @@ const { videos, story } = Astro.props;
 			</article>
 
 			<!-- Mascota: en móvil baja debajo de la tarjeta; en desktop su mano sostiene la esquina -->
-			<div class="relative z-10 -mb-16 flex justify-center sm:-mb-24 lg:-mb-36 lg:-ml-[88px] lg:justify-end">
+			<div class="relative z-10 -mb-24 flex justify-center sm:-mb-32 lg:-mb-48 lg:-ml-[88px] lg:justify-end">
 				<OptimizedImage
 					src="milcar/flechaVerde.png"
 					alt=""
@@ -101,36 +110,41 @@ const { videos, story } = Astro.props;
 				/>
 			</div>
 		</div>
+		</div>
 	</div>
 
-	<!-- Bloque naranja: onda superior bicolor, cierre y panel de historia -->
-	<div class="relative mt-4">
-		<TwoToneWave variant="learn" />
+	<!-- Bloque naranja con curva superior usando fondo-naranja.png -->
+	<div class="relative -mt-16 overflow-hidden bg-transparent px-4 pb-12 pt-24 sm:-mt-20 sm:px-6 sm:pb-16 sm:pt-32 lg:-mt-24 lg:px-8 lg:pt-36">
+		<OptimizedImage
+			src="productos/fondo-naranja.png"
+			alt=""
+			decorative
+			loading="lazy"
+			class="pointer-events-none absolute inset-0 z-0 h-full w-full scale-x-[1.03] object-cover object-top sm:object-fill"
+		/>
 
-		<div class="-mt-px bg-brand-deep px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-8 lg:px-8">
-			<div class="mx-auto max-w-4xl">
-				<div
-					class="relative flex flex-col-reverse items-center gap-6 rounded-[34px] border-4 border-brand bg-white px-6 pb-7 pt-7 shadow-[0_20px_45px_rgba(0,0,0,0.18)] sm:flex-row sm:gap-8 sm:rounded-[40px] sm:px-8 sm:pb-8 sm:pt-8 lg:px-10 lg:pb-10 lg:pt-9"
-				>
-					<Mascot variant="story" class="w-44 shrink-0 sm:w-56 lg:w-64" />
+		<div class="relative z-20 mx-auto max-w-4xl">
+			<div
+				class="relative flex flex-col-reverse items-center gap-6 rounded-[34px] border-4 border-brand bg-white px-6 pb-7 pt-7 shadow-[0_20px_45px_rgba(0,0,0,0.18)] sm:flex-row sm:gap-8 sm:rounded-[40px] sm:px-8 sm:pb-8 sm:pt-8 lg:px-10 lg:pb-10 lg:pt-9"
+			>
+				<Mascot variant="story" class="w-44 shrink-0 sm:w-56 lg:w-64" />
 
-					<div class="flex-1 text-center">
-						<SectionTitle
-							as="p"
-							size="xl"
-							class="-mt-12 sm:-mt-14 lg:-mt-[4.2rem]"
-						>
-							Desde 2019
-						</SectionTitle>
-						<h3 class="mt-1 font-hand text-3xl font-bold tracking-wide text-ink sm:text-4xl">
-							{story.title}
-						</h3>
-						{
-							story.paragraphs.map((paragraph) => (
-								<p class="mt-3 text-sm font-bold leading-6 text-ink/90">{paragraph}</p>
-							))
-						}
-					</div>
+				<div class="flex-1 text-center">
+					<SectionTitle
+						as="p"
+						size="xl"
+						class="-mt-12 sm:-mt-14 lg:-mt-[4.2rem]"
+					>
+						Desde 2019
+					</SectionTitle>
+					<h3 class="mt-1 font-hand text-3xl font-bold tracking-wide text-ink sm:text-4xl">
+						{story.title}
+					</h3>
+					{
+						story.paragraphs.map((paragraph) => (
+							<p class="mt-3 text-sm font-bold leading-6 text-ink/90">{paragraph}</p>
+						))
+					}
 				</div>
 			</div>
 		</div>
