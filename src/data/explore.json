@@ -28,7 +28,7 @@
 			"name": "Pintura textil metálico",
 			"description": "Terminación con brillo metálico para prendas y telas.",
 			"icon": {
-				"src": "productos/pintura-textil-metálico.png",
+				"src": "productos/pintura-textil-metalico.png",
 				"alt": "Bote de Pintura textil metálico Pinterex"
 			},
 			"placeholder": {
@@ -82,7 +82,7 @@
 			"name": "Pintura para artesanía PVA metálico",
 			"description": "Acabado PVA metálico para dar brillo a tus artesanías.",
 			"icon": {
-				"src": "productos/pva-metálico.png",
+				"src": "productos/pva-metalico.png",
 				"alt": "Bote de Pintura para artesanía PVA metálico Pinterex"
 			},
 			"placeholder": {
