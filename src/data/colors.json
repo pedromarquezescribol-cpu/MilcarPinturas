@@ -4,8 +4,9 @@
 			"id": "textil",
 			"titlePrefix": "Pintura",
 			"subtitle": "textil",
+			"backgroundSrc": "colores/textil/fondo-pintura-textil.png",
 			"media": {
-				"src": null,
+				"src": "colores/textil/pinturas-.png",
 				"alt": "Frascos de pintura textil Pinterex",
 				"placeholders": [
 					{
@@ -30,65 +31,107 @@
 			},
 			"colors": [
 				{ "code": "5000", "name": "BLANCO", "hex": "#FFFFFF", "outline": true },
-				{ "code": "5050", "name": "GRIS", "hex": "#C2C4C6", "textTone": "light" },
-				{ "code": "5001", "name": "NEGRO", "hex": "#2B2B2B" },
-				{ "code": "5002", "name": "AMARILLO LUZ", "hex": "#FFF078" },
-				{ "code": "5003", "name": "AMARILLO ORO", "hex": "#FFDC51" },
-				{ "code": "5004", "name": "AMARILLO CADMIO", "hex": "#FFCC4D" },
-				{ "code": "5016", "name": "NARANJA", "hex": "#FAA755", "textTone": "light" },
+				{ "code": "5050", "name": "GRIS", "hex": "#C4C4C3", "textTone": "light" },
+				{ "code": "5001", "name": "NEGRO", "hex": "#393938" },
+				{ "code": "5002", "name": "AMARILLO LUZ", "hex": "#FFED66" },
+				{ "code": "5003", "name": "AMARILLO ORO", "hex": "#FFDC49" },
+				{ "code": "5004", "name": "AMARILLO CADMIO", "hex": "#FFBA45" },
+				{ "code": "5016", "name": "NARANJA", "hex": "#FDA94F", "textTone": "light" },
 
-				{ "code": "5076", "name": "LADRILLO", "hex": "#F59342", "textTone": "light" },
-				{ "code": "5048", "name": "CERÁMICA", "hex": "#F16044", "textTone": "light" },
-				{ "code": "5045", "name": "CASTOR", "hex": "#BD784A" },
-				{ "code": "5010", "name": "CAFÉ", "hex": "#B06332" },
+				{ "code": "5076", "name": "LADRILLO", "hex": "#F99336", "textTone": "light" },
+				{ "code": "5048", "name": "CERÁMICA", "hex": "#F05A3D", "textTone": "light" },
+				{ "code": "5045", "name": "CASTOR", "hex": "#BD6A42" },
+				{ "code": "5010", "name": "CAFÉ", "hex": "#BB602B" },
 				{ "code": "5009", "name": "AZUL CRISTAL", "hex": "#75C8EF", "textTone": "light" },
 				{ "code": "5014", "name": "AZUL TURQUESA", "hex": "#52BCE8", "textTone": "light" },
 				{ "code": "5006", "name": "AZUL ROYAL", "hex": "#0084C9" },
 
-				{ "code": "5021", "name": "AZUL MARINO", "hex": "#0067B2" },
-				{ "code": "5067", "name": "AZUL PETRÓLEO", "hex": "#0F6C7A" },
-				{ "code": "5042", "name": "VERDE CÍTRICO", "hex": "#CBD945" },
-				{ "code": "5004", "name": "VERDE HOJA", "hex": "#129948" },
-				{ "code": "5020", "name": "VERDE MUSGO", "hex": "#34754B" },
-				{ "code": "5049", "name": "VERDE PANTANO", "hex": "#1D6A46" },
-				{ "code": "5074", "name": "VERDE OSCURO", "hex": "#076C42" },
+				{ "code": "5021", "name": "AZUL MARINO", "hex": "#006DB1" },
+				{ "code": "5067", "name": "AZUL PETRÓLEO", "hex": "#2A7081" },
+				{ "code": "5042", "name": "VERDE CÍTRICO", "hex": "#E7DF5B" },
+				{ "code": "5004", "name": "VERDE HOJA", "hex": "#04A446" },
+				{ "code": "5020", "name": "VERDE MUSGO", "hex": "#347F51" },
+				{ "code": "5049", "name": "VERDE PANTANO", "hex": "#347F51" },
+				{ "code": "5074", "name": "VERDE OSCURO", "hex": "#00724B" },
 
-				{ "code": "5056", "name": "VERDE OCRE", "hex": "#8EAA4E", "textTone": "light" },
-				{ "code": "5017", "name": "VERDE OLIVA", "hex": "#9BB24F", "textTone": "light" },
-				{ "code": "5060", "name": "CORAL", "hex": "#FDE6DE" },
-				{ "code": "5011", "name": "ROSA ANTIGUA", "hex": "#F188AA" },
-				{ "code": "5005", "name": "ROSADO", "hex": "#F05A8E", "textTone": "light" },
-				{ "code": "5251", "name": "ROJO BANDERA", "hex": "#E4251B" },
-				{ "code": "5284", "name": "ROJO VIVO", "hex": "#EB4927" },
+				{ "code": "5056", "name": "VERDE OCRE", "hex": "#9CAF50", "textTone": "light" },
+				{ "code": "5017", "name": "VERDE OLIVA", "hex": "#AEBA52", "textTone": "light" },
+				{ "code": "5060", "name": "CORAL", "hex": "#FCE1D6" },
+				{ "code": "5011", "name": "ROSA ANTIGUA", "hex": "#F58CA6" },
+				{ "code": "5005", "name": "ROSADO", "hex": "#F2648B", "textTone": "light" },
+				{ "code": "5251", "name": "ROJO BANDERA", "hex": "#EB2A21" },
+				{ "code": "5284", "name": "ROJO VIVO", "hex": "#EE4922" },
 
-				{ "code": "5008", "name": "ROJO ESCARLATA", "hex": "#B92318" },
-				{ "code": "5007", "name": "ROJO INTENSO", "hex": "#DC2924" },
-				{ "code": "5026", "name": "ROJO QUEMADO", "hex": "#C14C20" },
-				{ "code": "5034", "name": "ROJO MALBEC", "hex": "#CB2B35" },
-				{ "code": "5012", "name": "VINO", "hex": "#DA2465" },
-				{ "code": "5027", "name": "ORQUÍDEA", "hex": "#F9BA38", "textTone": "light" },
-				{ "code": "5033", "name": "UVA", "hex": "#8E478C" },
+				{ "code": "5008", "name": "ROJO ESCARLATA", "hex": "#B32012" },
+				{ "code": "5007", "name": "ROJO INTENSO", "hex": "#DC2725" },
+				{ "code": "5026", "name": "ROJO QUEMADO", "hex": "#C2441B" },
+				{ "code": "5034", "name": "ROJO MALBEC", "hex": "#C92D31" },
+				{ "code": "5012", "name": "VINO", "hex": "#E03474" },
+				{ "code": "5027", "name": "ORQUÍDEA", "hex": "#FCAB25", "textTone": "light" },
+				{ "code": "5033", "name": "UVA", "hex": "#9D458C" },
 
-				{ "code": "5022", "name": "PÚRPURA", "hex": "#4C317F" },
-				{ "code": "5037", "name": "CHAMPAGNE", "hex": "#F9E8D2" },
-				{ "code": "5055", "name": "BEIGE PAJA", "hex": "#F8DB9B" },
-				{ "code": "5038", "name": "GUAYABA", "hex": "#F6C1BC" },
-				{ "code": "5078", "name": "PAPAYA", "hex": "#F5AA79" },
-				{ "code": "5072", "name": "MELOCOTON", "hex": "#F6B993" },
-				{ "code": "5058", "name": "MOSTAZA", "hex": "#E39B3C", "textTone": "light" },
+				{ "code": "5022", "name": "PÚRPURA", "hex": "#4D3585" },
+				{ "code": "5037", "name": "CHAMPAGNE", "hex": "#FDE9D2" },
+				{ "code": "5055", "name": "BEIGE PAJA", "hex": "#FFDA97" },
+				{ "code": "5038", "name": "GUAYABA", "hex": "#FAC5BF" },
+				{ "code": "5078", "name": "PAPAYA", "hex": "#FAAE84" },
+				{ "code": "5072", "name": "MELOCOTON", "hex": "#FAB99A" },
+				{ "code": "5058", "name": "MOSTAZA", "hex": "#EC9D44", "textTone": "light" },
 
-				{ "code": "5024", "name": "MARRÓN RÚSTICO", "hex": "#B86F2D" },
-				{ "code": "5083", "name": "LILÁ BABY", "hex": "#F6EFF6" },
-				{ "code": "5070", "name": "CARMIN BABY", "hex": "#F9DFEA" },
-				{ "code": "5082", "name": "SALMON BABY", "hex": "#F9E4CD" }
+				{ "code": "5024", "name": "MARRÓN RÚSTICO", "hex": "#C67628" },
+				{ "code": "5083", "name": "LILA BABY", "hex": "#FBF3F7" },
+				{ "code": "5070", "name": "CARMIN BABY", "hex": "#FBE2E6" },
+				{ "code": "5082", "name": "SALMÓN BABY", "hex": "#FDE9D2" }
+			]
+		},
+		{
+			"id": "textil-metalico",
+			"titlePrefix": "Pintura",
+			"subtitle": "textil metálico",
+			"backgroundSrc": "colores/textilMetalico/fondo-textil-metalico.png",
+			"media": {
+				"src": "colores/textilMetalico/pinturas.png",
+				"alt": "Frascos de pintura textil metálico Pinterex",
+				"placeholders": []
+			},
+			"colors": [
+				{
+					"code": "5085",
+					"name": "PLATA",
+					"hex": "#B8BDC2",
+					"swatchImage": "colores/textilMetalico/plata-mancha.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5084",
+					"name": "ORO",
+					"hex": "#D89A4E",
+					"swatchImage": "colores/textilMetalico/oro-mancha.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5086",
+					"name": "BRONCE",
+					"hex": "#B55237",
+					"swatchImage": "colores/textilMetalico/bronce-mancha.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5087",
+					"name": "COBRE",
+					"hex": "#856736",
+					"swatchImage": "colores/textilMetalico/cobre-mancha.png",
+					"textTone": "light"
+				}
 			]
 		},
 		{
 			"id": "pva",
 			"titlePrefix": "Pintura",
 			"subtitle": "PVA",
+			"backgroundSrc": "colores/pinturaPVA/FONDO.png",
 			"media": {
-				"src": null,
+				"src": "colores/pinturaPVA/PINTURAS-PVA.png",
 				"alt": "Frascos de pintura PVA Pinterex",
 				"placeholders": [
 					{
@@ -112,29 +155,208 @@
 				]
 			},
 			"colors": [
-				{ "code": "6000", "name": "BLANCO", "hex": "#FFFFFF", "outline": true },
-				{ "code": "6001", "name": "NEGRO", "hex": "#2B2B2B" },
-				{ "code": "6002", "name": "AMARILLO LUZ", "hex": "#FFF078" },
-				{ "code": "6003", "name": "AMARILLO ORO", "hex": "#FFDC51" },
-				{ "code": "6016", "name": "NARANJA", "hex": "#FAA755", "textTone": "light" },
-				{ "code": "6048", "name": "CERÁMICA", "hex": "#F16044", "textTone": "light" },
-				{ "code": "6010", "name": "CAFÉ", "hex": "#B06332" },
+				{ "code": "5093", "name": "NEGRO", "hex": "#161514" },
+				{ "code": "5092", "name": "BLANCO", "hex": "#FFFFFF", "outline": true },
+				{ "code": "5094", "name": "BLANCO NIEVE", "hex": "#F2F2F2", "outline": true },
+				{ "code": "5109", "name": "GRIS LUNAR", "hex": "#E1E1E0" },
+				{ "code": "5121", "name": "GRAFITO", "hex": "#B0B0B0" },
+				{ "code": "5095", "name": "AMARILLO LUZ", "hex": "#F8E660" },
+				{ "code": "5101", "name": "AMARILLO GEMA", "hex": "#F6C560" },
 
-				{ "code": "6009", "name": "AZUL CRISTAL", "hex": "#75C8EF", "textTone": "light" },
-				{ "code": "6014", "name": "AZUL TURQUESA", "hex": "#52BCE8", "textTone": "light" },
-				{ "code": "6006", "name": "AZUL ROYAL", "hex": "#0084C9" },
-				{ "code": "6021", "name": "AZUL MARINO", "hex": "#0067B2" },
-				{ "code": "6042", "name": "VERDE CÍTRICO", "hex": "#CBD945" },
-				{ "code": "6004", "name": "VERDE HOJA", "hex": "#129948" },
-				{ "code": "6074", "name": "VERDE OSCURO", "hex": "#076C42" },
+				{ "code": "5115", "name": "CAFÉ", "hex": "#9E5B49" },
+				{ "code": "5100", "name": "MINERAL", "hex": "#EAEFDA" },
+				{ "code": "5111", "name": "ROJO NATAL", "hex": "#DE665E" },
+				{ "code": "5098", "name": "TOMATE", "hex": "#DD6559" },
+				{ "code": "5110", "name": "ROJO LACA", "hex": "#DD5A55" },
+				{ "code": "5128", "name": "CARMIN REAL", "hex": "#C16857" },
+				{ "code": "5129", "name": "ROSADO CLARO VIEJO", "hex": "#F0BFC2" },
 
-				{ "code": "6005", "name": "ROSADO", "hex": "#F05A8E", "textTone": "light" },
-				{ "code": "6251", "name": "ROJO BANDERA", "hex": "#E4251B" },
-				{ "code": "6007", "name": "ROJO INTENSO", "hex": "#DC2924" },
-				{ "code": "6012", "name": "VINO", "hex": "#DA2465" },
-				{ "code": "6033", "name": "UVA", "hex": "#8E478C" },
-				{ "code": "6022", "name": "PÚRPURA", "hex": "#4C317F" },
-				{ "code": "6058", "name": "MOSTAZA", "hex": "#E39B3C", "textTone": "light" }
+				{ "code": "5113", "name": "ROSA VIEJO", "hex": "#EEB5B6" },
+				{ "code": "5099", "name": "ROSADO PEQUEÑO", "hex": "#E690A3" },
+				{ "code": "5096", "name": "ROSADO", "hex": "#DE5C7B" },
+				{ "code": "5116", "name": "ARENA", "hex": "#F4CFB8" },
+				{ "code": "5104", "name": "ROSA CHAMPAGNE", "hex": "#F7E3E6" },
+				{ "code": "5131", "name": "ROSADO BABY", "hex": "#EFB3A1" },
+				{ "code": "5105", "name": "BEIGE VIEJO", "hex": "#F8E0C8" },
+
+				{ "code": "5127", "name": "VERDE HOJA", "hex": "#009563" },
+				{ "code": "5123", "name": "VERDE NATAL", "hex": "#00815E" },
+				{ "code": "5120", "name": "VERDE ATLANTICO", "hex": "#72BABA" },
+				{ "code": "5106", "name": "AZUL TURQUESA", "hex": "#8AC8DD" },
+				{ "code": "5118", "name": "AZUL CIELO", "hex": "#6ABEE0" },
+				{ "code": "5130", "name": "AZUL OPALA", "hex": "#A3CEEB" },
+				{ "code": "5103", "name": "AZUL ROYAL", "hex": "#0081C0" },
+
+				{ "code": "5102", "name": "AZUL MARINO", "hex": "#00669E" },
+				{ "code": "5108", "name": "AZUL OSCURO", "hex": "#00607E" },
+				{ "code": "5124", "name": "LILA", "hex": "#B89AC1" }
+			]
+		},
+		{
+			"id": "pva-metalico",
+			"titlePrefix": "Pintura",
+			"subtitle": "PVA metálico",
+			"backgroundSrc": "colores/pinturaPVA-metalico/FONDO.png",
+			"media": {
+				"src": "colores/pinturaPVA-metalico/pinturas.png",
+				"alt": "Frascos de pintura PVA metálico Pinterex",
+				"placeholders": []
+			},
+			"colors": [
+				{
+					"code": "5214",
+					"name": "BLANCO",
+					"hex": "#EAE4E3",
+					"swatchImage": "colores/pinturaPVA-metalico/MANCHA-BLANCO.png",
+					"textTone": "dark"
+				},
+				{
+					"code": "5216",
+					"name": "PLATA",
+					"hex": "#B4B6B9",
+					"swatchImage": "colores/pinturaPVA-metalico/MANCHA-PLATA.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5222",
+					"name": "ONIX",
+					"hex": "#454648",
+					"swatchImage": "colores/pinturaPVA-metalico/MANCHA-ONIX.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5232",
+					"name": "ORO RICO",
+					"hex": "#C98C52",
+					"swatchImage": "colores/pinturaPVA-metalico/MANCHA-ORO-RICO.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5233",
+					"name": "ORO VIEJO",
+					"hex": "#B08955",
+					"swatchImage": "colores/pinturaPVA-metalico/MANCHA-ORO-VIEJO.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5211",
+					"name": "BRONCE",
+					"hex": "#924933",
+					"swatchImage": "colores/pinturaPVA-metalico/MANCHA-BRONCE-.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5213",
+					"name": "ROSA",
+					"hex": "#EEDAE3",
+					"swatchImage": "colores/pinturaPVA-metalico/MANCHA-ROSA.png",
+					"textTone": "dark"
+				},
+				{
+					"code": "5212",
+					"name": "CHAMPAGNE",
+					"hex": "#EFE0BA",
+					"swatchImage": "colores/pinturaPVA-metalico/MANCHA-CHAMPAGNE.png",
+					"textTone": "dark"
+				}
+			]
+		},
+		{
+			"id": "pva-fosforescente",
+			"titlePrefix": "Pintura",
+			"subtitle": "PVA fosforescentes",
+			"backgroundSrc": "colores/pinturaPVA-fosforecente/FONDO.png",
+			"media": {
+				"src": "colores/pinturaPVA-fosforecente/pinturas.png",
+				"alt": "Frascos de pintura PVA fosforescente Pinterex",
+				"placeholders": []
+			},
+			"colors": [
+				{
+					"code": "5236",
+					"name": "ROSA",
+					"hex": "#D9566B",
+					"swatchImage": "colores/pinturaPVA-fosforecente/ROSA-MANCHA.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5238",
+					"name": "AMARILLO",
+					"hex": "#F8EE75",
+					"swatchImage": "colores/pinturaPVA-fosforecente/AMARILLO-MANCHA.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5237",
+					"name": "VERDE",
+					"hex": "#BCE565",
+					"swatchImage": "colores/pinturaPVA-fosforecente/VERDE-MANCHA.png",
+					"textTone": "light"
+				},
+				{
+					"code": "5239",
+					"name": "VIOLETA",
+					"hex": "#B5469C",
+					"swatchImage": "colores/pinturaPVA-fosforecente/VIOLETA-MANCHA.png",
+					"textTone": "light"
+				}
+			]
+		},
+		{
+			"id": "complementos",
+			"titlePrefix": "COMPLEMENTOS",
+			"subtitle": "de pintura",
+			"backgroundSrc": "colores/complementos pintura/FONDO.png",
+			"media": {
+				"src": "colores/complementos pintura/complementos.png",
+				"alt": "Frascos de complementos de pintura Pinterex: Cola Permanente, Diluyente Textil, Termolina Lechosa e Incolor",
+				"placeholders": []
+			},
+			"colors": [],
+			"complements": [
+				{
+					"id": "cola-permanente",
+					"titlePrefix": "COLA",
+					"subtitle": "permanente",
+					"description": "Es un pegamento de contacto listo para usar que ayuda a fijar la tela a la superficie de trabajo y a mantenerla estirada mientras pintas. Así, el tejido se mantiene en su lugar y puedes trabajar con mayor precisión. Su fórmula es no tóxica.",
+					"code": "4328",
+					"imageSrc": "colores/complementos pintura/cola-permanente.png",
+					"imageAlt": "Frasco de Cola Permanente Pinterex 37 ml",
+					"arrowSrc": "colores/complementos pintura/flecha-1.png",
+					"arrowPosition": "top-left"
+				},
+				{
+					"id": "diluyente-textil",
+					"titlePrefix": "DILUYENTE",
+					"subtitle": "textil",
+					"description": "Se mezcla con la pintura para tela para hacerla más fluida y facilitar los degradados. Agrégalo poco a poco hasta lograr la consistencia que necesitas para aplicar el color y crear transiciones suaves entre tonos. Su fórmula es no tóxica.",
+					"code": "5244",
+					"imageSrc": "colores/complementos pintura/diluyente-textil.png",
+					"imageAlt": "Frasco de Diluyente Textil Pinterex 37 ml",
+					"arrowSrc": "colores/complementos pintura/flecha-2.png",
+					"arrowPosition": "bottom-left"
+				},
+				{
+					"id": "termolina-lechosa",
+					"titlePrefix": "TERMOLINA",
+					"subtitle": "lechosa",
+					"description": "Es un impermeabilizante para tela que ayuda a evitar que los bordes se deshilachen. Viene lista para usar y su fórmula es no tóxica.",
+					"code": "5053",
+					"imageSrc": "colores/complementos pintura/termolina-lechosa.png",
+					"imageAlt": "Frasco de Termolina Lechosa Pinterex 37 ml",
+					"arrowSrc": "colores/complementos pintura/flecha-3.png",
+					"arrowPosition": "top-left"
+				},
+				{
+					"id": "incolor",
+					"titlePrefix": "INCOLOR",
+					"description": "Es una pintura acrílica transparente, lista para usar, que ayuda a mantener la tela húmeda mientras pintas. También puedes mezclarla con pintura textil para aclarar los tonos.",
+					"code": "5043",
+					"imageSrc": "colores/complementos pintura/incolor.png",
+					"imageAlt": "Frasco de Incolor Milcar 37 ml",
+					"arrowSrc": "colores/complementos pintura/flecha-4.png",
+					"arrowPosition": "bottom-center"
+				}
 			]
 		}
 	]

@@ -1,10 +1,11 @@
 ---
 import { needsSwatchOutline, resolveSwatchTextTone } from '../../lib/color';
 import type { PaintColorItem } from '../../types/content';
+import OptimizedImage from './OptimizedImage.astro';
 
 /**
- * Muestra individual de color con la mancha circular de pincelada del diseño de referencia
- * (trazo único continuo) y código en píldora verde.
+ * Muestra individual de color con la mancha orgánica de pintura
+ * (vectorial por defecto o imagen con textura en acabados metálicos) y código en píldora verde.
  */
 interface Props {
 	color: PaintColorItem;
@@ -17,27 +18,39 @@ const hasOutline = needsSwatchOutline(color.hex, color.outline);
 
 <li class="group flex w-[114px] flex-col items-center sm:w-[122px]">
 	<div
-		class="relative flex h-24 w-24 items-center justify-center transition-transform duration-200 group-hover:scale-105 sm:h-[104px] sm:w-[104px]"
+		class="relative flex h-24 w-24 items-center justify-center transition-transform duration-300 ease-out group-hover:scale-125 sm:h-[108px] sm:w-[108px]"
 	>
-		<svg
-			class="h-full w-full overflow-visible"
-			viewBox="0 0 120 120"
-			fill="none"
-			aria-hidden="true"
-		>
-			<path
-				d="M 23 36 L 19 37 L 24 31 L 22 28 L 29 27 L 28 23 L 36 23 C 44 17, 53 14, 62 14 L 65 12 L 66 15 C 76 15, 86 19, 95 27 C 87 22, 79 20, 71 20 C 84 20, 97 26, 106 38 C 97 30, 88 26, 78 26 C 92 27, 106 36, 113 53 C 106 42, 98 36, 90 35 C 96 44, 99 54, 98 65 C 97 78, 89 90, 77 97 C 66 103, 52 104, 39 100 L 34 102 L 38 97 L 28 99 L 33 93 L 23 93 L 29 88 C 20 80, 15 69, 15 57 L 13 54 L 16 51 C 17 45, 19 40, 23 36 Z"
-				fill={color.hex}
-				stroke={hasOutline ? '#374151' : undefined}
-				stroke-width={hasOutline ? '1' : undefined}
-				stroke-linejoin="round"
-			/>
-		</svg>
+		{
+			color.swatchImage ? (
+				<OptimizedImage
+					src={color.swatchImage}
+					alt=""
+					decorative
+					loading="lazy"
+					class="h-full w-full object-contain drop-shadow-[0_2px_4px_rgba(0,0,0,0.08)]"
+				/>
+			) : (
+				<svg
+					class="h-full w-full overflow-visible drop-shadow-[0_2px_4px_rgba(0,0,0,0.08)]"
+					viewBox="22 57 268 256"
+					fill="none"
+					aria-hidden="true"
+				>
+					<path
+						d="M 189.5 60.5 Q 190 60, 193.0 60.0 Q 196 60, 198.5 62.5 Q 201 65, 201.0 70.5 Q 201 76, 195.5 87.0 Q 190 98, 190.5 101.5 Q 191 105, 193.5 107.5 Q 196 110, 200.0 111.0 Q 204 112, 217.5 106.5 Q 231 101, 238.0 102.0 Q 245 103, 247.0 106.0 Q 249 109, 249.0 113.5 Q 249 118, 244.0 128.5 Q 239 139, 240.5 146.5 Q 242 154, 249.0 160.0 Q 256 166, 267.0 166.0 Q 278 166, 280.0 168.0 Q 282 170, 281.5 172.5 Q 281 175, 279.0 176.0 Q 277 177, 267.0 176.0 Q 257 175, 255.0 177.0 Q 253 179, 253.0 181.0 Q 253 183, 256.0 186.0 Q 259 189, 268.0 189.0 Q 277 189, 279.5 190.0 Q 282 191, 284.0 193.5 Q 286 196, 285.0 199.5 Q 284 203, 279.0 205.5 Q 274 208, 261.5 211.0 Q 249 214, 245.5 217.0 Q 242 220, 240.5 223.0 Q 239 226, 240.5 230.5 Q 242 235, 251.0 242.5 Q 260 250, 261.0 255.5 Q 262 261, 259.0 264.0 Q 256 267, 251.5 268.5 Q 247 270, 234.5 269.0 Q 222 268, 211.0 263.0 Q 200 258, 194.5 259.5 Q 189 261, 187.0 263.5 Q 185 266, 185.0 268.5 Q 185 271, 190.5 277.5 Q 196 284, 197.5 290.5 Q 199 297, 195.0 303.0 Q 191 309, 185.5 309.5 Q 180 310, 177.5 309.0 Q 175 308, 172.0 304.5 Q 169 301, 168.5 296.0 Q 168 291, 169.5 283.0 Q 171 275, 168.0 270.5 Q 165 266, 161.0 266.0 Q 157 266, 148.5 275.0 Q 140 284, 135.0 285.0 Q 130 286, 125.5 282.5 Q 121 279, 118.0 272.0 Q 115 265, 111.0 260.5 Q 107 256, 102.0 253.5 Q 97 251, 91.5 250.5 Q 86 250, 80.5 252.0 Q 75 254, 71.5 257.5 Q 68 261, 63.0 273.5 Q 58 286, 53.0 292.0 Q 48 298, 44.5 299.5 Q 41 301, 36.0 300.5 Q 31 300, 28.0 296.0 Q 25 292, 25.0 286.5 Q 25 281, 26.5 277.5 Q 28 274, 32.5 269.5 Q 37 265, 47.5 258.5 Q 58 252, 65.5 244.5 Q 73 237, 79.0 226.5 Q 85 216, 84.5 211.0 Q 84 206, 81.5 203.5 Q 79 201, 74.0 200.5 Q 69 200, 64.0 202.0 Q 59 204, 53.5 204.0 Q 48 204, 45.5 201.5 Q 43 199, 42.0 196.0 Q 41 193, 42.5 186.5 Q 44 180, 49.0 175.5 Q 54 171, 65.5 165.0 Q 77 159, 80.5 155.5 Q 84 152, 85.5 148.5 Q 87 145, 87.0 140.0 Q 87 135, 85.0 131.0 Q 83 127, 71.5 118.5 Q 60 110, 59.0 107.0 Q 58 104, 59.0 98.5 Q 60 93, 61.5 91.0 Q 63 89, 67.5 87.0 Q 72 85, 78.0 86.5 Q 84 88, 87.5 91.5 Q 91 95, 99.5 108.5 Q 108 122, 111.5 124.0 Q 115 126, 119.0 126.0 Q 123 126, 127.0 124.0 Q 131 122, 143.0 109.5 Q 155 97, 159.5 96.0 Q 164 95, 170.5 97.0 Q 177 99, 179.5 96.5 Q 182 94, 181.5 81.5 Q 181 69, 185.0 65.0 Q 189 61, 189.5 60.5 Z"
+						fill={color.hex}
+						stroke={hasOutline ? '#4B5563' : undefined}
+						stroke-width={hasOutline ? '2.8' : undefined}
+						stroke-linejoin="round"
+					/>
+				</svg>
+			)
+		}
 
 		<span
 			class:list={[
-				'pointer-events-none absolute inset-x-4 -translate-x-1 text-center font-sans text-[10.5px] font-extrabold uppercase leading-[1.15] tracking-tight sm:text-[11px]',
-				textTone === 'dark' ? 'text-neutral-900' : 'text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]',
+				'pointer-events-none absolute inset-x-4 text-center font-swatch text-sm font-bold uppercase leading-[1.05] tracking-normal sm:text-[15px]',
+				textTone === 'dark' ? 'text-neutral-900' : 'text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.22)]',
 			]}
 		>
 			{color.name}
@@ -45,7 +58,7 @@ const hasOutline = needsSwatchOutline(color.hex, color.outline);
 	</div>
 
 	<span
-		class="mt-1 inline-block rounded-full border-2 border-brand-green bg-white px-3 py-0.5 text-center font-sans text-[11px] font-extrabold tracking-tight text-ink shadow-[0_2px_6px_rgba(0,0,0,0.14)]"
+		class="mt-1 inline-block rounded-full border-2 border-brand-green bg-white px-3 py-0.5 text-center font-swatch text-xs font-bold tracking-wide text-ink shadow-[0_2px_6px_rgba(0,0,0,0.14)] sm:text-[13px]"
 	>
 		COD. {color.code}
 	</span>

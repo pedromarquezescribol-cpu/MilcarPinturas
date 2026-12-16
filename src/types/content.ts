@@ -151,10 +151,25 @@ export interface PaintColorItem {
 	code: string;
 	name: string;
 	hex: string;
+	/** Opcional: imagen PNG/WebP con textura (ej. tonos metálicos) en lugar del SVG plano. */
+	swatchImage?: string;
 	/** Opcional: fuerza texto claro u oscuro; si se omite se calcula por contraste. */
 	textTone?: 'light' | 'dark';
 	/** Opcional: fuerza contorno sutil (útil para blanco o tonos muy claros). */
 	outline?: boolean;
+}
+
+/** Producto complemento mostrado en la vista `/colores#complementos`. */
+export interface PaintComplementItem {
+	id: string;
+	titlePrefix: string;
+	subtitle?: string;
+	description: string;
+	code: string;
+	imageSrc: string;
+	imageAlt: string;
+	arrowSrc: string;
+	arrowPosition: 'top-left' | 'bottom-left' | 'bottom-center';
 }
 
 /** Grupo de pinturas en `/colores` (ej. Pintura textil, Pintura PVA). */
@@ -162,8 +177,10 @@ export interface ColorGroup {
 	id: string;
 	titlePrefix: string;
 	subtitle: string;
+	backgroundSrc?: string | null;
 	media: PaintTypeMedia;
 	colors: PaintColorItem[];
+	complements?: PaintComplementItem[];
 }
 
 /** Contenido completo de `src/data/colors.json`. */
