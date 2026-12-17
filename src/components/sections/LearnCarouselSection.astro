@@ -21,47 +21,48 @@ const {
 ---
 
 <section
-	class="relative overflow-hidden bg-white pb-16 pt-12 sm:pb-20 sm:pt-16"
+	class="relative overflow-hidden bg-white pb-12 pt-10 sm:pb-20 sm:pt-16"
 	aria-labelledby="productos-aprende-title"
 >
 	<OptimizedImage
 		src="productos/fondo-aprende-con-pinterex-videos.png"
+		mobileSrc="inicioFondos/fondo-aprende-mobile.png"
 		alt=""
 		decorative
 		loading="lazy"
-		class="pointer-events-none absolute inset-0 h-full w-full object-cover sm:object-fill"
+		class="pointer-events-none absolute inset-0 h-full w-full object-fill"
 	/>
 
 	<div class="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 		<header class="text-center">
 			<SectionTitle id="productos-aprende-title">{title}</SectionTitle>
-			<p class="mt-2 font-hand text-2xl font-bold tracking-wide text-ink sm:text-3xl">
+			<p class="mt-2 font-hand text-2xl font-bold tracking-wide text-ink [text-shadow:0_0_10px_rgba(255,255,255,0.95),0_0_4px_rgba(255,255,255,0.95)] sm:text-3xl">
 				{subtitle}
 			</p>
 		</header>
 
-		<div class="mt-6 flex items-center gap-2 sm:mt-8 sm:gap-4" data-learn-grid-carousel>
+		<div class="mt-5 flex items-center gap-1.5 sm:mt-8 sm:gap-4" data-learn-grid-carousel>
 			<button
 				type="button"
 				data-learn-grid-prev
 				aria-label="Video anterior"
-				class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-green text-white shadow-md transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:h-11 sm:w-11"
+				class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-green text-white shadow-md transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:h-11 sm:w-11"
 			>
-				<ArrowIcon direction="prev" class="h-5 w-5" />
+				<ArrowIcon direction="prev" class="h-4 w-4 sm:h-5 sm:w-5" />
 			</button>
 
 			<div class="min-w-0 flex-1 overflow-hidden">
 				<div
-					class="flex py-5 transition-transform duration-500 ease-out"
+					class="flex py-4 transition-transform duration-500 ease-out sm:py-5"
 					data-learn-grid-track
 				>
 					{
 						videos.map((video) => (
 							<div
-								class="w-full shrink-0 px-2 sm:w-1/2 sm:px-3 lg:w-1/3"
+								class="w-full shrink-0 px-1 sm:w-1/2 sm:px-3 lg:w-1/3"
 								data-learn-grid-item
 							>
-								<article class="flex h-full flex-col rounded-[28px] bg-white p-4 shadow-[0_12px_28px_rgba(0,0,0,0.12)] ring-1 ring-black/5">
+								<article class="flex h-full flex-col rounded-[24px] bg-white p-3 shadow-[0_12px_28px_rgba(0,0,0,0.12)] ring-1 ring-black/5 sm:rounded-[28px] sm:p-4">
 									<VideoThumbnail
 										video={video}
 										ctaLabel={ctaLabel}
@@ -88,9 +89,9 @@ const {
 				type="button"
 				data-learn-grid-next
 				aria-label="Video siguiente"
-				class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-green text-white shadow-md transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:h-11 sm:w-11"
+				class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-green text-white shadow-md transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:h-11 sm:w-11"
 			>
-				<ArrowIcon direction="next" class="h-5 w-5" />
+				<ArrowIcon direction="next" class="h-4 w-4 sm:h-5 sm:w-5" />
 			</button>
 		</div>
 	</div>

@@ -34,12 +34,12 @@
 			{
 				"id": "textil-metalico",
 				"label": "Textil Metálico",
-				"href": "#textil-metalico"
+				"href": "/catalogo#textil-metalico"
 			},
 			{
 				"id": "complementos",
 				"label": "Complementos",
-				"href": "#complementos"
+				"href": "/catalogo#complementos"
 			},
 			{
 				"id": "pva",
@@ -49,12 +49,12 @@
 			{
 				"id": "pva-metalico",
 				"label": "PVA Metálico",
-				"href": "#pva-metalico"
+				"href": "/catalogo#pva-metalico"
 			},
 			{
 				"id": "pva-fosforescente",
 				"label": "PVA Fosforescente",
-				"href": "#pva-fosforescente"
+				"href": "/catalogo#pva-fosforescente"
 			}
 		]
 	},

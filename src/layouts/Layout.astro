@@ -61,7 +61,7 @@ const noIndex = import.meta.env.PUBLIC_NOINDEX === 'true';
 	<body class="flex min-h-screen flex-col bg-white font-sans text-ink antialiased">
 		{showIntro && <PaintIntroOverlay />}
 		<Navbar />
-		<main class="flex-1">
+		<main class="flex flex-1 flex-col">
 			<slot />
 		</main>
 		<Footer />

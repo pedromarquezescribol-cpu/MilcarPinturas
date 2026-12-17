@@ -1,13 +1,15 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { resolveAssetImage } from '../../lib/images';
 
 /**
  * Renderiza una imagen optimizada a `.webp` en build si proviene de `src/assets/`,
  * o usa `<img>` estándar para URLs externas o rutas de `public/`.
+ * Si se indica `mobileSrc`, renderiza `<picture>` con arte diferenciado para móvil (`< 640px`).
  */
 interface Props {
 	src: string;
+	mobileSrc?: string;
 	alt: string;
 	class?: string;
 	loading?: 'eager' | 'lazy';
@@ -18,6 +20,7 @@ interface Props {
 
 const {
 	src,
+	mobileSrc,
 	alt,
 	class: className = '',
 	loading = 'lazy',
@@ -27,12 +30,37 @@ const {
 } = Astro.props;
 
 const asset = resolveAssetImage(src);
+const mobileAsset = mobileSrc ? resolveAssetImage(mobileSrc) : null;
+const desktopOptimized =
+	asset && mobileAsset ? await getImage({ src: asset, format: 'webp', quality }) : null;
+const mobileOptimized =
+	asset && mobileAsset ? await getImage({ src: mobileAsset, format: 'webp', quality }) : null;
 const finalAlt = decorative ? '' : alt;
 const ariaHidden = decorative ? 'true' : undefined;
 ---
 
 {
-	asset ? (
+	desktopOptimized && mobileOptimized ? (
+		<picture>
+			<source
+				media="(min-width: 640px)"
+				srcset={desktopOptimized.src}
+				width={desktopOptimized.attributes.width}
+				height={desktopOptimized.attributes.height}
+			/>
+			<img
+				src={mobileOptimized.src}
+				alt={finalAlt}
+				width={mobileOptimized.attributes.width}
+				height={mobileOptimized.attributes.height}
+				loading={loading}
+				fetchpriority={fetchpriority}
+				decoding="async"
+				aria-hidden={ariaHidden}
+				class={className}
+			/>
+		</picture>
+	) : asset ? (
 		<Image
 			src={asset}
 			alt={finalAlt}

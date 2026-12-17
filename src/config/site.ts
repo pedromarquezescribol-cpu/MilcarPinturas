@@ -22,7 +22,7 @@ export const SITE = {
 	routes: {
 		home: '/',
 		products: '/productos',
-		colors: '/colores',
+		catalog: '/catalogo',
 	},
 } as const;
 
@@ -34,18 +34,17 @@ export const heroCarousel = {
 export const navLinks: NavLink[] = [
 	{ href: SITE.routes.home, label: 'Inicio' },
 	{ href: SITE.routes.products, label: 'Productos' },
-	{ href: SITE.routes.colors, label: 'Colores' },
+	{ href: SITE.routes.catalog, label: 'Catálogo' },
 ];
 
-/** TODO: reemplazar por los enlaces reales de redes sociales. */
 export const socialLinks: SocialLink[] = [
-	{ platform: 'youtube', label: 'YouTube', href: '#redes' },
-	{ platform: 'instagram', label: 'Instagram', href: '#redes' },
-	{ platform: 'facebook', label: 'Facebook', href: '#redes' },
-	{ platform: 'tiktok', label: 'TikTok', href: '#redes' },
+	{ platform: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@milcarbolivia6879/featured' },
+	{ platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/milcar_srl/' },
+	{ platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/milcar.srl/?locale=es_LA' },
+	{ platform: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@milcar.srl' },
 ];
 
-export const seo: Record<'default' | 'home' | 'products' | 'colors', SeoMeta> = {
+export const seo: Record<'default' | 'home' | 'products' | 'catalog', SeoMeta> = {
 	default: {
 		title: SITE.browserTitle,
 		description: 'Pinturas para tela PINTEREX y pinturas PVA para papel, cartón y madera.',
@@ -58,8 +57,9 @@ export const seo: Record<'default' | 'home' | 'products' | 'colors', SeoMeta> = 
 		title: `Productos | ${SITE.browserTitle}`,
 		description: 'Productos PINTEREX para tela y pinturas PVA para otras superficies.',
 	},
-	colors: {
-		title: `Colores | ${SITE.browserTitle}`,
-		description: 'Catálogo de colores PINTEREX por grupo: pintura textil y pintura PVA.',
+	catalog: {
+		title: `Catálogo | ${SITE.browserTitle}`,
+		description:
+			'Catálogo PINTEREX por grupo: pintura textil, textil metálico, PVA, PVA metálico, PVA fosforescente y complementos.',
 	},
 };
